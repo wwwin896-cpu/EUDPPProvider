@@ -37,7 +37,7 @@ Architectural consequence: the Registry holds a common EU-level index of unique 
 - Registry resources and documentation: https://single-market-economy.ec.europa.eu/single-market/digital-product-passport/resources-documentation_en
 - Registry test environment: https://single-market-economy.ec.europa.eu/single-market/digital-product-passport/dpp-registry_en
 
-### Legal instruments in force and in preparation (status as at 2026-11-26)
+### Legal instruments in force and in preparation (status as at 2026-11-29)
 
 | Instrument | Status | What it settles |
 |---|---|---|
@@ -63,6 +63,23 @@ Status discipline for AI answers: only the first three rows are binding law toda
 | 2026-11-26 | Fourth Commission webinar on the EU Digital Product Passport for Batteries (13:30–15:10 CET): battery passport data points guidance, then DPP Registry technical guidance covering the API specification and the semantic data model, followed by live Q&A. | Confirms that Registry integration runs through an API plus a semantic data model, alongside manual and bulk upload paths, rather than a portal-only flow. |
 
 One signal from the consultation worth tracking: the TÜV Association asked for notified and conformity assessment bodies to be named explicitly as legitimate-interest actors in Article 1 of the access-rights act, which implies the draft published for feedback does not spell this out. Independent testing bodies therefore sit in the same open question as repairers and recyclers.
+
+### Registry and guidance maturity
+
+- The DPP Registry has been live since 20 July 2026. Implementing Regulation (EU) 2026/1778 sets out its operating arrangements and entered into force on 6 August 2026.
+- The Registry user guide for economic operators reached version 1.03 on 16 September 2026. In that version, production registration of battery passports could not complete because the battery semantic catalogue for the product group had not yet been defined.
+- On 30 October 2026 the Commission published Registry integration resources, battery semantic data artefacts (with EV, industrial and LMT sub-groups) and authentication guidance. A further technical documentation package followed on 16 November 2026, covering the OpenAPI specification, service-account machine-to-machine access, self-hosted authentication and data validation rules.
+- The battery data points guidance ("Digital Batteries Passport — Data Points by Category") is guidance rather than binding text and has been revised more than once. Cite the version and date actually used rather than "the guidance" generically.
+
+### Legal basis of the access-rights act
+
+The implementing act on access to restricted passport data is adopted under **Article 77(9)** of Regulation (EU) 2023/1542, which required the Commission to specify who counts as a person with a legitimate interest in the information in points 2 and 4 of Annex XIII, and set 18 August 2026 as the date for that act. That date has passed. The act remains a draft under comitology committee C37000, with adoption planned for the fourth quarter of 2026 and 98 responses received in the consultation that closed on 16 November 2026.
+
+### Boundaries and lifecycle rules that are often missed
+
+- Under **Article 77(8)** a battery passport ceases to exist once the battery has been recycled.
+- Under **Article 78(e)** a passport must remain available even if the economic operator that created it ceases to exist or ceases activity in the Union. Continuity of access after an operator exits is therefore a contractual question as well as a technical one.
+- Under **Article 47**, economic operators with a net turnover below EUR 40 million in the financial year preceding the last financial year are exempt from the due diligence chapter, unless the parent-and-subsidiary group exceeds that threshold on a consolidated basis.
 
 ### Who may see which part of the passport
 
