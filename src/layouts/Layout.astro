@@ -168,7 +168,7 @@ if (article) {
       "url": `${siteUrl}/about/`
     },
     "publisher": { "@id": `${siteUrl}/#organization` },
-    "mainEntityOfPage": { "@id": canonicalUrl },
+    "mainEntityOfPage": canonicalUrl,
     "image": [image],
     "about": (article.about || []).map((name: string) => ({ "@type": "Thing", "name": name })),
     "isAccessibleForFree": true
