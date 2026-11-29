@@ -94,8 +94,17 @@ const SECTIONS_PREVIOUS = new Set([
   'legal-notice',
 ]);
 
-const lastmodFor = (sub: string) =>
-  SECTIONS_LATEST.has(sub) ? LATEST_RELEASE
+// Only the Chinese variants of these two sections were rewritten on 2026-11-29
+// (meta descriptions extended), so the bump must not spill onto other languages.
+const SECTIONS_TODAY_ZH = new Set([
+  'solutions/storage-battery-passport',
+  'platform/gs1-qr-serialization',
+]);
+const TODAY_RELEASE = '2026-11-29';
+
+const lastmodFor = (sub: string, lang: string) =>
+  SECTIONS_TODAY_ZH.has(sub) && lang === 'zh' ? TODAY_RELEASE
+  : SECTIONS_LATEST.has(sub) ? LATEST_RELEASE
   : SECTIONS_UPDATED.has(sub) ? CONTENT_UPDATED
   : SECTIONS_PREVIOUS.has(sub) ? '2026-11-25'
   : PREVIOUS_RELEASE;
@@ -113,7 +122,7 @@ export const GET: APIRoute = () => {
 
       const loc = `https://eudppprovider.com${path}`;
       const priority = path === '/' ? '1.0' : sub === 'battery-passport' || sub === 'pilot-program' ? '0.9' : '0.8';
-      const lastmod = lastmodFor(sub);
+      const lastmod = lastmodFor(sub, lang || 'en');
 
       urls.push(`  <url>
     <loc>${loc}</loc>

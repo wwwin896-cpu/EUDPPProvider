@@ -1,6 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { insightsLocale, insightsFaqs } from '../data/insights-locale';
+import { insightsLocale, insightsFaqs, LOCALE_ARTICLES_REVISED } from '../data/insights-locale';
 import FaqBlock from './FaqBlock.astro';
 
 const { locale, slug } = Astro.props as { locale: 'de' | 'fr' | 'nl'; slug: string };
@@ -23,6 +23,7 @@ const base = `/${locale}`;
   article={{
     headline: art.headline,
     datePublished: art.date,
+    dateModified: art.dateModified || LOCALE_ARTICLES_REVISED,
     author: art.author,
     about: art.about
   }}

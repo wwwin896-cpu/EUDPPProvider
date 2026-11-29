@@ -8,11 +8,15 @@ export type InsightSection = {
 
 export type InsightFaq = { question: string; answer: string };
 
+// Localised articles were last revised when the visible FAQ blocks were added.
+export const LOCALE_ARTICLES_REVISED = '2026-11-26';
+
 export type InsightArticle = {
   slug: string;
   badge: string;
   date: string;
   readTime: string;
+  dateModified?: string;
   title: string;
   metaTitle: string;
   description: string;
@@ -305,6 +309,7 @@ export const insightsLocale: Record<'de' | 'fr' | 'nl', InsightLocalePack> = {
         slug: 'sovereign-data-vault-zkp-privacy-guide',
         badge: 'ESPR · Preuves à divulgation nulle',
         date: '2026-11-18',
+        dateModified: '2026-11-27',
         readTime: '5 min',
         title: 'Coffre-fort souverain & ZKP pour passeports',
         metaTitle: 'Coffre-fort & ZKP pour passeports batterie',
@@ -450,6 +455,7 @@ export const insightsLocale: Record<'de' | 'fr' | 'nl', InsightLocalePack> = {
         slug: 'sovereign-data-vault-zkp-privacy-guide',
         badge: 'ESPR · Zero-knowledge proofs',
         date: '2026-11-18',
+        dateModified: '2026-11-27',
         readTime: '5 min',
         title: 'Soevereine datakluis & ZKP voor paspoorten',
         metaTitle: 'Datakluis & ZKP voor batterijpaspoorten',
