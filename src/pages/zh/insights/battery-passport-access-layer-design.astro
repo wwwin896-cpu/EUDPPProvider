@@ -1,0 +1,170 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import FaqBlock from '../../../components/FaqBlock.astro';
+
+const faqs = [
+  {
+    question: "在 Article 77(9) 访问权实施条例出台前，能否先建电池护照？",
+    answer: "可以。护照义务由 Article 77(1) 确立，2027 年 2 月 18 日起适用，附件十三的数据要求也已确定。尚未通过的条例只决定受限数据子集的读取主体。把访问控制做成可配置的策略层，条例落地后重新映射即可，不必重建护照服务。"
+  },
+  {
+    question: "今天哪些护照数据可以直接公开？",
+    answer: "公开层包括一般规格、性能与耐久指标、碳足迹等级、再生含量比例与安全处置指引。成分构成、拆解说明与材料回收细节属于受限层，在访问制度确定前不应对外开放。"
+  },
+  {
+    question: "如果最终条例与草案不同怎么办？",
+    answer: "只要访问策略以声明式规则表达并按角色映射，而不是写死在业务逻辑里，调整合法利益主体清单就只是改配置与重发凭据，而非重做系统。"
+  }
+];
+---
+
+<Layout
+  title="访问权条例未定，电池护照的访问层该怎么设计"
+  description="面向欧盟新电池法 (EU) 2023/1542 的工程实践：在 Article 77(9) 实施条例尚未出台的情况下，如何设计经得起最终文本变化的护照访问层。"
+  altLangs={['en', 'zh']}
+  type="article"
+  faqs={faqs}
+  article={{
+    headline: '访问权实施条例尚未定稿时，电池护照的访问层该怎么设计',
+    datePublished: '2026-11-30',
+    dateModified: '2026-11-30',
+    author: '首席系统架构师',
+    about: ['Regulation (EU) 2023/1542', 'Article 77', '电池护照', '访问控制', 'DPP 注册簿']
+  }}
+>
+  <article class="py-16 sm:py-24 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <div class="mb-8">
+      <nav class="flex items-center gap-2 text-xs font-mono text-slate-400 mb-4">
+        <a href="/zh/" class="hover:text-cyan-700">首页</a>
+        <span>/</span>
+        <a href="/zh/insights/" class="hover:text-cyan-700">合规智库</a>
+        <span>/</span>
+        <span class="text-slate-600">架构设计</span>
+      </nav>
+
+      <div class="flex items-center gap-2 mb-3">
+        <span class="px-2.5 py-1 rounded-full text-xs font-bold font-mono bg-cyan-100 text-cyan-800">
+          Regulation (EU) 2023/1542 · Article 77
+        </span>
+        <span class="text-xs text-slate-400 font-mono">2026 年 11 月 30 日发布</span>
+      </div>
+
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight mb-4">
+        访问权实施条例尚未定稿时，电池护照的访问层该怎么设计
+      </h1>
+
+      <div class="flex items-center gap-3 text-xs text-slate-500 pb-6 border-b border-slate-200">
+        <span class="font-bold text-slate-800">首席系统架构师</span>
+        <span>•</span>
+        <span>工程实践</span>
+        <span>•</span>
+        <span>2026 年 11 月 30 日复核</span>
+      </div>
+    </div>
+
+    <div class="prose prose-slate max-w-none space-y-6 text-sm text-slate-700 leading-relaxed">
+
+      <div class="neo-surface p-6 bg-cyan-50/50 border-cyan-200 rounded-2xl">
+        <h2 class="text-base font-bold text-cyan-950 mb-2">核心结论</h2>
+        <p class="text-xs text-slate-700 leading-relaxed mb-0">
+          护照现在就该建，但访问控制要做成配置，不要做成代码。2027 年 2 月 18 日起提供护照的义务由 Article 77(1) 确定；而规定"谁能读取受限部分"的实施条例（Article 77(9)）仍未出台。把今天的假设写死进解析器的团队，等最终文本发布后要重做；把策略外置的团队，只需改一张映射表。
+        </p>
+      </div>
+
+      <h2 class="text-xl font-bold text-slate-900 mt-8 mb-3">一、哪些已经确定，哪些还没有</h2>
+      <p>
+        内部讨论常把两个问题混为一谈：<strong>必须存在什么</strong>，以及<strong>谁可以读什么</strong>。只有前者是确定的。
+      </p>
+
+      <div class="overflow-x-auto my-4">
+        <table class="w-full text-xs border border-slate-200 rounded-xl overflow-hidden">
+          <thead class="bg-slate-100 text-slate-700">
+            <tr>
+              <th class="text-left px-3 py-2 font-bold">要素</th>
+              <th class="text-left px-3 py-2 font-bold">状态</th>
+              <th class="text-left px-3 py-2 font-bold">对设计的含义</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200">
+            <tr>
+              <td class="px-3 py-2">EV、LMT 与大于 2kWh 工业电池的护照义务</td>
+              <td class="px-3 py-2 font-bold text-green-700">已确定 — 2027-02-18</td>
+              <td class="px-3 py-2">数据模型与解析器须达到生产可用</td>
+            </tr>
+            <tr>
+              <td class="px-3 py-2">附件十三数据要求</td>
+              <td class="px-3 py-2 font-bold text-green-700">已确定</td>
+              <td class="px-3 py-2">字段级采集可立即启动</td>
+            </tr>
+            <tr>
+              <td class="px-3 py-2">注册簿登记机制</td>
+              <td class="px-3 py-2 font-bold text-green-700">已确定 — (EU) 2026/1778</td>
+              <td class="px-3 py-2">通过 API 或服务账户提交标识</td>
+            </tr>
+            <tr>
+              <td class="px-3 py-2">谁对受限数据享有合法利益</td>
+              <td class="px-3 py-2 font-bold text-amber-700">未定 — Article 77(9) 条例</td>
+              <td class="px-3 py-2">访问规则必须可重映射，无需重新部署</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        风险集中在最后一行：如果把维修商、再制造商、梯次利用方、回收商、市场监管机构与经营者写成应用里的固定字段，法定清单每调整一次就变成一个工程改造项目；若写成策略引擎消费的角色定义，则只是一次数据编辑。
+      </p>
+
+      <h2 class="text-xl font-bold text-slate-900 mt-8 mb-3">二、现在就该建模的四层</h2>
+      <p>
+        无论最终文本如何措辞，四类受众在结构上是稳定的，因为它们源自法规自身逻辑，而非待定的条文：
+      </p>
+      <ul class="list-disc pl-5 space-y-2 text-xs text-slate-600">
+        <li><strong>公开层：</strong>一般规格、性能与耐久指标、碳足迹等级、再生含量比例、安全处置指引。无需认证，可在边缘缓存。</li>
+        <li><strong>监管与海关层：</strong>符合性文件、符合性声明、公告机构评估结论、电子印章。需认证、留痕、限时。</li>
+        <li><strong>合法利益专业层：</strong>面向维修、再制造、梯次利用与回收的成分构成、拆解与材料回收细节。这一层的成员范围正是待定条例所规范的。</li>
+        <li><strong>经营者层：</strong>制造商自有视图，包含任何情况下都不对外发布的数据，如供应商价格与工艺参数。</li>
+      </ul>
+
+      <h2 class="text-xl font-bold text-slate-900 mt-8 mb-3">三、五个能扛过最终文本的决策</h2>
+      <ul class="list-disc pl-5 space-y-2 text-xs text-slate-600">
+        <li><strong>策略外置。</strong>把访问规则存成"角色→字段组"的声明式映射，可版本化、可审计，在请求时求值，而不是编译进解析器。</li>
+        <li><strong>身份与授权分离。</strong>"调用者是谁"（凭据验证）与"能读什么"（授权）是两个对象。条例改动授权的频率远高于改动身份机制。</li>
+        <li><strong>每次受限读取都留痕。</strong>Article 77 隐含问责要求，监管方会问"谁在何时读了什么"。字段级粒度的只追加日志是成本最低的保险。</li>
+        <li><strong>机密不进口令。</strong>配比与供应商身份可用零知识证明出具合规凭据，在不披露配方的条件下完成可验证声明。</li>
+        <li><strong>第一天就设计吊销。</strong>回收商资质失效或合同终止时，必须能在不重发电池标识的前提下收回权限。</li>
+      </ul>
+
+      <h2 class="text-xl font-bold text-slate-900 mt-8 mb-3">四、条例发布时需要做什么</h2>
+      <p>
+        实施条例通过后，只需三件事；若前述决策已落实，均不涉及重建护照服务：
+      </p>
+      <ol class="list-decimal pl-5 space-y-2 text-xs text-slate-600">
+        <li>把法定合法利益类别翻译成策略层里的角色定义。</li>
+        <li>为受影响机构重发或调整凭据；已签发的护照标识保持不变。</li>
+        <li>对新规则重跑访问矩阵测试，并把结果作为审计证据留存。</li>
+      </ol>
+
+      <div class="neo-surface p-5 bg-amber-50/60 border-amber-200 rounded-2xl my-6">
+        <p class="text-xs text-amber-900 leading-relaxed mb-0">
+          <strong>状态说明（2026 年 11 月 30 日）：</strong>Article 77(9) 实施条例尚未通过。其法定截止日 2026 年 8 月 18 日已过，委员会公布的时间表将通过与 Q4 2026 列为目标。本文不构成对该条例最终范围的预测。
+        </p>
+      </div>
+
+    </div>
+
+    <div class="mt-12 pt-6 border-t border-slate-200 flex flex-wrap items-center justify-between gap-4">
+      <a href="/zh/insights/" class="font-bold text-cyan-800 text-xs flex items-center gap-1 hover:underline">
+        ← 返回合规智库
+      </a>
+      <div class="flex gap-3">
+        <a href="/zh/portal-simulator/" class="px-4 py-2 rounded-full bg-cyan-50 border border-cyan-300 text-cyan-800 text-xs font-bold hover:bg-cyan-100">
+          在线体验护照生成模拟器 →
+        </a>
+      </div>
+    </div>
+
+  </article>
+
+  <FaqBlock items={faqs} eyebrow="常见问题" heading="访问层设计要点" />
+</Layout>

@@ -10,6 +10,15 @@ const currentPath = Astro.url.pathname;
 // never link to a language prefix that does not exist.
 const hasLocalizedVariants = !currentPath.startsWith('/01/') && !currentPath.includes('404');
 
+// Sections published in English and Chinese only. Linking the switcher to
+// /de/, /fr/ or /nl/ for these paths would create a dead link.
+const EN_ZH_ONLY_PATHS = ['/insights/battery-passport-access-layer-design/'];
+const pathKey = (currentPath.endsWith('/') ? currentPath : `${currentPath}/`)
+  .replace(/^\/(zh|de|fr|nl)(\/|$)/, '/');
+const switchableLangs = EN_ZH_ONLY_PATHS.includes(pathKey)
+  ? ['en', 'zh']
+  : Object.keys(languages);
+
 function switchLanguageUrl(targetLang: string) {
   if (!hasLocalizedVariants) return currentPath;
   let path = currentPath;
@@ -212,7 +221,9 @@ function switchLanguageUrl(targetLang: string) {
           </button>
 
           <div class="absolute right-0 mt-2 w-36 rounded-2xl bg-[#F0F4F8]/95 backdrop-blur-xl border border-white/80 shadow-[8px_8px_24px_rgba(209,217,230,0.8),-8px_-8px_24px_rgba(255,255,255,0.95)] opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 p-2 z-50">
-            {Object.entries(languages).map(([key, label]) => (
+            {Object.entries(languages)
+              .filter(([key]) => switchableLangs.includes(key))
+              .map(([key, label]) => (
               <a
                 href={switchLanguageUrl(key)}
                 class={`block px-3 py-1.5 rounded-xl text-xs font-medium transition-colors ${

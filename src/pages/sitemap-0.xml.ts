@@ -25,6 +25,12 @@ const LATEST_RELEASE = '2026-11-27';
 
 const languages = ['', 'zh', 'de', 'fr', 'nl'];
 
+// Subpaths that only exist in English and Chinese. Emitting de/fr/nl would
+// publish URLs that return 404, so the loop skips them for these sections.
+const EN_ZH_ONLY = new Set([
+  'insights/battery-passport-access-layer-design',
+]);
+
 const subpaths = [
   '',
   'battery-passport',
@@ -54,6 +60,7 @@ const subpaths = [
   'insights/eu-battery-carbon-footprint-classes-a-e',
   'insights/en-18220-en-18219-gs1-digital-link-standards',
   'insights/sovereign-data-vault-zkp-privacy-guide',
+  'insights/battery-passport-access-layer-design',
 ];
 
 // Pages that already existed before the latest content release keep an earlier
@@ -102,8 +109,17 @@ const SECTIONS_TODAY_ZH = new Set([
 ]);
 const TODAY_RELEASE = '2026-11-29';
 
+// Published 2026-11-30: new architecture insight plus the hub cards that link
+// to it. Only the EN and ZH variants changed, so the bump stays off de/fr/nl.
+const SECTIONS_NEW = new Set([
+  'insights',
+  'insights/battery-passport-access-layer-design',
+]);
+const NEW_RELEASE = '2026-11-30';
+
 const lastmodFor = (sub: string, lang: string) =>
-  SECTIONS_TODAY_ZH.has(sub) && lang === 'zh' ? TODAY_RELEASE
+  SECTIONS_NEW.has(sub) && (lang === 'en' || lang === 'zh') ? NEW_RELEASE
+  : SECTIONS_TODAY_ZH.has(sub) && lang === 'zh' ? TODAY_RELEASE
   : SECTIONS_LATEST.has(sub) ? LATEST_RELEASE
   : SECTIONS_UPDATED.has(sub) ? CONTENT_UPDATED
   : SECTIONS_PREVIOUS.has(sub) ? '2026-11-25'
@@ -115,6 +131,7 @@ export const GET: APIRoute = () => {
 
   for (const lang of languages) {
     for (const sub of subpaths) {
+      if (EN_ZH_ONLY.has(sub) && lang !== '' && lang !== 'zh') continue;
       const parts = [lang, sub].filter(Boolean);
       const path = parts.length > 0 ? `/${parts.join('/')}/` : '/';
       if (seen.has(path)) continue;

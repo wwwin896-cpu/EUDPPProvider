@@ -16,6 +16,8 @@ interface Props {
   canonicalUrl?: string;
   type?: 'website' | 'article' | 'product';
   faqs?: FaqItem[];
+  // Languages that actually have a translation of this page. Defaults to all.
+  altLangs?: string[];
 }
 
 const lang = getLangFromUrl(Astro.url);
@@ -33,6 +35,13 @@ const hreflangDe = `${siteUrl}/de/${normalizedSlug}`;
 const hreflangFr = `${siteUrl}/fr/${normalizedSlug}`;
 const hreflangNl = `${siteUrl}/nl/${normalizedSlug}`;
 const hreflangDefault = hreflangEn;
+const hreflangByLang: Record<string, string> = {
+  en: hreflangEn,
+  zh: hreflangZh,
+  de: hreflangDe,
+  fr: hreflangFr,
+  nl: hreflangNl,
+};
 
 const currentPath = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
 const defaultCanonical = `${siteUrl}${currentPath === '//' ? '/' : currentPath}`;
@@ -46,6 +55,7 @@ const {
   faqs = [],
   noHreflang = false,
   noindex = false,
+  altLangs = ['en', 'zh', 'de', 'fr', 'nl'],
   article = null
 } = Astro.props;
 
@@ -216,11 +226,13 @@ const schemaOrg = {
     {!noHreflang && (
       <>
         <link rel="alternate" hreflang="x-default" href={hreflangDefault} />
-        <link rel="alternate" hreflang="en" href={hreflangEn} />
-        <link rel="alternate" hreflang="zh" href={hreflangZh} />
-        <link rel="alternate" hreflang="de" href={hreflangDe} />
-        <link rel="alternate" hreflang="fr" href={hreflangFr} />
-        <link rel="alternate" hreflang="nl" href={hreflangNl} />
+        {altLangs.map((code) => (
+          <link
+            rel="alternate"
+            hreflang={code}
+            href={hreflangByLang[code] ?? hreflangEn}
+          />
+        ))}
       </>
     )}
 

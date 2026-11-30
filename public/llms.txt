@@ -54,6 +54,7 @@
 - Carbon Footprint A-E Classes Guide: https://eudppprovider.com/insights/eu-battery-carbon-footprint-classes-a-e/
 - EN 18220 / EN 18219 GS1 Standards Brief: https://eudppprovider.com/insights/en-18220-en-18219-gs1-digital-link-standards/
 - Sovereign Vault & ZKP Privacy Whitepaper: https://eudppprovider.com/insights/sovereign-data-vault-zkp-privacy-guide/
+- Passport Access-Layer Architecture (Article 77(9) still pending): https://eudppprovider.com/insights/battery-passport-access-layer-design/
 - 71-Item Compliance Checklist & Downloads Hub: https://eudppprovider.com/downloads/
 - Pricing & Deployment Scoping Configurator: https://eudppprovider.com/pricing/
 - GS1 Battery Passport Resolver, simulated demo record (fictional GTIN/serial; page is noindex — cited here only to show the resolved data shape): https://eudppprovider.com/01/04012345999991/21/BP-2027-EU-88902/

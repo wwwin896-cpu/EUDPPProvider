@@ -1,0 +1,170 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import FaqBlock from '../../components/FaqBlock.astro';
+
+const faqs = [
+  {
+    question: "Can a battery passport be built before the Article 77(9) access-rights act is adopted?",
+    answer: "Yes. The passport obligation itself is set by Article 77(1) and applies from 18 February 2027, and the Annex XIII data requirements are already fixed. The pending act only defines who may read the restricted subset. A passport with a configurable, policy-driven access layer can be built now and re-mapped once the final act is published."
+  },
+  {
+    question: "Which battery passport data can be published openly today?",
+    answer: "The public tier covers the general specification, performance and durability indicators, carbon footprint class, recycled content shares and safe handling guidance. Composition, dismantling and detailed material recovery information belongs to the restricted tier and should not be exposed without an access decision."
+  },
+  {
+    question: "What happens to access rules if the final act differs from the draft?",
+    answer: "If access policy is externalised as declarative rules mapped to roles rather than hard-coded into application logic, adopting a different final list of legitimate-interest categories becomes a configuration change and a re-issue of credentials, not a rebuild of the passport service."
+  }
+];
+---
+
+<Layout
+  title="Battery Passport Access Layer Design Before Article 77(9)"
+  description="Engineering guide to an EU battery passport access layer under Regulation (EU) 2023/1542: role tiers, audit logging and migration before Article 77(9) lands."
+  altLangs={['en', 'zh']}
+  type="article"
+  faqs={faqs}
+  article={{
+    headline: 'Designing the Battery Passport Access Layer While the Access-Rights Act Is Still Pending',
+    datePublished: '2026-11-30',
+    dateModified: '2026-11-30',
+    author: 'Chief Systems Architect',
+    about: ['Regulation (EU) 2023/1542', 'Article 77', 'Battery Passport', 'Access Control', 'DPP Registry']
+  }}
+>
+  <article class="py-16 sm:py-24 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <div class="mb-8">
+      <nav class="flex items-center gap-2 text-xs font-mono text-slate-400 mb-4">
+        <a href="/" class="hover:text-cyan-700">Home</a>
+        <span>/</span>
+        <a href="/insights/" class="hover:text-cyan-700">Insights</a>
+        <span>/</span>
+        <span class="text-slate-600">Architecture</span>
+      </nav>
+
+      <div class="flex items-center gap-2 mb-3">
+        <span class="px-2.5 py-1 rounded-full text-xs font-bold font-mono bg-cyan-100 text-cyan-800">
+          Regulation (EU) 2023/1542 · Article 77
+        </span>
+        <span class="text-xs text-slate-400 font-mono">Published Nov 30, 2026</span>
+      </div>
+
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight mb-4">
+        Designing the Battery Passport Access Layer While the Access-Rights Act Is Still Pending
+      </h1>
+
+      <div class="flex items-center gap-3 text-xs text-slate-500 pb-6 border-b border-slate-200">
+        <span class="font-bold text-slate-800">Chief Systems Architect</span>
+        <span>•</span>
+        <span>Engineering Note</span>
+        <span>•</span>
+        <span>Reviewed Nov 30, 2026</span>
+      </div>
+    </div>
+
+    <div class="prose prose-slate max-w-none space-y-6 text-sm text-slate-700 leading-relaxed">
+
+      <div class="neo-surface p-6 bg-cyan-50/50 border-cyan-200 rounded-2xl">
+        <h2 class="text-base font-bold text-cyan-950 mb-2">Direct Answer</h2>
+        <p class="text-xs text-slate-700 leading-relaxed mb-0">
+          Build the passport now, but treat access as configuration rather than code. The obligation to make a passport available from 18 February 2027 is fixed by Article 77(1); the implementing act that defines who may read the restricted parts — due under Article 77(9) — is still pending. Teams that hard-code today's assumptions into their resolver will rebuild when the final act lands. Teams that externalise the policy will re-map a table.
+        </p>
+      </div>
+
+      <h2 class="text-xl font-bold text-slate-900 mt-8 mb-3">1. What is actually fixed, and what is not</h2>
+      <p>
+        It helps to separate the two questions that are often merged in internal discussions: <em>what must exist</em>, and <em>who may read what</em>. Only the first is settled.
+      </p>
+
+      <div class="overflow-x-auto my-4">
+        <table class="w-full text-xs border border-slate-200 rounded-xl overflow-hidden">
+          <thead class="bg-slate-100 text-slate-700">
+            <tr>
+              <th class="text-left px-3 py-2 font-bold">Element</th>
+              <th class="text-left px-3 py-2 font-bold">Status</th>
+              <th class="text-left px-3 py-2 font-bold">Design consequence</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200">
+            <tr>
+              <td class="px-3 py-2">Passport obligation for EV, LMT and industrial batteries &gt; 2 kWh</td>
+              <td class="px-3 py-2 font-bold text-green-700">Fixed — 18 Feb 2027</td>
+              <td class="px-3 py-2">Data model and resolver must be production-ready</td>
+            </tr>
+            <tr>
+              <td class="px-3 py-2">Annex XIII data requirements</td>
+              <td class="px-3 py-2 font-bold text-green-700">Fixed</td>
+              <td class="px-3 py-2">Field-level capture can start immediately</td>
+            </tr>
+            <tr>
+              <td class="px-3 py-2">Registry registration mechanics</td>
+              <td class="px-3 py-2 font-bold text-green-700">Fixed — Implementing Regulation (EU) 2026/1778</td>
+              <td class="px-3 py-2">Identifier submission via API or service account</td>
+            </tr>
+            <tr>
+              <td class="px-3 py-2">Who holds a legitimate interest in restricted data</td>
+              <td class="px-3 py-2 font-bold text-amber-700">Pending — Article 77(9) act</td>
+              <td class="px-3 py-2">Access rules must be re-mappable without redeployment</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        The practical risk is concentrated in the last row. If repairers, remanufacturers, repurposers, recyclers, market surveillance authorities and economic operators are modelled as fixed columns in an application, every change to the statutory list becomes an engineering project. If they are modelled as role definitions consumed by a policy engine, it becomes a data edit.
+      </p>
+
+      <h2 class="text-xl font-bold text-slate-900 mt-8 mb-3">2. Four tiers to model now</h2>
+      <p>
+        Regardless of how the final act is worded, four audiences are structurally stable, because they follow from the Regulation's own logic rather than from the pending text:
+      </p>
+      <ul class="list-disc pl-5 space-y-2 text-xs text-slate-600">
+        <li><strong>Public tier:</strong> general specification, performance and durability indicators, carbon footprint class, recycled content shares, safe handling. Open, no authentication, cacheable at the edge.</li>
+        <li><strong>Market surveillance and customs tier:</strong> conformity documentation, declaration of conformity, notified body output, electronic seals. Authenticated, logged, time-bound.</li>
+        <li><strong>Legitimate-interest professional tier:</strong> composition, dismantling and material recovery detail for repair, remanufacture, repurposing and recycling. This is the tier whose membership the pending act governs.</li>
+        <li><strong>Operator tier:</strong> the manufacturer's own view, including data not publishable under any circumstance, such as supplier pricing or process parameters.</li>
+      </ul>
+
+      <h2 class="text-xl font-bold text-slate-900 mt-8 mb-3">3. Five decisions that survive the final act</h2>
+      <ul class="list-disc pl-5 space-y-2 text-xs text-slate-600">
+        <li><strong>Externalise the policy.</strong> Store access rules as declarative mappings from role to field group, versioned and auditable, evaluated at request time rather than compiled into the resolver.</li>
+        <li><strong>Separate identity from entitlement.</strong> Who a caller is (verified credential) and what they may read (grant) are distinct objects. The act will change grants far more often than identity mechanisms.</li>
+        <li><strong>Log every restricted read.</strong> Article 77 implies accountability, and authorities will ask who accessed what. An append-only access log with per-field granularity is the cheapest insurance available.</li>
+        <li><strong>Keep secrets out of the passport.</strong> Ratios and supplier identities can be attested through zero-knowledge proofs so the compliance claim is verifiable without disclosing the formulation.</li>
+        <li><strong>Design revocation in from day one.</strong> A recycler that loses its accreditation, or a contract that ends, must lose access without reissuing the battery's identifier.</li>
+      </ul>
+
+      <h2 class="text-xl font-bold text-slate-900 mt-8 mb-3">4. What changes when the act is published</h2>
+      <p>
+        When the implementing act is adopted, three things need to happen — and none of them require rebuilding the passport service if the decisions above were taken:
+      </p>
+      <ol class="list-decimal pl-5 space-y-2 text-xs text-slate-600">
+        <li>Translate the statutory categories of legitimate interest into role definitions in the policy layer.</li>
+        <li>Re-issue or re-scope credentials for affected organisations; existing passports keep their identifiers.</li>
+        <li>Re-run the access matrix test suite against the new rules and record the result as an audit artefact.</li>
+      </ol>
+
+      <div class="neo-surface p-5 bg-amber-50/60 border-amber-200 rounded-2xl my-6">
+        <p class="text-xs text-amber-900 leading-relaxed mb-0">
+          <strong>Status note, 30 November 2026:</strong> the Article 77(9) implementing act has not been adopted. Its statutory deadline of 18 August 2026 has passed and the Commission's published timeline targets adoption in Q4 2026. Nothing in this article should be read as predicting the final scope of that act.
+        </p>
+      </div>
+
+    </div>
+
+    <div class="mt-12 pt-6 border-t border-slate-200 flex flex-wrap items-center justify-between gap-4">
+      <a href="/insights/" class="font-bold text-cyan-800 text-xs flex items-center gap-1 hover:underline">
+        ← Back to All Insights
+      </a>
+      <div class="flex gap-3">
+        <a href="/portal-simulator/" class="px-4 py-2 rounded-full bg-cyan-50 border border-cyan-300 text-cyan-800 text-xs font-bold hover:bg-cyan-100">
+          Try the Passport Generator →
+        </a>
+      </div>
+    </div>
+
+  </article>
+
+  <FaqBlock items={faqs} heading="Access Layer Essentials" />
+</Layout>
