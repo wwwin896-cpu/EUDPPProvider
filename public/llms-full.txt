@@ -37,7 +37,7 @@ Architectural consequence: the Registry holds a common EU-level index of unique 
 - Registry resources and documentation: https://single-market-economy.ec.europa.eu/single-market/digital-product-passport/resources-documentation_en
 - Registry test environment: https://single-market-economy.ec.europa.eu/single-market/digital-product-passport/dpp-registry_en
 
-### Legal instruments in force and in preparation (status as at 2026-11-29)
+### Legal instruments in force and in preparation (status as at 2026-11-30)
 
 | Instrument | Status | What it settles |
 |---|---|---|

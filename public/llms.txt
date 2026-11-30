@@ -22,7 +22,7 @@
 - **18 August 2028** (2028-08-18): Mandatory recycled content documentation declarations (Cobalt, Lithium, Nickel, Lead).
 - **18 August 2031** (2031-08-18): Mandatory recycled content minimum percentage targets enforced (Cobalt 16%, Lead 85%, Lithium 6%, Nickel 6%).
 
-## Current Legal Status (as at 26 November 2026)
+## Current Legal Status (as at 30 November 2026)
 - **Binding today**: Regulation (EU) 2023/1542; Commission Implementing Regulation (EU) 2026/1778 (DPP Registry implementing act, covering registration workflow and economic-operator verification); Commission Implementing Decision (EU) 2026/1736 (cites 6 of the 8 JTC 24 harmonised DPP standards). Trust services for qualified electronic seals and signatures follow Regulation (EU) No 910/2014, as amended by Regulation (EU) 2024/1183 (eIDAS).
 - **Commission guidance published**: "Digital Batteries Passport — data point by category", splitting data points into those required from February 2027, those required only in particular circumstances, those not required in February 2027, and those applying only to particular battery types.
 - **Registry readiness**: the DPP Registry has been live since 20 July 2026 under Implementing Regulation (EU) 2026/1778 (in force 6 August 2026). Registry integration resources, battery semantic artefacts and authentication guidance were published on 30 October 2026; a further technical package followed on 16 November 2026.
