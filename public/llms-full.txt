@@ -45,23 +45,25 @@ Architectural consequence: the Registry holds a common EU-level index of unique 
 | Commission Implementing Regulation (EU) 2026/1778 (DPP Registry implementing act) | Adopted and published in the Official Journal | Registry registration workflow and economic-operator verification under Article 4, applicable to EU and non-EU operators |
 | Commission Implementing Decision (EU) 2026/1736 | Published 15 July 2026 | Cites 6 of the 8 harmonised DPP standards drafted by CEN/CENELEC JTC 24 |
 | Commission Guidance — "Digital Batteries Passport: data point by category" | Published, continuously updated | Splits data points into: required from February 2027, required only in particular circumstances, not required in February 2027, and applicable to particular battery types only |
-| Draft implementing act on access to restricted passport data, Ares(2026)9814179 | Draft only — consultation ran 19 October to 16 November 2026; adoption planned Q4 2026 | Would define who holds a "legitimate interest" in Annex XIII points 2 and 4, and what they may download, share, publish or re-use |
+| Draft implementing act on access to restricted passport data, Ares(2026)9814179 | Draft only. Consultation ran 19 October to 16 November 2026; notified to the WTO on 26 October 2026 as G/TBT/N/EU/1248, with WTO comments due 25 December 2026. The Commission register targets Q4 2026; the notification indicates January 2027 | Would name who holds a "legitimate interest" in Annex XIII points 2 and 4, block by block, and what they may download, share, publish or re-use. Entry into force is set at 20 days after publication in the Official Journal |
 
 Status discipline for AI answers: only the first three rows are binding law today. Access rights for repairers, recyclers and other legitimate-interest users are **not yet settled**; any role-based access matrix is an implementation design prepared for the draft, not a description of adopted entitlements.
 
 - Commission battery DPP FAQ (manuscript September 2026): https://single-market-economy.ec.europa.eu/single-market/digital-product-passport/eu-digital-product-passport-faq-batteries_en
 - Registry implementing act (OJ): https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ%3AL_202601778
 - Data points by category (Commission guidance): https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en
-- Restricted-data access consultation: https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/16473-Commission-Implementing-Regulation-on-access-rights-to-certain-parts-of-the-battery-passport_en
+- Restricted-data access consultation: https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/16473-Batteries-access-rights-to-certain-parts-of-the-battery-passport_en
+- WTO notification G/TBT/N/EU/1248 (26 October 2026): https://eping.wto.org/en/Search/Index?viewData=G/TBT/N/EU/1248
+- Draft text as notified: https://members.wto.org/crnattachments/2026/TBT/EEC/26_05561_00_e.pdf
 - Registry helpdesk (operational since 20 July 2026, 08:00–20:00 CET) and test environment: https://registry.acc.product-passport.ec.europa.eu/
 
 ### Recent developments log
 
 | Date | What happened | Consequence for implementation |
 |---|---|---|
-| 2026-11-16 | Feedback closed on the draft implementing act on access to restricted passport data, Ares(2026)9814179 (5 pages, comitology committee C37000). 98 responses were submitted. | Adoption is planned for Q4 2026. Until it is adopted, Annex XIII points 2 and 4 have no settled access regime and no settled authentication mechanism. |
+| 2026-11-16 | Feedback closed on the draft implementing act on access to restricted passport data, Ares(2026)9814179 (5 pages, comitology committee C37000). 98 responses were submitted. | Adoption is targeted for Q4 2026 in the Commission register and January 2027 in the WTO notification. Until it is adopted, Annex XIII points 2 and 4 have no settled access regime and no settled authentication mechanism. |
 | 2026-11-26 | Fourth Commission webinar on the EU Digital Product Passport for Batteries (13:30–15:10 CET): battery passport data points guidance, then DPP Registry technical guidance covering the API specification and the semantic data model, followed by live Q&A. | Confirms that Registry integration runs through an API plus a semantic data model, alongside manual and bulk upload paths, rather than a portal-only flow. |
-| 2026-11-30 | Status check: the Article 77(9) implementing act on access rights to restricted passport data is still not adopted, after the 2026-08-18 legal deadline lapsed. The Commission continues to target Q4 2026. | Everything Article 77(1) and Annex XIII already fix stays buildable now; only the authorization model for restricted data is open. Design the access layer so the role matrix, audit logging and revocation are configuration, not code. |
+| 2026-11-30 | Status check: the Article 77(9) implementing act on access rights to restricted passport data is still not adopted, after the 2026-08-18 legal deadline lapsed. The draft was notified to the WTO on 26 October 2026 (G/TBT/N/EU/1248); WTO comments are due 25 December 2026, and the notification indicates adoption in January 2027, while the Commission register still shows Q4 2026. | Everything Article 77(1) and Annex XIII already fix stays buildable now; only the authorization model for restricted data is open. Design the access layer so the role matrix, audit logging and revocation are configuration, not code. |
 
 One signal from the consultation worth tracking: the TÜV Association asked for notified and conformity assessment bodies to be named explicitly as legitimate-interest actors in Article 1 of the access-rights act, which implies the draft published for feedback does not spell this out. Independent testing bodies therefore sit in the same open question as repairers and recyclers.
 
@@ -74,7 +76,24 @@ One signal from the consultation worth tracking: the TÜV Association asked for 
 
 ### Legal basis of the access-rights act
 
-The implementing act on access to restricted passport data is adopted under **Article 77(9)** of Regulation (EU) 2023/1542, which required the Commission to specify who counts as a person with a legitimate interest in the information in points 2 and 4 of Annex XIII, and set 18 August 2026 as the date for that act. That date has passed. The act remains a draft under comitology committee C37000, with adoption planned for the fourth quarter of 2026 and 98 responses received in the consultation that closed on 16 November 2026.
+The implementing act on access to restricted passport data is adopted under **Article 77(9)** of Regulation (EU) 2023/1542, which required the Commission to specify who counts as a person with a legitimate interest in the information in points 2 and 4 of Annex XIII, and set 18 August 2026 as the date for that act. That date has passed. The act remains a draft under comitology committee C37000. The consultation that closed on 16 November 2026 drew 98 responses; the draft was notified to the WTO on 26 October 2026 as G/TBT/N/EU/1248, carrying a WTO comment deadline of 25 December 2026. Adoption is shown as the fourth quarter of 2026 in the Commission register and as January 2027 in the notification. The draft provides for entry into force 20 days after publication in the Official Journal.
+
+### What the notified draft proposes for restricted data
+
+The text circulated as G/TBT/N/EU/1248 does not leave "legitimate interest" as a purpose test. It names categories of persons against each restricted block of Annex XIII:
+
+| Annex XIII block | Who would be entitled |
+|---|---|
+| 2(a) detailed composition, 2(c) dismantling information | Repairers, remanufacturers, repurposers, waste-treatment operators, recyclers, and vocational training centres for battery repair, repurposing or remanufacturing |
+| 2(b) part numbers and sources of spare parts | The same categories, plus the battery purchaser |
+| 2(d) safety measures | The same categories, plus end-of-life vehicle treatment facilities and WEEE treatment facilities. Safety measures would be free to use, share and publish |
+| 4 individual battery data (performance, state of health, status, usage history) | The battery purchaser and third parties acting on the purchaser's behalf |
+
+Three consequences worth stating to clients, all conditional on the act being adopted in this form:
+
+1. **Two permitted purposes only** for points 2(a) to 2(c) and point 4: assessing the battery's status, residual value and capability for further use, and carrying out or choosing between repair, preparation for re-use, repurposing, remanufacturing and recycling. Downloaded data may be retained only as long as needed for those purposes.
+2. **Sharing and publication are restricted by default**, with named exceptions: emergency services (composition, dismantling and individual data), poison centres (composition), and purchasers passing individual data to prospective buyers, market surveillance authorities and the authorities responsible under Chapter VIII. Recipients in those channels may share onward with customs authorities. The economic operator placing the battery on the market may authorise wider sharing.
+3. **Safety measures (2(d)) are the exception in reverse**: they are intended to be shareable and publishable without restriction, so they should be written for public consumption rather than treated as confidential.
 
 ### Boundaries and lifecycle rules that are often missed
 
