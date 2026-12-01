@@ -117,8 +117,16 @@ const SECTIONS_NEW = new Set([
 ]);
 const NEW_RELEASE = '2026-11-30';
 
+// 2026-12-01: the standards guide gained the four further standards cited by
+// Decision (EU) 2026/1736, read from the OJ text. EN only, so no spill.
+const SECTIONS_DEC1 = new Set([
+  'compliance/en-standards-guide',
+]);
+const DEC1_RELEASE = '2026-12-01';
+
 const lastmodFor = (sub: string, lang: string) =>
-  SECTIONS_NEW.has(sub) && (lang === 'en' || lang === 'zh') ? NEW_RELEASE
+  SECTIONS_DEC1.has(sub) && lang === 'en' ? DEC1_RELEASE
+  : SECTIONS_NEW.has(sub) && (lang === 'en' || lang === 'zh') ? NEW_RELEASE
   : SECTIONS_TODAY_ZH.has(sub) && lang === 'zh' ? TODAY_RELEASE
   : SECTIONS_LATEST.has(sub) ? LATEST_RELEASE
   : SECTIONS_UPDATED.has(sub) ? CONTENT_UPDATED
