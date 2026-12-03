@@ -41,14 +41,14 @@ const checklistItems = [
   { no: '23', domain: 'd2', domainName: '2. Materials', name: 'REACH / RoHS Hazardous Substance Declaration', legal: 'Annex XIII, 2(d)', desc: 'SVHC candidate list declaration (<0.1% w/w) & heavy metal limit certificates', owner: 'Cell/Pack OEM', tier: 'Public', date: '2027-02-18' },
 
   // Domain 3: Carbon Footprint (9 items)
-  { no: '24', domain: 'd3', domainName: '3. Carbon (PCF)', name: 'Lifecycle Carbon Footprint Total (kg CO₂e/kWh)', legal: 'Article 7 & II', desc: 'Total cradle-to-grave GHG emissions per kWh rated capacity', owner: 'LCA Team', tier: 'Public', date: '2026-08-18' },
-  { no: '25', domain: 'd3', domainName: '3. Carbon (PCF)', name: 'Raw Material Acquisition Stage PCF', legal: 'Annex II, 2(a)', desc: 'Upstream mining, refining, and precursor synthesis emissions', owner: 'Supply Chain', tier: 'Audit Tier', date: '2026-08-18' },
-  { no: '26', domain: 'd3', domainName: '3. Carbon (PCF)', name: 'Main Plant Manufacturing Stage PCF', legal: 'Annex II, 2(b)', desc: 'Cell manufacturing and battery pack assembly electricity and thermal emissions', owner: 'Factory MES', tier: 'Audit Tier', date: '2026-08-18' },
-  { no: '27', domain: 'd3', domainName: '3. Carbon (PCF)', name: 'Distribution & Transport Logistics Stage PCF', legal: 'Annex II, 2(c)', desc: 'Freight transport emissions from plant to EU port of entry', owner: 'Logistics', tier: 'Audit Tier', date: '2026-08-18' },
-  { no: '28', domain: 'd3', domainName: '3. Carbon (PCF)', name: 'End-of-Life & Recycling Credit PCF', legal: 'Annex II, 2(d)', desc: 'Disassembly and metallurgical material recovery allocation', owner: 'LCA Model', tier: 'Audit Tier', date: '2026-08-18' },
+  { cf: true, no: '24', domain: 'd3', domainName: '3. Carbon (PCF)', name: 'Lifecycle Carbon Footprint Total (kg CO₂e/kWh)', legal: 'Article 7 & II', desc: 'Total cradle-to-grave GHG emissions per kWh rated capacity', owner: 'LCA Team', tier: 'Public', date: '2025-02-18' },
+  { cf: true, no: '25', domain: 'd3', domainName: '3. Carbon (PCF)', name: 'Raw Material Acquisition Stage PCF', legal: 'Annex II, 2(a)', desc: 'Upstream mining, refining, and precursor synthesis emissions', owner: 'Supply Chain', tier: 'Audit Tier', date: '2025-02-18' },
+  { cf: true, no: '26', domain: 'd3', domainName: '3. Carbon (PCF)', name: 'Main Plant Manufacturing Stage PCF', legal: 'Annex II, 2(b)', desc: 'Cell manufacturing and battery pack assembly electricity and thermal emissions', owner: 'Factory MES', tier: 'Audit Tier', date: '2025-02-18' },
+  { cf: true, no: '27', domain: 'd3', domainName: '3. Carbon (PCF)', name: 'Distribution & Transport Logistics Stage PCF', legal: 'Annex II, 2(c)', desc: 'Freight transport emissions from plant to EU port of entry', owner: 'Logistics', tier: 'Audit Tier', date: '2025-02-18' },
+  { cf: true, no: '28', domain: 'd3', domainName: '3. Carbon (PCF)', name: 'End-of-Life & Recycling Credit PCF', legal: 'Annex II, 2(d)', desc: 'Disassembly and metallurgical material recovery allocation', owner: 'LCA Model', tier: 'Audit Tier', date: '2025-02-18' },
   { no: '29', domain: 'd3', domainName: '3. Carbon (PCF)', name: 'Carbon Footprint Performance Class Label', legal: 'Article 7(2)', desc: 'Official A, B, C, D, E threshold class label for EV traction batteries', owner: 'Official Match', tier: 'Public', date: '2026-08-18' },
   { no: '30', domain: 'd3', domainName: '3. Carbon (PCF)', name: 'Maximum Carbon Footprint Threshold Verification', legal: 'Article 7(3)', desc: 'Proof of compliance below maximum statutory lifecycle carbon cap', owner: 'Notified Body', tier: 'Customs/Public', date: '2028-02-18' },
-  { no: '31', domain: 'd3', domainName: '3. Carbon (PCF)', name: 'Independent Third-Party LCA Verification Statement', legal: 'Article 7(1)', desc: 'Accredited verifier statement under ISO 14067 & EU PEFCR rules', owner: 'Auditor', tier: 'Public', date: '2026-08-18' },
+  { cf: true, no: '31', domain: 'd3', domainName: '3. Carbon (PCF)', name: 'Independent Third-Party LCA Verification Statement', legal: 'Article 7(1)', desc: 'Accredited verifier statement under ISO 14067 & EU PEFCR rules', owner: 'Auditor', tier: 'Public', date: '2025-02-18' },
   { no: '32', domain: 'd3', domainName: '3. Carbon (PCF)', name: 'Supply Chain Due Diligence Policy & Audit', legal: 'Articles 48-53', desc: 'OECD framework third-party social responsibility and human rights audit', owner: 'Corporate ESG', tier: 'Public/Customs', date: '2027-08-18' },
 
   // Domain 4: Performance & Durability (10 items)
@@ -208,11 +208,12 @@ const checklistItems = [
                     {item.tier}
                   </span>
                 </td>
-                <td class="p-3 font-mono text-slate-500 text-[11px] whitespace-nowrap">{item.date}</td>
+                <td class="p-3 font-mono text-slate-500 text-[11px] whitespace-nowrap">{item.date}{item.cf ? <sup class="text-cyan-700 font-bold">†</sup> : null}</td>
               </tr>
             ))}
           </tbody>
         </table>
+        <p class="mt-3 text-[11px] leading-relaxed text-slate-500 max-w-3xl">† Carbon footprint declaration dates under Article 7(1) differ by battery category: electric vehicle batteries 18 February 2025, rechargeable industrial batteries above 2 kWh 18 February 2026, LMT batteries 18 August 2028, industrial batteries with external storage 18 August 2030. Each applies from that date or 12 months after the relevant delegated and implementing acts enter into force, whichever is later. Performance class dates under Article 7(2) are separate: 18 August 2026 for electric vehicle batteries.</p>
       </div>
     </div>
 

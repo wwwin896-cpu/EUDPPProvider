@@ -36,14 +36,14 @@ const checklistItems = [
   { no: '21', domain: 'd2', name: 'Gerecycled Aandeel Nikkel (%)', legal: 'Artikel 8(1)', desc: 'Gedeclareerd percentage gerecycled nikkel (Vanaf 2031 verplicht: ≥6%)', owner: 'Kathodematerialen', tier: 'Openbaar', date: '2028-08-18' },
   { no: '22', domain: 'd2', name: 'Gerecycled Aandeel Lood (%)', legal: 'Artikel 8(1)', desc: 'Gedeclareerd percentage gerecycled lood (Vanaf 2031 verplicht: ≥85%)', owner: 'Leverancier', tier: 'Openbaar', date: '2028-08-18' },
   { no: '23', domain: 'd2', name: 'REACH / RoHS Conformiteitsverklaring', legal: 'Bijlage XIII, 2(d)', desc: 'SVHC-kandidaatstoffenverklaring (<0,1%) & zware metalen grenswaarden', owner: 'Pack-Fabrikant', tier: 'Openbaar', date: '2027-02-18' },
-  { no: '24', domain: 'd3', name: 'Totale Koolstofvoetafdruk Levenscyclus (PCF)', legal: 'Artikel 7 & II', desc: 'Totale uitstoot in kg CO₂e / kWh nominale capaciteit', owner: 'LCA Team', tier: 'Openbaar', date: '2026-08-18' },
-  { no: '25', domain: 'd3', name: 'Uitstoot Grondstoffase (Raw Materials)', legal: 'Bijlage II, 2(a)', desc: 'Mijnbouw-, raffinage- en precursorsynthese-emissies', owner: 'Toeleveringsketen', tier: 'Audit Niveau', date: '2026-08-18' },
-  { no: '26', domain: 'd3', name: 'Uitstoot Hoofdfabricagefase (Manufacturing)', legal: 'Bijlage II, 2(b)', desc: 'Celproductie en batterijpack-assemblage processen', owner: 'Fabriek MES', tier: 'Audit Niveau', date: '2026-08-18' },
-  { no: '27', domain: 'd3', name: 'Uitstoot Transport & Logistiek', legal: 'Bijlage II, 2(c)', desc: 'Transportemissies naar de EU-invoerhaven', owner: 'Logistiek', tier: 'Audit Niveau', date: '2026-08-18' },
-  { no: '28', domain: 'd3', name: 'Uitstoot Einde Levensduur & Recycling', legal: 'Bijlage II, 2(d)', desc: 'Demontage en metallurgische terugwinningskredieten', owner: 'LCA Model', tier: 'Audit Niveau', date: '2026-08-18' },
+  { cf: true, no: '24', domain: 'd3', name: 'Totale Koolstofvoetafdruk Levenscyclus (PCF)', legal: 'Artikel 7 & II', desc: 'Totale uitstoot in kg CO₂e / kWh nominale capaciteit', owner: 'LCA Team', tier: 'Openbaar', date: '2025-02-18' },
+  { cf: true, no: '25', domain: 'd3', name: 'Uitstoot Grondstoffase (Raw Materials)', legal: 'Bijlage II, 2(a)', desc: 'Mijnbouw-, raffinage- en precursorsynthese-emissies', owner: 'Toeleveringsketen', tier: 'Audit Niveau', date: '2025-02-18' },
+  { cf: true, no: '26', domain: 'd3', name: 'Uitstoot Hoofdfabricagefase (Manufacturing)', legal: 'Bijlage II, 2(b)', desc: 'Celproductie en batterijpack-assemblage processen', owner: 'Fabriek MES', tier: 'Audit Niveau', date: '2025-02-18' },
+  { cf: true, no: '27', domain: 'd3', name: 'Uitstoot Transport & Logistiek', legal: 'Bijlage II, 2(c)', desc: 'Transportemissies naar de EU-invoerhaven', owner: 'Logistiek', tier: 'Audit Niveau', date: '2025-02-18' },
+  { cf: true, no: '28', domain: 'd3', name: 'Uitstoot Einde Levensduur & Recycling', legal: 'Bijlage II, 2(d)', desc: 'Demontage en metallurgische terugwinningskredieten', owner: 'LCA Model', tier: 'Audit Niveau', date: '2025-02-18' },
   { no: '29', domain: 'd3', name: 'Koolstofprestatieklasse Label (A–E)', legal: 'Artikel 7(2)', desc: 'Officiële klasse A, B, C, D, E drempelindeling voor EV-batterijen', owner: 'Officiële Vergelijking', tier: 'Openbaar', date: '2026-08-18' },
   { no: '30', domain: 'd3', name: 'Verificatie Maximale Koolstofdrempel', legal: 'Artikel 7(3)', desc: 'Bewijs van naleving onder het wettelijke maximale CO₂-plafond', owner: 'Aangemelde Instantie', tier: 'Douane/Openbaar', date: '2028-02-18' },
-  { no: '31', domain: 'd3', name: 'Onafhankelijke Derde Partij LCA-Verklaring', legal: 'Artikel 7(1)', desc: 'Gecertificeerde verklaring conform ISO 14067 & EU PEFCR regels', owner: 'Auditor', tier: 'Openbaar', date: '2026-08-18' },
+  { cf: true, no: '31', domain: 'd3', name: 'Onafhankelijke Derde Partij LCA-Verklaring', legal: 'Artikel 7(1)', desc: 'Gecertificeerde verklaring conform ISO 14067 & EU PEFCR regels', owner: 'Auditor', tier: 'Openbaar', date: '2025-02-18' },
   { no: '32', domain: 'd3', name: 'Passende Zorgvuldigheid in de Keten (Due Diligence)', legal: 'Artikelen 48-53', desc: 'OESO-kader auditrapport over maatschappelijke verantwoordelijkheid', owner: 'Corporate ESG', tier: 'Openbaar/Douane', date: '2027-08-18' },
   { no: '33', domain: 'd4', name: 'Nominale Capaciteit (Ah)', legal: 'Bijlage XIII, 3(a)', desc: 'Capaciteit in Ampère-uur onder gestandaardiseerde testcycli', owner: 'Celspecificatie', tier: 'Openbaar', date: '2027-02-18' },
   { no: '34', domain: 'd4', name: 'Nominale Systeemspanning (V)', legal: 'Bijlage XIII, 3(b)', desc: 'Nominale DC-bedrijfsspanning (bijv. 400V, 800V, 1500V)', owner: 'Pack-Specificatie', tier: 'Openbaar', date: '2027-02-18' },
@@ -193,11 +193,12 @@ const checklistItems = [
                     {item.tier}
                   </span>
                 </td>
-                <td class="p-3 font-mono text-slate-500 text-[11px] whitespace-nowrap">{item.date}</td>
+                <td class="p-3 font-mono text-slate-500 text-[11px] whitespace-nowrap">{item.date}{item.cf ? <sup class="text-cyan-700 font-bold">†</sup> : null}</td>
               </tr>
             ))}
           </tbody>
         </table>
+        <p class="mt-3 text-[11px] leading-relaxed text-slate-500 max-w-3xl">† De termijnen voor de CO₂-voetafdrukverklaring op grond van artikel 7, lid 1, verschillen per batterijcategorie: batterijen voor elektrische voertuigen 18 februari 2025, oplaadbare industriële batterijen boven 2 kWh 18 februari 2026, LMT-batterijen 18 augustus 2028, industriële batterijen met externe opslag 18 augustus 2030. Elke datum geldt vanaf die dag of 12 maanden na de inwerkingtreding van de betreffende gedelegeerde en uitvoeringshandelingen, al naar gelang welke later valt. De termijnen voor de prestatieklassen op grond van artikel 7, lid 2, staan daar los van: 18 augustus 2026 voor batterijen van elektrische voertuigen.</p>
       </div>
     </div>
 

@@ -36,14 +36,14 @@ const checklistItems = [
   { no: '21', domain: 'd2', name: 'Taux de Nickel Recyclé Déclaré (%)', legal: 'Article 8(1)', desc: 'Part de nickel recyclé (Obligatoire ≥6% dès 2031)', owner: 'Matériaux Cathode', tier: 'Public', date: '2028-08-18' },
   { no: '22', domain: 'd2', name: 'Taux de Plomb Recyclé Déclaré (%)', legal: 'Article 8(1)', desc: 'Part de plomb recyclé (Obligatoire ≥85% si applicable)', owner: 'Fournisseur', tier: 'Public', date: '2028-08-18' },
   { no: '23', domain: 'd2', name: 'Déclaration de Conformité REACH / RoHS', legal: 'Annexe XIII, 2(d)', desc: 'Déclaration substances SVHC (<0,1%) et seuils métaux lourds', owner: 'Fabricant Pack', tier: 'Public', date: '2027-02-18' },
-  { no: '24', domain: 'd3', name: 'Empreinte Carbone Totale du Cycle de Vie', legal: 'Article 7 & II', desc: 'Émissions totales en kg CO₂e / kWh de capacité nominale', owner: 'Équipe ACV', tier: 'Public', date: '2026-08-18' },
-  { no: '25', domain: 'd3', name: 'Émissions Étape Extraction Matières Premières', legal: 'Annexe II, 2(a)', desc: 'Extraction minière, raffinage et synthèse amont', owner: 'Chaîne d’approvisionnement', tier: 'Niveau Audit', date: '2026-08-18' },
-  { no: '26', domain: 'd3', name: 'Émissions Étape Fabrication Usine Principale', legal: 'Annexe II, 2(b)', desc: 'Fabrication des cellules et assemblage des packs', owner: 'MES Usine', tier: 'Niveau Audit', date: '2026-08-18' },
-  { no: '27', domain: 'd3', name: 'Émissions Étape Transport & Logistique', legal: 'Annexe II, 2(c)', desc: 'Transport fret vers le port d’entrée de l’UE', owner: 'Logistique', tier: 'Niveau Audit', date: '2026-08-18' },
-  { no: '28', domain: 'd3', name: 'Émissions Fin de Vie & Recyclage (Crédit)', legal: 'Annexe II, 2(d)', desc: 'Crédits alloués pour la récupération des métaux', owner: 'Modèle ACV', tier: 'Niveau Audit', date: '2026-08-18' },
+  { cf: true, no: '24', domain: 'd3', name: 'Empreinte Carbone Totale du Cycle de Vie', legal: 'Article 7 & II', desc: 'Émissions totales en kg CO₂e / kWh de capacité nominale', owner: 'Équipe ACV', tier: 'Public', date: '2025-02-18' },
+  { cf: true, no: '25', domain: 'd3', name: 'Émissions Étape Extraction Matières Premières', legal: 'Annexe II, 2(a)', desc: 'Extraction minière, raffinage et synthèse amont', owner: 'Chaîne d’approvisionnement', tier: 'Niveau Audit', date: '2025-02-18' },
+  { cf: true, no: '26', domain: 'd3', name: 'Émissions Étape Fabrication Usine Principale', legal: 'Annexe II, 2(b)', desc: 'Fabrication des cellules et assemblage des packs', owner: 'MES Usine', tier: 'Niveau Audit', date: '2025-02-18' },
+  { cf: true, no: '27', domain: 'd3', name: 'Émissions Étape Transport & Logistique', legal: 'Annexe II, 2(c)', desc: 'Transport fret vers le port d’entrée de l’UE', owner: 'Logistique', tier: 'Niveau Audit', date: '2025-02-18' },
+  { cf: true, no: '28', domain: 'd3', name: 'Émissions Fin de Vie & Recyclage (Crédit)', legal: 'Annexe II, 2(d)', desc: 'Crédits alloués pour la récupération des métaux', owner: 'Modèle ACV', tier: 'Niveau Audit', date: '2025-02-18' },
   { no: '29', domain: 'd3', name: 'Étiquette de Classe de Performance Carbone', legal: 'Article 7(2)', desc: 'Classification officielle A, B, C, D, E pour batteries VE', owner: 'Rapprochement officiel', tier: 'Public', date: '2026-08-18' },
   { no: '30', domain: 'd3', name: 'Vérification du Seuil Carbone Maximal', legal: 'Article 7(3)', desc: 'Preuve de conformité en dessous du plafond carbone de l’UE', owner: 'Organisme Notifié', tier: 'Douanes/Public', date: '2028-02-18' },
-  { no: '31', domain: 'd3', name: 'Attestation de Vérification ACV Tierce Partie', legal: 'Article 7(1)', desc: 'Déclaration certifiée selon ISO 14067 et règles PEFCR', owner: 'Auditeur tiers', tier: 'Public', date: '2026-08-18' },
+  { cf: true, no: '31', domain: 'd3', name: 'Attestation de Vérification ACV Tierce Partie', legal: 'Article 7(1)', desc: 'Déclaration certifiée selon ISO 14067 et règles PEFCR', owner: 'Auditeur tiers', tier: 'Public', date: '2025-02-18' },
   { no: '32', domain: 'd3', name: 'Politique et Audit de Devoir de Vigilance', legal: 'Articles 48-53', desc: 'Rapport d’audit sociétal et droits humains selon guide OCDE', owner: 'Direction RSE', tier: 'Public/Douanes', date: '2027-08-18' },
   { no: '33', domain: 'd4', name: 'Capacité Nominale (Ah)', legal: 'Annexe XIII, 3(a)', desc: 'Capacité nominale en Ampères-heures en conditions d’essai', owner: 'Spécification Cellule', tier: 'Public', date: '2027-02-18' },
   { no: '34', domain: 'd4', name: 'Tension Nominale du Système (V)', legal: 'Annexe XIII, 3(b)', desc: 'Tension de fonctionnement nominale DC (ex: 400V, 800V, 1500V)', owner: 'Spécification Pack', tier: 'Public', date: '2027-02-18' },
@@ -193,11 +193,12 @@ const checklistItems = [
                     {item.tier}
                   </span>
                 </td>
-                <td class="p-3 font-mono text-slate-500 text-[11px] whitespace-nowrap">{item.date}</td>
+                <td class="p-3 font-mono text-slate-500 text-[11px] whitespace-nowrap">{item.date}{item.cf ? <sup class="text-cyan-700 font-bold">†</sup> : null}</td>
               </tr>
             ))}
           </tbody>
         </table>
+        <p class="mt-3 text-[11px] leading-relaxed text-slate-500 max-w-3xl">† Les dates de déclaration de l’empreinte carbone au titre de l’article 7, paragraphe 1, dépendent de la catégorie de batterie : batteries de véhicules électriques 18 février 2025, batteries industrielles rechargeables de plus de 2 kWh 18 février 2026, batteries LMT 18 août 2028, batteries industrielles à stockage externe 18 août 2030. Chaque date s’applique à compter de ce jour ou 12 mois après l’entrée en vigueur des actes délégués et d’exécution correspondants, la date la plus tardive prévalant. Les dates des classes de performance (article 7, paragraphe 2) sont distinctes : 18 août 2026 pour les batteries de véhicules électriques.</p>
       </div>
     </div>
 

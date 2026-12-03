@@ -36,14 +36,14 @@ const checklistItems = [
   { no: '21', domain: 'd2', name: 'Rezyklatanteil Nickel (%)', legal: 'Artikel 8(1)', desc: 'Deklarierter Recyclinganteil Nickel (Ab 2031 Pflicht: ≥6%)', owner: 'Materiallieferant', tier: 'Öffentlich', date: '2028-08-18' },
   { no: '22', domain: 'd2', name: 'Rezyklatanteil Blei (%)', legal: 'Artikel 8(1)', desc: 'Deklarierter Recyclinganteil Blei (Ab 2031 Pflicht: ≥85%)', owner: 'Materiallieferant', tier: 'Öffentlich', date: '2028-08-18' },
   { no: '23', domain: 'd2', name: 'REACH / RoHS Konformitätserklärung', legal: 'Anhang XIII, 2(d)', desc: 'SVHC-Kandidatenstofferklärung (<0,1%) & Schwermetallgrenzwerte', owner: 'Hersteller', tier: 'Öffentlich', date: '2027-02-18' },
-  { no: '24', domain: 'd3', name: 'Gesamter CO₂-Fußabdruck (kg CO₂e/kWh)', legal: 'Artikel 7 & II', desc: 'Treibhausgasemissionen von der Wiege bis zur Bahre je kWh Nennenergie', owner: 'LCA-Team', tier: 'Öffentlich', date: '2026-08-18' },
-  { no: '25', domain: 'd3', name: 'CO₂-Emissionen Rohstoffgewinnung', legal: 'Anhang II, 2(a)', desc: 'Vorgelagerte Bergbau-, Veredelungs- und Syntheseprozesse', owner: 'Lieferkette', tier: 'Audit-Ebene', date: '2026-08-18' },
-  { no: '26', domain: 'd3', name: 'CO₂-Emissionen Hauptwerk-Herstellung', legal: 'Anhang II, 2(b)', desc: 'Zellfertigung und Batteriepackmontage (Strom/Wärme)', owner: 'Werk-MES', tier: 'Audit-Ebene', date: '2026-08-18' },
-  { no: '27', domain: 'd3', name: 'CO₂-Emissionen Transport & Logistik', legal: 'Anhang II, 2(c)', desc: 'Transportemissionen bis zum EU-Einfuhrhafen', owner: 'Logistik', tier: 'Audit-Ebene', date: '2026-08-18' },
-  { no: '28', domain: 'd3', name: 'CO₂-Emissionen Recycling & EoL', legal: 'Anhang II, 2(d)', desc: 'Demontage und Gutschriften für metallurgische Rückgewinnung', owner: 'LCA-Modell', tier: 'Audit-Ebene', date: '2026-08-18' },
+  { cf: true, no: '24', domain: 'd3', name: 'Gesamter CO₂-Fußabdruck (kg CO₂e/kWh)', legal: 'Artikel 7 & II', desc: 'Treibhausgasemissionen von der Wiege bis zur Bahre je kWh Nennenergie', owner: 'LCA-Team', tier: 'Öffentlich', date: '2025-02-18' },
+  { cf: true, no: '25', domain: 'd3', name: 'CO₂-Emissionen Rohstoffgewinnung', legal: 'Anhang II, 2(a)', desc: 'Vorgelagerte Bergbau-, Veredelungs- und Syntheseprozesse', owner: 'Lieferkette', tier: 'Audit-Ebene', date: '2025-02-18' },
+  { cf: true, no: '26', domain: 'd3', name: 'CO₂-Emissionen Hauptwerk-Herstellung', legal: 'Anhang II, 2(b)', desc: 'Zellfertigung und Batteriepackmontage (Strom/Wärme)', owner: 'Werk-MES', tier: 'Audit-Ebene', date: '2025-02-18' },
+  { cf: true, no: '27', domain: 'd3', name: 'CO₂-Emissionen Transport & Logistik', legal: 'Anhang II, 2(c)', desc: 'Transportemissionen bis zum EU-Einfuhrhafen', owner: 'Logistik', tier: 'Audit-Ebene', date: '2025-02-18' },
+  { cf: true, no: '28', domain: 'd3', name: 'CO₂-Emissionen Recycling & EoL', legal: 'Anhang II, 2(d)', desc: 'Demontage und Gutschriften für metallurgische Rückgewinnung', owner: 'LCA-Modell', tier: 'Audit-Ebene', date: '2025-02-18' },
   { no: '29', domain: 'd3', name: 'CO₂-Leistungsklassen-Kennzeichnung', legal: 'Artikel 7(2)', desc: 'Offizielle A–E Klassifizierung für Traktionsbatterien', owner: 'Offizieller Abgleich', tier: 'Öffentlich', date: '2026-08-18' },
   { no: '30', domain: 'd3', name: 'Maximaler CO₂-Schwellenwert-Nachweis', legal: 'Artikel 7(3)', desc: 'Nachweis der Einhaltung unterhalb der gesetzlichen CO₂-Obergrenze', owner: 'Benannte Stelle', tier: 'Zoll/Öffentlich', date: '2028-02-18' },
-  { no: '31', domain: 'd3', name: 'Unabhängige Dritte LCA-Prüferklärung', legal: 'Artikel 7(1)', desc: 'Zertifizierte Bestätigung gemäß ISO 14067 & EU PEFCR Regeln', owner: 'Zertifizierer', tier: 'Öffentlich', date: '2026-08-18' },
+  { cf: true, no: '31', domain: 'd3', name: 'Unabhängige Dritte LCA-Prüferklärung', legal: 'Artikel 7(1)', desc: 'Zertifizierte Bestätigung gemäß ISO 14067 & EU PEFCR Regeln', owner: 'Zertifizierer', tier: 'Öffentlich', date: '2025-02-18' },
   { no: '32', domain: 'd3', name: 'Sorgfaltspflichten in der Lieferkette', legal: 'Artikel 48-53', desc: 'OECD-konformer Sorgfaltspflichtbericht und externe Auditierung', owner: 'Unternehmens-ESG', tier: 'Öffentlich/Zoll', date: '2027-08-18' },
   { no: '33', domain: 'd4', name: 'Nennkapazität (Ah)', legal: 'Anhang XIII, 3(a)', desc: 'Kapazität in Amperestunden unter Standardprüfbedingungen', owner: 'Zellspezifikation', tier: 'Öffentlich', date: '2027-02-18' },
   { no: '34', domain: 'd4', name: 'Nennspannung des Systems (V)', legal: 'Anhang XIII, 3(b)', desc: 'Nominale DC-Betriebsspannung (z.B. 400V, 800V, 1500V)', owner: 'Pack-Spezifikation', tier: 'Öffentlich', date: '2027-02-18' },
@@ -193,11 +193,12 @@ const checklistItems = [
                     {item.tier}
                   </span>
                 </td>
-                <td class="p-3 font-mono text-slate-500 text-[11px] whitespace-nowrap">{item.date}</td>
+                <td class="p-3 font-mono text-slate-500 text-[11px] whitespace-nowrap">{item.date}{item.cf ? <sup class="text-cyan-700 font-bold">†</sup> : null}</td>
               </tr>
             ))}
           </tbody>
         </table>
+        <p class="mt-3 text-[11px] leading-relaxed text-slate-500 max-w-3xl">† Die Fristen für die CO₂-Fußabdruck-Erklärung nach Artikel 7 Absatz 1 hängen von der Batteriekategorie ab: Elektrofahrzeugbatterien 18. Februar 2025, wiederaufladbare Industriebatterien über 2 kWh 18. Februar 2026, LMT-Batterien 18. August 2028, Industriebatterien mit externer Speicherung 18. August 2030. Maßgeblich ist der spätere Zeitpunkt aus diesem Datum und 12 Monaten nach Inkrafttreten der zugehörigen delegierten Rechtsakte und Durchführungsrechtsakte. Die Fristen der Leistungsklassen nach Artikel 7 Absatz 2 gelten gesondert: 18. August 2026 für Elektrofahrzeugbatterien.</p>
       </div>
     </div>
 
