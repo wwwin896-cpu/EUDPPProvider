@@ -1,58 +1,30 @@
 import type { APIRoute } from 'astro';
-import { execSync } from 'node:child_process';
-import { existsSync } from 'node:fs';
+import pageDates from '../data/page-dates.json';
 
 /**
- * lastmod is derived from git: the date of the newest commit that touched the
- * source file a URL is rendered from. Reporting the build timestamp on every
- * deploy is a known signal-quality problem and makes crawlers discount the field.
+ * lastmod is the date of the newest commit that touched the source file a URL is
+ * rendered from. Reporting the build timestamp on every deploy is a known
+ * signal-quality problem and makes crawlers discount the field.
  *
- * Two guards keep this honest:
+ * The git walk lives in scripts/page-dates.mjs (npm prebuild) and lands in
+ * src/data/page-dates.json. The route imports no Node builtins on purpose:
+ * Cloudflare's `wrangler deploy` re-builds with the Cloudflare adapter and tries
+ * to bundle every endpoint into the worker, where node:child_process fails to
+ * resolve and the whole deploy dies.
+ *
+ * Two guards keep the dates honest:
  *  - commits that only shuffle files, formatting, tests or CI never move a date,
  *    so metadata-only work does not claim freshness for the pages themselves.
  *    The skip list is deliberately narrow: in this repo `refactor(copy)` and
  *    `docs(geo)` have both rewritten user-visible copy and cited clauses, so
  *    treating those prefixes as non-content would hide real page edits;
- *  - on a shallow clone (CI checkouts are often depth 1) there is no history to
- *    read, so we fall back to the curated constants below instead of emitting
- *    today's date for all 142 URLs.
+ *  - on a shallow clone (CI checkouts are often depth 1) the map is empty and we
+ *    fall back to the curated constants below instead of stamping today on all
+ *    142 URLs.
  */
 
-const SUBJECT_SKIP = /^(chore|test|ci|build|style)(\(|!?:)/i;
-
-function gitFileDates(): Map<string, string> | null {
-  try {
-    const depth = Number(execSync('git rev-list --count HEAD', { encoding: 'utf8' }).trim());
-    if (!Number.isFinite(depth) || depth < 10) return null;
-
-    const raw = execSync('git log --no-merges --format=@@%cs%x09%s --name-only', {
-      encoding: 'utf8',
-      maxBuffer: 64 * 1024 * 1024,
-    });
-
-    // git log walks newest first, so the first date seen for a path is its latest.
-    const dates = new Map<string, string>();
-    let date: string | null = null;
-    let skip = false;
-
-    for (const rawLine of raw.split('\n')) {
-      const line = rawLine.trim();
-      if (line.startsWith('@@')) {
-        const [d, subject] = line.slice(2).split('\t');
-        date = d || null;
-        skip = SUBJECT_SKIP.test(subject || '');
-        continue;
-      }
-      if (!line || !date || skip) continue;
-      if (!dates.has(line)) dates.set(line, date);
-    }
-    return dates;
-  } catch {
-    return null;
-  }
-}
-
-const FILE_DATES = gitFileDates();
+const FILE_DATES: Record<string, string> =
+  (pageDates as { dates?: Record<string, string> }).dates || {};
 
 /** Curated dates, used only when git history is unavailable. */
 const CONTENT_UPDATED = '2026-11-26';
@@ -169,15 +141,19 @@ function fallbackLastmod(sub: string, lang: string): string {
 }
 
 function lastmodFor(sub: string, lang: string): string {
-  if (FILE_DATES) {
-    const found = sourcesFor(sub, lang)
-      .map((file) => (existsSync(file) ? FILE_DATES.get(file) : undefined))
-      .filter((d): d is string => Boolean(d))
-      .sort();
-    if (found.length > 0) return found[found.length - 1];
-  }
+  // The map only contains files that exist, so a missing candidate simply
+  // misses; no filesystem probe is needed.
+  const found = sourcesFor(sub, lang)
+    .map((file) => FILE_DATES[file])
+    .filter((d): d is string => Boolean(d))
+    .sort();
+  if (found.length > 0) return found[found.length - 1];
   return fallbackLastmod(sub, lang);
 }
+
+// Emit as a static asset so the Cloudflare adapter never bundles this route
+// into the worker.
+export const prerender = true;
 
 export const GET: APIRoute = () => {
   const urls: string[] = [];
