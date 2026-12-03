@@ -1,11 +1,11 @@
----
+﻿---
 import Layout from '../../../layouts/Layout.astro';
 import FaqBlock from '../../../components/FaqBlock.astro';
 
 const faqs = [
   {
     question: "欧盟电池碳足迹 (PCF) 申报与分级要求何时强制执行？",
-    answer: "根据欧盟新电池法 (EU 2023/1542) 第 7 条规定，自 2026 年 8 月 18 日起，进入欧盟市场的电动汽车 (EV) 动力电池必须强制附带经第三方核验的碳足迹声明；2027 年 2 月 18 日起强制展示 A-E 碳足迹性能等级标签；2028 年 2 月 18 日起正式执行最高碳足迹限值（超标产品严禁进入欧盟市场）。"
+    answer: "第 7 条包含两组互不相同的日期。碳足迹声明（第 7(1) 条）：EV 动力电池自 2025 年 2 月 18 日起、容量 >2kWh 的可充工业电池（纯外部储能除外）自 2026 年 2 月 18 日起、轻型车电池（LMT）自 2028 年 8 月 18 日起。A-E 碳足迹性能等级标签（第 7(2) 条）：EV 动力电池自 2026 年 8 月 18 日起、上述工业电池自 2027 年 8 月 18 日起。最高碳足迹限值（第 7(3) 条）：EV 自 2028 年 2 月 18 日起。每组日期均按其与授权法案、实施法案生效日中较晚者起算，两项法案目前均未通过，因此以上日期尚未起算。"
   },
   {
     question: "电池碳足迹核算必须涵盖哪些生命周期阶段？",
@@ -19,14 +19,14 @@ const faqs = [
 ---
 
 <Layout
-  title="欧盟电池碳足迹 (PCF) A-E 等级标签与 2026 年 8 月申报细则 | EU DPP Provider"
+  title="欧盟电池碳足迹 (PCF) A-E 等级标签与第 7 条日期矩阵 | EU DPP Provider"
   description="深度解析欧盟新电池法 (EU 2023/1542) 第 7 条碳足迹强制申报、ISO 14067 核算方法学、A-E 分级阈值及第三方公告机构核验要求。"
   type="article"
   faqs={faqs}
   article={{
-    headline: '欧盟电池碳足迹 (PCF) A-E 等级标签：核算方法学、验证细则与 2026 年 8 月申报节点',
+    headline: '欧盟电池碳足迹 (PCF) A-E 等级标签：核算方法学、验证细则与第 7 条日期矩阵',
     datePublished: '2026-11-24',
-    dateModified: '2026-11-27',
+    dateModified: '2026-12-03',
     author: 'EU DPP 欧洲合规研究组',
     about: ['欧盟新电池法 (EU) 2023/1542', '电池碳足迹', 'ISO 14067', 'PEFCR']
   }}
@@ -51,7 +51,7 @@ const faqs = [
       </div>
 
       <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight mb-4">
-        欧盟电池碳足迹 (PCF) A-E 等级标签：核算方法学、验证细则与 2026 年 8 月申报节点深度解读
+        欧盟电池碳足迹 (PCF) A-E 等级标签：核算方法学、验证细则与第 7 条日期矩阵
       </h1>
 
       <div class="flex items-center gap-3 text-xs text-slate-500 pb-6 border-b border-slate-200">
@@ -59,7 +59,7 @@ const faqs = [
         <span>•</span>
         <span>严格对照 DG ENV 内部市场规则校验</span>
         <span>•</span>
-        <span>最近复核 2026-11-27</span>
+        <span>最近复核 2026-12-03</span>
       </div>
     </div>
 
@@ -69,7 +69,7 @@ const faqs = [
       <div class="neo-surface p-6 bg-cyan-50/50 border-cyan-200 rounded-2xl">
         <h2 class="text-base font-bold text-cyan-950 mb-2">核心结论（直接回答）</h2>
         <p class="text-xs text-slate-700 leading-relaxed mb-0">
-          自 2026 年 8 月 18 日起，所有进入欧盟市场的动力电池（EV Batteries）必须附带全生命周期碳足迹声明文件，并接受独立第三方公告机构（Notified Body）的符合性评估。本文系统拆解四大生命周期阶段的边界划分、A-E 能效标签评级逻辑与企业数据准备路径。
+          第 7 条把两件事分开规定，而市场摘要常把它们合成一句。碳足迹<strong>声明</strong>（第 7(1) 条）：EV 动力电池自 2025 年 2 月 18 日起、容量 &gt;2kWh 的可充工业电池自 2026 年 2 月 18 日起。A-E <strong>性能等级标签</strong>（第 7(2) 条）：EV 动力电池自 2026 年 8 月 18 日起 —— 这个日期被引用得最多，但它是标签日，不是声明日。所有日期均按"与授权法案、实施法案生效日中较晚者"起算，而两项法案均未通过，因此尚未起算。本文系统拆解四大生命周期阶段的边界划分、A-E 等级评级逻辑与企业数据准备路径。
         </p>
       </div>
 
@@ -85,19 +85,39 @@ const faqs = [
           </thead>
           <tbody class="divide-y divide-slate-200">
             <tr>
+              <td class="p-3 font-mono font-bold text-cyan-800">2025 年 2 月 18 日</td>
+              <td class="p-3">碳足迹声明，第 7(1) 条 — 按型号、按工厂出具，四项生命周期阶段分列</td>
+              <td class="p-3">EV 动力电池</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-mono font-bold text-cyan-800">2026 年 2 月 18 日</td>
+              <td class="p-3">碳足迹声明，第 7(1) 条</td>
+              <td class="p-3">容量 &gt;2kWh 的可充工业电池（纯外部储能除外）</td>
+            </tr>
+            <tr>
               <td class="p-3 font-mono font-bold text-cyan-800">2026 年 8 月 18 日</td>
-              <td class="p-3">强制提交碳足迹声明（kg CO₂e/kWh）及第三方验证报告</td>
-              <td class="p-3">EV 动力电池、轻型车电池 (&le;25kg)、工业电池 (&gt;2kWh)</td>
+              <td class="p-3">A-E 碳足迹性能等级标签，第 7(2) 条 — 等级标在标签上，不写在声明里</td>
+              <td class="p-3">仅 EV 动力电池</td>
             </tr>
             <tr>
               <td class="p-3 font-mono font-bold text-cyan-800">2027 年 2 月 18 日</td>
-              <td class="p-3">二维码电池护照强制生效（附录 XIII 数据字段联网）</td>
-              <td class="p-3">所有进入欧盟市场的目标电池</td>
+              <td class="p-3">电池护照二维码与注册簿登记，第 77–78 条及附录 XIII</td>
+              <td class="p-3">EV、轻型车（LMT）、工业电池</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-mono font-bold text-cyan-800">2027 年 8 月 18 日</td>
+              <td class="p-3">A-E 碳足迹性能等级标签，第 7(2) 条</td>
+              <td class="p-3">容量 &gt;2kWh 的可充工业电池（纯外部储能除外）</td>
             </tr>
             <tr>
               <td class="p-3 font-mono font-bold text-cyan-800">2028 年 2 月 18 日</td>
-              <td class="p-3">执行最高碳足迹限值标准（超标电池禁止进入欧盟市场）</td>
-              <td class="p-3">全欧盟统一市场准入红线</td>
+              <td class="p-3">最高全生命周期碳足迹限值，第 7(3) 条 — 技术文档须证明申报值低于授权法案设定的阈值</td>
+              <td class="p-3">EV 动力电池（工业电池 2029-02-18、LMT 2031-08-18、外部储能 2033-08-18）</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-mono font-bold text-cyan-800">2028 年 8 月 18 日</td>
+              <td class="p-3">碳足迹声明，第 7(1) 条</td>
+              <td class="p-3">轻型车电池（LMT，&le;25kg）</td>
             </tr>
           </tbody>
         </table>

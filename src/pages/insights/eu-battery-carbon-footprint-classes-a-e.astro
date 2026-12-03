@@ -1,11 +1,11 @@
----
+﻿---
 import Layout from '../../layouts/Layout.astro';
 import FaqBlock from '../../components/FaqBlock.astro';
 
 const faqs = [
   {
     question: "When do the EU Battery Carbon Footprint (PCF) rules become mandatory?",
-    answer: "Under Regulation (EU) 2023/1542, the carbon footprint declaration and A-E performance classes mandatory enforcement begins on August 18, 2026 for electric vehicle (EV) batteries, followed by rechargeable industrial batteries with a capacity >2kWh."
+    answer: "Article 7 of Regulation (EU) 2023/1542 sets two separate dates, not one. The carbon footprint declaration under Article 7(1) applies from 18 February 2025 for EV batteries, 18 February 2026 for rechargeable industrial batteries above 2 kWh (except those with exclusively external storage), and 18 August 2028 for LMT batteries. The A-E performance class label under Article 7(2) applies from 18 August 2026 for EV batteries and 18 August 2027 for the same industrial batteries. Each date runs on a \"later of\" rule tied to the delegated act establishing the methodology and the implementing act establishing the declaration format; neither has been adopted, so none of these dates has started."
   },
   {
     question: "What lifecycle stages must be included in the battery carbon footprint calculation?",
@@ -20,13 +20,13 @@ const faqs = [
 
 <Layout
   title="EU Battery Carbon Footprint Classes A-E: 2026 Rules"
-  description="Carbon footprint declaration rules under Regulation (EU) 2023/1542: ISO 14067 LCA methodology, A-E class thresholds and the 18 August 2026 deadline."
+  description="Article 7 carbon footprint rules under Regulation (EU) 2023/1542: ISO 14067 method, A-E class thresholds, and why declaration and label dates differ."
   type="article"
   faqs={faqs}
   article={{
     headline: 'EU Battery Carbon Footprint (PCF) Classes A-E: Mandatory Rules and August 2026 Deadlines',
     datePublished: '2026-11-24',
-    dateModified: '2026-11-27',
+    dateModified: '2026-12-03',
     author: 'EU DPP Regulatory Research Team',
     about: ['Regulation (EU) 2023/1542', 'Battery Carbon Footprint', 'ISO 14067', 'PEFCR']
   }}
@@ -59,7 +59,7 @@ const faqs = [
         <span>•</span>
         <span>Verified against DG ENV & JRC Technical Rules</span>
         <span>•</span>
-        <span>Last reviewed Nov 27, 2026</span>
+        <span>Last reviewed Dec 3, 2026</span>
       </div>
     </div>
 
@@ -69,7 +69,7 @@ const faqs = [
       <div class="neo-surface p-6 bg-cyan-50/50 border-cyan-200 rounded-2xl">
         <h2 class="text-base font-bold text-cyan-950 mb-2">Executive Summary (Direct Answer)</h2>
         <p class="text-xs text-slate-700 leading-relaxed mb-0">
-          Starting August 18, 2026, electric vehicle (EV) batteries placed on the European Union market must be accompanied by an official Carbon Footprint Declaration (Article 7) and display an A-E performance class label. This guide explains the mathematical boundaries, Notified Body verification obligations, and data structure required for passport integration.
+          Article 7 of Regulation (EU) 2023/1542 separates two obligations that are often reported as one. The carbon footprint <strong>declaration</strong> (Art. 7(1)) applies from 18 February 2025 for EV batteries and 18 February 2026 for rechargeable industrial batteries above 2 kWh. The A-E <strong>performance class label</strong> (Art. 7(2)) applies from 18 August 2026 for EV batteries — that is the date usually quoted, and it is the label date, not the declaration date. Every date runs on a "later of" rule tied to two acts that have not been adopted, so none has started. This guide explains the mathematical boundaries, third-party verification obligations, and data structure required for passport integration.
         </p>
       </div>
 
@@ -89,19 +89,39 @@ const faqs = [
           </thead>
           <tbody class="divide-y divide-slate-200">
             <tr>
+              <td class="p-3 font-mono font-bold text-cyan-800">February 18, 2025</td>
+              <td class="p-3">Carbon Footprint Declaration, Art. 7(1) — kg CO₂e/kWh per model per plant, with the four lifecycle stages itemised</td>
+              <td class="p-3">EV batteries</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-mono font-bold text-cyan-800">February 18, 2026</td>
+              <td class="p-3">Carbon Footprint Declaration, Art. 7(1)</td>
+              <td class="p-3">Rechargeable industrial &gt;2 kWh, except exclusively external storage</td>
+            </tr>
+            <tr>
               <td class="p-3 font-mono font-bold text-cyan-800">August 18, 2026</td>
-              <td class="p-3">Mandatory Carbon Footprint Declaration (kg CO₂e/kWh) + Third-Party Verification</td>
-              <td class="p-3">EV Batteries, LMT (&le;25kg), Industrial (&gt;2kWh)</td>
+              <td class="p-3">A-E performance class label, Art. 7(2) — the class is declared on the label, not in the declaration</td>
+              <td class="p-3">EV batteries only</td>
             </tr>
             <tr>
               <td class="p-3 font-mono font-bold text-cyan-800">February 18, 2027</td>
-              <td class="p-3">Mandatory Battery Passport QR Code Linkage (Annex XIII)</td>
+              <td class="p-3">Battery passport QR code and registry registration, Arts. 77–78 and Annex XIII</td>
               <td class="p-3">All EV, LMT, and Industrial Batteries</td>
             </tr>
             <tr>
+              <td class="p-3 font-mono font-bold text-cyan-800">August 18, 2027</td>
+              <td class="p-3">A-E performance class label, Art. 7(2)</td>
+              <td class="p-3">Rechargeable industrial &gt;2 kWh, except exclusively external storage</td>
+            </tr>
+            <tr>
               <td class="p-3 font-mono font-bold text-cyan-800">February 18, 2028</td>
-              <td class="p-3">Maximum Carbon Threshold Caps (Prohibition of non-compliant batteries)</td>
-              <td class="p-3">EU-wide Market Entry Prohibition for Over-Threshold Packs</td>
+              <td class="p-3">Maximum life-cycle carbon footprint threshold, Art. 7(3) — technical documentation must show the declared value is below the threshold set in the delegated act</td>
+              <td class="p-3">EV batteries (industrial 2029-02-18, LMT 2031-08-18, external storage 2033-08-18)</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-mono font-bold text-cyan-800">August 18, 2028</td>
+              <td class="p-3">Carbon Footprint Declaration, Art. 7(1)</td>
+              <td class="p-3">LMT batteries (&le;25 kg)</td>
             </tr>
           </tbody>
         </table>

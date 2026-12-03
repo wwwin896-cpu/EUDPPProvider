@@ -1,4 +1,4 @@
-export type InsightSection = {
+﻿export type InsightSection = {
   heading: string;
   paragraphs?: string[];
   bullets?: string[];
@@ -95,9 +95,13 @@ export const insightsLocale: Record<'de' | 'fr' | 'nl', InsightLocalePack> = {
             table: {
               head: ['Datum', 'Pflicht', 'Geltungsbereich'],
               rows: [
-                ['18.08.2026', 'CO2-Fußabdruck-Erklärung (kg CO2e/kWh) inkl. Verifizierung durch Dritte', 'EV-Batterien, LMT (≤25 kg), Industriebatterien (>2 kWh)'],
-                ['18.02.2027', 'Batteriepass per QR-Code nach Anhang XIII', 'Alle EV-, LMT- und Industriebatterien'],
-                ['18.02.2028', 'Höchstwerte für den CO2-Fußabdruck (Marktzutrittsverbot bei Überschreitung)', 'EU-weit'],
+                 ['18.02.2025', 'CO2-Fußabdruck-Erklärung, Art. 7(1) — pro Modell und Werk', 'EV-Batterien'],
+                 ['18.02.2026', 'CO2-Fußabdruck-Erklärung, Art. 7(1)', 'Industriebatterien >2 kWh (außer ausschließlich externe Speicherung)'],
+                 ['18.08.2026', 'Leistungsklasse A–E auf dem Label, Art. 7(2) — die Klasse steht auf dem Label, nicht in der Erklärung', 'Nur EV-Batterien'],
+                 ['18.02.2027', 'Batteriepass per QR-Code und Registereintrag, Art. 77–78 und Anhang XIII', 'Alle EV-, LMT- und Industriebatterien'],
+                 ['18.08.2027', 'Leistungsklasse A–E auf dem Label, Art. 7(2)', 'Industriebatterien >2 kWh (außer ausschließlich externe Speicherung)'],
+                 ['18.02.2028', 'Höchstwert des Lebenszyklus-CO2-Fußabdrucks, Art. 7(3) — technische Unterlagen müssen den Wert unter dem Schwellenwert belegen', 'EV-Batterien (Industrie 2029-02-18, LMT 2031-08-18, externe Speicherung 2033-08-18)'],
+                 ['18.08.2028', 'CO2-Fußabdruck-Erklärung, Art. 7(1)', 'LMT-Batterien (≤25 kg)'],
               ],
             },
           },
@@ -225,12 +229,12 @@ export const insightsLocale: Record<'de' | 'fr' | 'nl', InsightLocalePack> = {
         title: 'Empreinte carbone classes A-E : règles 2026',
         metaTitle: 'Empreinte carbone batteries A-E : règles',
         description:
-          'Déclaration d’empreinte carbone selon le règlement (UE) 2023/1542 : méthodologie ISO 14067, classes A-E et échéance du 18 août 2026.',
+          'Déclaration d’empreinte carbone selon le règlement (UE) 2023/1542 : méthodologie ISO 14067, classes A-E et les deux séries de dates de l’article 7.',
         headline: 'Empreinte carbone des batteries : classes A-E, méthodologie et échéances',
         author: 'EU DPP Regulatory Research Team',
         about: ['Règlement (UE) 2023/1542', 'Empreinte carbone', 'ISO 14067', 'PEFCR'],
         excerpt:
-          'Quelles phases du cycle de vie compter, comment les classes A-E sont attribuées et quelles preuves sont exigées dès le 18 août 2026 pour les batteries de véhicules électriques.',
+          'Quelles phases du cycle de vie compter, comment les classes A-E sont attribuées, et pourquoi la déclaration (art. 7(1)) et l’étiquette (art. 7(2)) ont des dates distinctes.',
         sections: [
           {
             heading: '1. Trois étapes de mise en œuvre',
@@ -240,9 +244,13 @@ export const insightsLocale: Record<'de' | 'fr' | 'nl', InsightLocalePack> = {
             table: {
               head: ['Date', 'Obligation', 'Périmètre'],
               rows: [
-                ['18/08/2026', 'Déclaration d’empreinte carbone (kg CO2e/kWh) avec vérification par un tiers', 'Batteries VE, LMT (≤25 kg), industrielles (>2 kWh)'],
-                ['18/02/2027', 'Passeport batterie via QR code (annexe XIII)', 'Toutes les batteries VE, LMT et industrielles'],
-                ['18/02/2028', 'Seuils maximaux d’empreinte carbone (interdiction de mise sur le marché)', 'Toute l’UE'],
+                 ['18/02/2025', 'Déclaration d’empreinte carbone, art. 7(1) — par modèle et par usine', 'Batteries de véhicules électriques'],
+                 ['18/02/2026', 'Déclaration d’empreinte carbone, art. 7(1)', 'Batteries industrielles >2 kWh (hors stockage exclusivement externe)'],
+                 ['18/08/2026', 'Classe de performance A–E sur l’étiquette, art. 7(2) — la classe figure sur l’étiquette, pas dans la déclaration', 'Batteries de véhicules électriques uniquement'],
+                 ['18/02/2027', 'Passeport batterie via QR code et enregistrement au registre, art. 77–78 et annexe XIII', 'Toutes les batteries VE, LMT et industrielles'],
+                 ['18/08/2027', 'Classe de performance A–E sur l’étiquette, art. 7(2)', 'Batteries industrielles >2 kWh (hors stockage exclusivement externe)'],
+                 ['18/02/2028', 'Seuil maximal d’empreinte carbone sur le cycle de vie, art. 7(3) — la documentation technique doit démontrer une valeur inférieure au seuil', 'Batteries VE (industrielles 18/02/2029, LMT 18/08/2031, stockage externe 18/08/2033)'],
+                 ['18/08/2028', 'Déclaration d’empreinte carbone, art. 7(1)', 'Batteries LMT (≤25 kg)'],
               ],
             },
           },
@@ -371,12 +379,12 @@ export const insightsLocale: Record<'de' | 'fr' | 'nl', InsightLocalePack> = {
         title: 'CO2-voetafdruk klassen A-E: regels 2026',
         metaTitle: 'CO2-voetafdruk batterijen A-E: regels',
         description:
-          'CO2-voetafdrukverklaring volgens Verordening (EU) 2023/1542: ISO 14067-methodiek, klassen A-E en de deadline van 18 augustus 2026.',
+          'CO2-voetafdrukverklaring volgens Verordening (EU) 2023/1542: ISO 14067-methodiek, klassen A-E en de twee datumsets van artikel 7.',
         headline: 'CO2-voetafdruk van batterijen: klassen A-E, methodiek en deadlines',
         author: 'EU DPP Regulatory Research Team',
         about: ['Verordening (EU) 2023/1542', 'CO2-voetafdruk', 'ISO 14067', 'PEFCR'],
         excerpt:
-          'Welke levenscyclusfasen meetellen, hoe klassen A-E worden toegekend en welk bewijs vanaf 18 augustus 2026 verplicht is voor EV-batterijen.',
+          'Welke levenscyclusfasen meetellen, hoe klassen A-E worden toegekend, en waarom de verklaring (art. 7(1)) en het label (art. 7(2)) verschillende datums hebben.',
         sections: [
           {
             heading: '1. Drie implementatiefasen',
@@ -386,9 +394,13 @@ export const insightsLocale: Record<'de' | 'fr' | 'nl', InsightLocalePack> = {
             table: {
               head: ['Datum', 'Verplichting', 'Toepassingsgebied'],
               rows: [
-                ['18-08-2026', 'CO2-voetafdrukverklaring (kg CO2e/kWh) met verificatie door derden', 'EV-batterijen, LMT (≤25 kg), industriële batterijen (>2 kWh)'],
-                ['18-02-2027', 'Batterijpaspoort via QR-code (bijlage XIII)', 'Alle EV-, LMT- en industriële batterijen'],
-                ['18-02-2028', 'Maximale CO2-drempels (markttoegangsverbod bij overschrijding)', 'Heel de EU'],
+                 ['18-02-2025', 'CO2-voetafdrukverklaring, art. 7(1) — per model en per fabriek', 'EV-batterijen'],
+                 ['18-02-2026', 'CO2-voetafdrukverklaring, art. 7(1)', 'Industriële batterijen >2 kWh (behalve uitsluitend externe opslag)'],
+                 ['18-08-2026', 'Prestatieklasse A–E op het label, art. 7(2) — de klasse staat op het label, niet in de verklaring', 'Alleen EV-batterijen'],
+                 ['18-02-2027', 'Batterijpaspoort via QR-code en registratie in het register, art. 77–78 en bijlage XIII', 'Alle EV-, LMT- en industriële batterijen'],
+                 ['18-08-2027', 'Prestatieklasse A–E op het label, art. 7(2)', 'Industriële batterijen >2 kWh (behalve uitsluitend externe opslag)'],
+                 ['18-02-2028', 'Maximale CO2-voetafdruk over de levenscyclus, art. 7(3) — technische documentatie moet aantonen dat de waarde onder de drempel blijft', 'EV-batterijen (industrie 18-02-2029, LMT 18-08-2031, externe opslag 18-08-2033)'],
+                 ['18-08-2028', 'CO2-voetafdrukverklaring, art. 7(1)', 'LMT-batterijen (≤25 kg)'],
               ],
             },
           },
@@ -502,7 +514,7 @@ export const insightsFaqs: Record<'de' | 'fr' | 'nl', Record<string, InsightFaq[
       {
         question: 'Ab wann ist die CO2-Fußabdruck-Erklärung für Batterien verpflichtend?',
         answer:
-          'Die Erklärung inklusive Verifizierung durch eine unabhängige Stelle gilt ab dem 18. August 2026 für EV-Batterien, LMT-Batterien bis 25 kg und Industriebatterien über 2 kWh.',
+          'Artikel 7 enthält zwei Termingruppen. Die Erklärung nach Art. 7(1) gilt ab 18. Februar 2025 für EV-Batterien, ab 18. Februar 2026 für Industriebatterien über 2 kWh (außer ausschließlich externer Speicherung) und ab 18. August 2028 für LMT-Batterien. Die Leistungsklasse A–E nach Art. 7(2) gilt ab 18. August 2026 für EV-Batterien und ab 18. August 2027 für dieselben Industriebatterien. Jede Frist gilt ab dem späteren der beiden Zeitpunkte — Stichtag oder 12 bzw. 18 Monate nach dem delegierten bzw. Durchführungsrechtsakt —, und beide Rechtsakte sind noch nicht erlassen.',
       },
       {
         question: 'Welche Lebenszyklusphasen muss die Berechnung abdecken?',
@@ -540,7 +552,7 @@ export const insightsFaqs: Record<'de' | 'fr' | 'nl', Record<string, InsightFaq[
       {
         question: "À partir de quand la déclaration d'empreinte carbone est-elle obligatoire ?",
         answer:
-          "Depuis le 18 août 2026 pour les batteries de véhicules électriques, les batteries LMT jusqu'à 25 kg et les batteries industrielles de plus de 2 kWh, vérification par un tiers incluse.",
+           "L’article 7 fixe deux séries de dates. La déclaration (art. 7(1)) s’applique à partir du 18 février 2025 pour les batteries de véhicules électriques, du 18 février 2026 pour les batteries industrielles de plus de 2 kWh (hors stockage exclusivement externe) et du 18 août 2028 pour les batteries LMT. L’étiquette de classe A–E (art. 7(2)) s’applique à partir du 18 août 2026 pour les batteries de véhicules électriques et du 18 août 2027 pour ces mêmes batteries industrielles. Chaque date court à partir du plus tardif entre le délai fixé et 12 ou 18 mois après les actes délégué et d’exécution, dont aucun n’est encore adopté.",
       },
       {
         question: 'Quelles étapes du cycle de vie la méthode couvre-t-elle ?',
@@ -578,7 +590,7 @@ export const insightsFaqs: Record<'de' | 'fr' | 'nl', Record<string, InsightFaq[
       {
         question: 'Vanaf wanneer is de CO2-voetafdrukverklaring verplicht?',
         answer:
-          'Vanaf 18 augustus 2026 voor EV-batterijen, LMT-batterijen tot 25 kg en industriële batterijen boven 2 kWh, inclusief verificatie door een onafhankelijke instantie.',
+          'Artikel 7 kent twee datumsets. De verklaring (art. 7(1)) geldt vanaf 18 februari 2025 voor EV-batterijen, vanaf 18 februari 2026 voor industriële batterijen boven 2 kWh (behalve uitsluitend externe opslag) en vanaf 18 augustus 2028 voor LMT-batterijen. Het label met prestatieklasse A–E (art. 7(2)) geldt vanaf 18 augustus 2026 voor EV-batterijen en vanaf 18 augustus 2027 voor dezelfde industriële batterijen. Elke datum loopt vanaf het later van de gestelde datum en 12 of 18 maanden na de gedelegeerde en uitvoeringshandeling; geen van beide is vastgesteld.',
       },
       {
         question: 'Welke levenscyclusfasen moet de berekening omvatten?',

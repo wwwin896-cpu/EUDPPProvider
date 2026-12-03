@@ -124,8 +124,16 @@ const SECTIONS_DEC1 = new Set([
 ]);
 const DEC1_RELEASE = '2026-12-01';
 
+// 2026-12-03: the Article 7 insight was corrected to separate the declaration
+// dates from the performance-class dates. EN and ZH both carry the change.
+const SECTIONS_DEC3 = new Set([
+  'insights/eu-battery-carbon-footprint-classes-a-e',
+]);
+const DEC3_RELEASE = '2026-12-03';
+
 const lastmodFor = (sub: string, lang: string) =>
-  SECTIONS_DEC1.has(sub) && lang === 'en' ? DEC1_RELEASE
+  SECTIONS_DEC3.has(sub) ? DEC3_RELEASE
+  : SECTIONS_DEC1.has(sub) && lang === 'en' ? DEC1_RELEASE
   : SECTIONS_NEW.has(sub) && (lang === 'en' || lang === 'zh') ? NEW_RELEASE
   : SECTIONS_TODAY_ZH.has(sub) && lang === 'zh' ? TODAY_RELEASE
   : SECTIONS_LATEST.has(sub) ? LATEST_RELEASE
