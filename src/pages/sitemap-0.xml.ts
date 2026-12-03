@@ -1,16 +1,61 @@
 import type { APIRoute } from 'astro';
+import { execSync } from 'node:child_process';
+import { existsSync } from 'node:fs';
 
 /**
- * Date of the last meaningful content change to the site.
- * Bump this manually when page copy, structure, or data actually change.
- * Do NOT derive lastmod from the build timestamp: reporting a fresh lastmod on
- * every deploy (even when nothing changed) is a known signal-quality problem and
- * makes crawlers discount the field entirely.
+ * lastmod is derived from git: the date of the newest commit that touched the
+ * source file a URL is rendered from. Reporting the build timestamp on every
+ * deploy is a known signal-quality problem and makes crawlers discount the field.
+ *
+ * Two guards keep this honest:
+ *  - commits that only shuffle files, formatting, tests or CI never move a date,
+ *    so metadata-only work does not claim freshness for the pages themselves.
+ *    The skip list is deliberately narrow: in this repo `refactor(copy)` and
+ *    `docs(geo)` have both rewritten user-visible copy and cited clauses, so
+ *    treating those prefixes as non-content would hide real page edits;
+ *  - on a shallow clone (CI checkouts are often depth 1) there is no history to
+ *    read, so we fall back to the curated constants below instead of emitting
+ *    today's date for all 142 URLs.
  */
-const CONTENT_UPDATED = '2026-11-26';
 
-// Sections whose copy was revised after the 2026-11-26 release (metadata rewrite
-// on the French solution pages and the German legal notice).
+const SUBJECT_SKIP = /^(chore|test|ci|build|style)(\(|!?:)/i;
+
+function gitFileDates(): Map<string, string> | null {
+  try {
+    const depth = Number(execSync('git rev-list --count HEAD', { encoding: 'utf8' }).trim());
+    if (!Number.isFinite(depth) || depth < 10) return null;
+
+    const raw = execSync('git log --no-merges --format=@@%cs%x09%s --name-only', {
+      encoding: 'utf8',
+      maxBuffer: 64 * 1024 * 1024,
+    });
+
+    // git log walks newest first, so the first date seen for a path is its latest.
+    const dates = new Map<string, string>();
+    let date: string | null = null;
+    let skip = false;
+
+    for (const rawLine of raw.split('\n')) {
+      const line = rawLine.trim();
+      if (line.startsWith('@@')) {
+        const [d, subject] = line.slice(2).split('\t');
+        date = d || null;
+        skip = SUBJECT_SKIP.test(subject || '');
+        continue;
+      }
+      if (!line || !date || skip) continue;
+      if (!dates.has(line)) dates.set(line, date);
+    }
+    return dates;
+  } catch {
+    return null;
+  }
+}
+
+const FILE_DATES = gitFileDates();
+
+/** Curated dates, used only when git history is unavailable. */
+const CONTENT_UPDATED = '2026-11-26';
 const SECTIONS_LATEST = new Set([
   'impressum',
   'legal-notice',
@@ -27,9 +72,7 @@ const languages = ['', 'zh', 'de', 'fr', 'nl'];
 
 // Subpaths that only exist in English and Chinese. Emitting de/fr/nl would
 // publish URLs that return 404, so the loop skips them for these sections.
-const EN_ZH_ONLY = new Set([
-  'insights/battery-passport-access-layer-design',
-]);
+const EN_ZH_ONLY = new Set(['insights/battery-passport-access-layer-design']);
 
 const subpaths = [
   '',
@@ -63,11 +106,8 @@ const subpaths = [
   'insights/battery-passport-access-layer-design',
 ];
 
-// Pages that already existed before the latest content release keep an earlier
-// date so the sitemap does not claim that the entire site changed at once.
 const PREVIOUS_RELEASE = '2026-11-20';
 
-// Per-subpath content dates. Only list sections whose copy actually changed.
 const SECTIONS_UPDATED = new Set([
   '',
   'battery-passport',
@@ -95,51 +135,49 @@ const SECTIONS_UPDATED = new Set([
   'solutions/storage-battery-passport',
 ]);
 
-// Sections released on the previous content cycle.
-const SECTIONS_PREVIOUS = new Set([
-  'downloads',
-  'legal-notice',
-]);
+const SECTIONS_PREVIOUS = new Set(['downloads', 'legal-notice']);
 
-// Only the Chinese variants of these two sections were rewritten on 2026-11-29
-// (meta descriptions extended), so the bump must not spill onto other languages.
-const SECTIONS_TODAY_ZH = new Set([
-  'solutions/storage-battery-passport',
-  'platform/gs1-qr-serialization',
-]);
-const TODAY_RELEASE = '2026-11-29';
+/** Source files a URL is rendered from, most specific first. */
+function sourcesFor(sub: string, lang: string): string[] {
+  const prefix = lang ? `${lang}/` : '';
+  const sources = sub
+    ? [`src/pages/${prefix}${sub}.astro`, `src/pages/${prefix}${sub}/index.astro`]
+    : [`src/pages/${prefix}index.astro`];
 
-// Published 2026-11-30: new architecture insight plus the hub cards that link
-// to it. Only the EN and ZH variants changed, so the bump stays off de/fr/nl.
-const SECTIONS_NEW = new Set([
+  // de/fr/nl insights articles are rendered by a dynamic route from shared data.
+  if (lang && lang !== 'en' && lang !== 'zh' && sub.startsWith('insights/')) {
+    sources.push(`src/pages/${lang}/insights/[slug].astro`, 'src/data/insights-locale.ts');
+  }
+  return sources;
+}
+
+// Content released on 2026-11-30 and 2026-12-03; kept for the no-git fallback.
+const SECTIONS_NEW_DEC3 = new Set([
   'insights',
   'insights/battery-passport-access-layer-design',
-]);
-const NEW_RELEASE = '2026-11-30';
-
-// 2026-12-01: the standards guide gained the four further standards cited by
-// Decision (EU) 2026/1736, read from the OJ text. EN only, so no spill.
-const SECTIONS_DEC1 = new Set([
-  'compliance/en-standards-guide',
-]);
-const DEC1_RELEASE = '2026-12-01';
-
-// 2026-12-03: the Article 7 insight was corrected to separate the declaration
-// dates from the performance-class dates. EN and ZH both carry the change.
-const SECTIONS_DEC3 = new Set([
   'insights/eu-battery-carbon-footprint-classes-a-e',
+  'compliance/en-standards-guide',
+  'compliance/data-requirements',
 ]);
-const DEC3_RELEASE = '2026-12-03';
 
-const lastmodFor = (sub: string, lang: string) =>
-  SECTIONS_DEC3.has(sub) ? DEC3_RELEASE
-  : SECTIONS_DEC1.has(sub) && lang === 'en' ? DEC1_RELEASE
-  : SECTIONS_NEW.has(sub) && (lang === 'en' || lang === 'zh') ? NEW_RELEASE
-  : SECTIONS_TODAY_ZH.has(sub) && lang === 'zh' ? TODAY_RELEASE
-  : SECTIONS_LATEST.has(sub) ? LATEST_RELEASE
-  : SECTIONS_UPDATED.has(sub) ? CONTENT_UPDATED
-  : SECTIONS_PREVIOUS.has(sub) ? '2026-11-25'
-  : PREVIOUS_RELEASE;
+function fallbackLastmod(sub: string, lang: string): string {
+  if (SECTIONS_NEW_DEC3.has(sub)) return '2026-12-03';
+  if (SECTIONS_LATEST.has(sub)) return LATEST_RELEASE;
+  if (SECTIONS_UPDATED.has(sub)) return CONTENT_UPDATED;
+  if (SECTIONS_PREVIOUS.has(sub)) return '2026-11-25';
+  return PREVIOUS_RELEASE;
+}
+
+function lastmodFor(sub: string, lang: string): string {
+  if (FILE_DATES) {
+    const found = sourcesFor(sub, lang)
+      .map((file) => (existsSync(file) ? FILE_DATES.get(file) : undefined))
+      .filter((d): d is string => Boolean(d))
+      .sort();
+    if (found.length > 0) return found[found.length - 1];
+  }
+  return fallbackLastmod(sub, lang);
+}
 
 export const GET: APIRoute = () => {
   const urls: string[] = [];
@@ -155,7 +193,9 @@ export const GET: APIRoute = () => {
 
       const loc = `https://eudppprovider.com${path}`;
       const priority = path === '/' ? '1.0' : sub === 'battery-passport' || sub === 'pilot-program' ? '0.9' : '0.8';
-      const lastmod = lastmodFor(sub, lang || 'en');
+      // lang is '' for English; do not coerce to 'en' or the source path becomes
+      // src/pages/en/... which does not exist and the date silently falls back.
+      const lastmod = lastmodFor(sub, lang);
 
       urls.push(`  <url>
     <loc>${loc}</loc>
