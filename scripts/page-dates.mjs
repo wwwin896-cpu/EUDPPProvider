@@ -4,14 +4,16 @@
  * This runs before `astro build` (npm prebuild) because the route itself must
  * not import `node:child_process`: Cloudflare's `wrangler deploy` re-builds the
  * site with the Cloudflare adapter and tries to bundle every endpoint into the
- * worker, where Node builtins do not resolve. Keeping the git call out of the
- * route keeps the bundle clean.
+ * worker, where Node builtins do not resolve.
  *
- * Never fails the build: with no git (or a shallow CI checkout) it writes an
- * empty map and the route falls back to its curated constants.
+ * Cloudflare's build image has no usable git history (the checkout is not a full
+ * clone), so the map computed there would be empty. Writing an empty map would
+ * silently downgrade every URL to a curated date, so when the walk fails we keep
+ * the committed src/data/page-dates.json instead. Refresh it by running
+ * `node scripts/page-dates.mjs` locally and committing the result.
  */
 import { execSync } from 'node:child_process';
-import { writeFileSync, mkdirSync } from 'node:fs';
+import { writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { dirname } from 'node:path';
 
 const OUT = 'src/data/page-dates.json';
@@ -46,7 +48,7 @@ function gitFileDates() {
       if (!line || !date || skip) continue;
       if (!Object.prototype.hasOwnProperty.call(dates, line)) dates[line] = date;
     }
-    return dates;
+    return Object.keys(dates).length > 0 ? dates : null;
   } catch {
     return null;
   }
@@ -54,23 +56,18 @@ function gitFileDates() {
 
 const dates = gitFileDates();
 
-mkdirSync(dirname(OUT), { recursive: true });
-writeFileSync(
-  OUT,
-  JSON.stringify(
-    {
-      source: dates ? 'git' : 'none',
-      files: dates ? Object.keys(dates).length : 0,
-      dates: dates || {},
-    },
-    null,
-    0,
-  ) + '\n',
-  'utf8',
-);
-
-console.log(
-  dates
-    ? `[page-dates] ${Object.keys(dates).length} source files dated from git history`
-    : '[page-dates] git history unavailable - sitemap will use curated fallback dates',
-);
+if (dates) {
+  mkdirSync(dirname(OUT), { recursive: true });
+  writeFileSync(
+    OUT,
+    JSON.stringify({ source: 'git', files: Object.keys(dates).length, dates }, null, 0) + '\n',
+    'utf8',
+  );
+  console.log(`[page-dates] ${Object.keys(dates).length} source files dated from git history`);
+} else if (existsSync(OUT)) {
+  console.log('[page-dates] no git history here - keeping the committed date map');
+} else {
+  mkdirSync(dirname(OUT), { recursive: true });
+  writeFileSync(OUT, JSON.stringify({ source: 'none', files: 0, dates: {} }, null, 0) + '\n', 'utf8');
+  console.log('[page-dates] no git history and no committed map - sitemap will use curated fallbacks');
+}
