@@ -73,7 +73,10 @@ const schemaGraph: any[] = [
     "@type": "Organization",
     "@id": `${siteUrl}/#organization`,
     "name": "EU DPP Provider",
-    "legalName": "SUZHOU GEEKTION TECHNOLOGY CO.,LTD / EU DPP Provider",
+    // legalName is the registered entity only: schema.org expects the legal name
+    // here, while the trading brand belongs in alternateName.
+    "legalName": "SUZHOU GEEKTION TECHNOLOGY CO.,LTD",
+    "alternateName": "EU DPP Provider",
     "taxID": "91320509MAEM4DKR87",
     "url": siteUrl,
     "logo": `${siteUrl}/eudpp_logo_light.svg`,
