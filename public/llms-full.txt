@@ -117,9 +117,21 @@ Three consequences worth stating to clients, all conditional on the act being ad
 
 ### Who may see which part of the passport
 
-- **Annex XIII point 1** — public.
-- **Annex XIII point 3** — notified bodies, market surveillance authorities and the Commission.
-- **Annex XIII points 2 and 4** — pending the implementing act on access rights; the draft scopes legitimate interest around repair, remanufacture, reuse, repurposing and recycling.
+Annex XIII has four blocks, and the headings of each block are themselves the access rule. Read them literally:
+
+| Annex XIII block | Heading in the Annex | Who is named as entitled |
+|---|---|---|
+| Point 1 | Publicly accessible information relating to the battery model | The public |
+| Point 2 | Information relating to the battery model accessible only to persons with a legitimate interest **and the Commission** | Persons with a legitimate interest, plus the Commission |
+| Point 3 | Information accessible only to notified bodies, market surveillance authorities and the Commission | Notified bodies, market surveillance authorities, the Commission |
+| Point 4 | Information and data relating to an individual battery accessible only to persons with a legitimate interest | Persons with a legitimate interest (the Commission is not named in this heading) |
+
+Two consequences that are often missed:
+
+- **The Commission's access to point 2 does not depend on the Article 77(9) implementing act.** It is written into the Annex. Application-layer design therefore has to accommodate a supervisory reader of restricted model-level data from day one, whatever the act ends up saying about repairers and recyclers.
+- **Point 4 is the only block where the Commission is absent from the heading.** The implementing act defines legitimate interest for points 2 and 4, but the two blocks are not symmetric: model-level restricted data (point 2) has a standing supervisory recipient, individual battery data (point 4) is framed around the parties with a legitimate interest.
+
+Source: Regulation (EU) 2023/1542, Annex XIII, headings of points 1 to 4 — https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1542
 
 ### Conditions attached to the statutory dates
 
