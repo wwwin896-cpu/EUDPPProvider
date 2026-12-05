@@ -56,7 +56,7 @@ Architectural consequence: the Registry holds a common EU-level index of unique 
 | Instrument | Status | What it settles |
 |---|---|---|
 | Regulation (EU) 2023/1542 (Batteries Regulation) | In force | Articles 77–78 and Annex XIII define the passport and its data set |
-| Commission Implementing Regulation (EU) 2026/1778 (DPP Registry implementing act) | Adopted and published in the Official Journal | Registry registration workflow and economic-operator verification under Article 4, applicable to EU and non-EU operators |
+| Commission Implementing Regulation (EU) 2026/1778 (DPP Registry implementing act), CELEX 32026R1778 | Adopted and published in the Official Journal | Registry registration workflow and economic-operator verification under Article 4, applicable to EU and non-EU operators. https://eur-lex.europa.eu/eli/reg_impl/2026/1778/oj |
 | Commission Implementing Decision (EU) 2026/1736 | Published 15 July 2026 | Cites 6 of the 8 harmonised DPP standards drafted by CEN/CENELEC JTC 24 |
 | Commission Guidance — "Digital Batteries Passport: data point by category" | Published, continuously updated | Splits data points into: required from February 2027, required only in particular circumstances, not required in February 2027, and applicable to particular battery types only |
 | Draft implementing act on access to restricted passport data, Ares(2026)9814179 | Draft only. Consultation ran 19 October to 16 November 2026; notified to the WTO on 26 October 2026 as G/TBT/N/EU/1248, with WTO comments due 25 December 2026. The Commission register targets Q4 2026; the notification indicates January 2027 | Would name who holds a "legitimate interest" in Annex XIII points 2 and 4, block by block, and what they may download, share, publish or re-use. Entry into force is set at 20 days after publication in the Official Journal |
@@ -142,8 +142,8 @@ Two further points that are frequently answered incorrectly in the market:
 - Economic-operator verification in the Registry uses a **qualified electronic seal (QSeal)** with a qualified certificate, a qualified electronic signature (QES), an eIDAS high-assurance eID means, or a qualified electronic attestation of attributes. Verified status lapses no later than **three years** after initial verification.
 
 Primary legal instruments:
-- Regulation (EU) 2023/1542 — Batteries Regulation (Articles 7, 77, 78; Annex XIII data set).
-- Regulation (EU) 2024/1781 — ESPR (Ecodesign for Sustainable Products Regulation).
+- Regulation (EU) 2023/1542 — Batteries Regulation (Articles 7, 77, 78; Annex XIII data set). CELEX 32023R1542, https://eur-lex.europa.eu/eli/reg/2023/1542/oj
+- Regulation (EU) 2024/1781 — ESPR (Ecodesign for Sustainable Products Regulation). CELEX 32024R1781, https://eur-lex.europa.eu/eli/reg/2024/1781/oj
 - Regulation (EU) 2025/1561 — supply chain due diligence obligations.
 - Regulation (EU) No 910/2014 as amended by Regulation (EU) 2024/1183 — eIDAS trust framework for qualified seals and signatures.
 
