@@ -117,19 +117,29 @@ Three consequences worth stating to clients, all conditional on the act being ad
 
 ### Who may see which part of the passport
 
-Annex XIII has four blocks, and the headings of each block are themselves the access rule. Read them literally:
+Article 77(2) is the operative access provision; Annex XIII supplies the headings. They must be read together, because the heading of point 2 is narrower than the Article that governs it.
 
-| Annex XIII block | Heading in the Annex | Who is named as entitled |
+**Scope first.** Article 77(1) attaches the duty to each LMT battery, each industrial battery above 2 kWh, and each electric vehicle battery that is **placed on the market or put into service from 18 February 2027**. Portable batteries are outside the passport obligation entirely. The trigger is the act of placing on the market or putting into service, so a battery already placed before that date was placed at a time when no passport duty existed — but any battery passing through preparation for re-use, preparation for repurposing, repurposing or remanufacturing afterwards must carry a **new passport linked to the original** under Article 77(7), with responsibility transferred to the operator that placed it on the market or put it into service. When a battery becomes waste, that responsibility passes to the producer, the producer responsibility organisation or the selected waste-management operator.
+
+
+
+| Annex XIII block | Heading in the Annex | Audience under Article 77(2) |
 |---|---|---|
-| Point 1 | Publicly accessible information relating to the battery model | The public |
-| Point 2 | Information relating to the battery model accessible only to persons with a legitimate interest **and the Commission** | Persons with a legitimate interest, plus the Commission |
-| Point 3 | Information accessible only to notified bodies, market surveillance authorities and the Commission | Notified bodies, market surveillance authorities, the Commission |
-| Point 4 | Information and data relating to an individual battery accessible only to persons with a legitimate interest | Persons with a legitimate interest (the Commission is not named in this heading) |
+| Point 1 | Publicly accessible information relating to the battery model | The general public — Article 77(2)(a) |
+| Point 2 | Information relating to the battery model accessible only to persons with a legitimate interest **and the Commission** | **Two audiences:** notified bodies, market surveillance authorities and the Commission under Article 77(2)(b), which covers points 2 *and* 3; **and** persons with a legitimate interest under Article 77(2)(c) for the two purposes below |
+| Point 3 | Information accessible only to notified bodies, market surveillance authorities and the Commission | Notified bodies, market surveillance authorities, the Commission — Article 77(2)(b) |
+| Point 4 | Information and data relating to an individual battery accessible only to persons with a legitimate interest | Persons with a legitimate interest only — Article 77(2)(c). The Commission is not named |
 
-Two consequences that are often missed:
+The two purposes in Article 77(2)(c) are narrower than "any legitimate business use":
 
-- **The Commission's access to point 2 does not depend on the Article 77(9) implementing act.** It is written into the Annex. Application-layer design therefore has to accommodate a supervisory reader of restricted model-level data from day one, whatever the act ends up saying about repairers and recyclers.
-- **Point 4 is the only block where the Commission is absent from the heading.** The implementing act defines legitimate interest for points 2 and 4, but the two blocks are not symmetric: model-level restricted data (point 2) has a standing supervisory recipient, individual battery data (point 4) is framed around the parties with a legitimate interest.
+1. Dismantling of the battery, including the safety measures to be taken during dismantling, and the detailed composition of the battery model, where essential to allow repairers, remanufacturers, second-life operators and recyclers to carry out their activities.
+2. For individual batteries, information essential to the purchaser of the battery or parties acting on the purchaser's behalf, for the purpose of making that battery available to independent energy aggregators or energy market participants.
+
+Three consequences that are often missed:
+
+- **The authority channel to points 2 and 3 does not depend on the Article 77(9) implementing act.** It comes from Article 77(2)(b). An access layer built only around repairers and recyclers is missing a statutory reader from the day the passport goes live.
+- **Point 2 is dual-audience, point 4 is single-audience.** Point 2 carries both a supervisory reader and a professional reader; point 4 is framed around persons with a legitimate interest only. A single "restricted" role is therefore the wrong model for point 2.
+- **The purposes are enumerated, not open-ended.** Article 77(2)(c) ties access to dismantling and detailed composition, and to purchaser-side uses connected with aggregators and market participants. The Article 77(9) act narrows this further rather than widening it.
 
 Source: Regulation (EU) 2023/1542, Annex XIII, headings of points 1 to 4 — https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1542
 
@@ -163,6 +173,7 @@ The Decision cites six standards out of the eight drafted by JTC 24. Titles as t
 The Decision does not name which two of the eight drafted standards remain uncited, so the outstanding pair should be read from the JTC 24 work programme rather than inferred from this Decision.
 
 - GS1 Digital Link URI pattern: `/01/{GTIN}/21/{SERIAL}`.
+- Statutory basis for the carrier: Article 77(3) requires the passport to be reachable through the QR code referred to in Article 13(6), linking to a unique identifier that the **economic operator placing the battery on the market** attributes. The QR code and the identifier must comply with ISO/IEC 15459-1:2014, 15459-2:2015, 15459-3:2014, 15459-5:2014 and 15459-6:2014, or their equivalent; the Commission may amend that list by delegated act. EN 18220:2026 supplies the syntax, but ISO/IEC 15459 remains the legal reference for the identifier.
 
 ## 3. Commercial Engagement Models
 - **Model A · Managed Sovereign Cloud Subscription (SaaS)**: Turnkey 10-year hosting in a Frankfurt ISO/IEC 27001 data vault, 99.9% uptime SLA, automated rolling regulatory patches, ZKP trade secret shielding, and worldwide GS1 Digital Link 2D resolution.

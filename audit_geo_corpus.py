@@ -1,6 +1,6 @@
-# -*- coding: utf-8 -*-
+﻿# -*- coding: utf-8 -*-
 """GEO corpus URL health + JSON-LD required-property audit."""
-import os, re, json, sys, time, urllib.request, urllib.error
+import os, re, json, sys, time, subprocess, urllib.request, urllib.error
 from concurrent.futures import ThreadPoolExecutor
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -18,7 +18,25 @@ for name in ("llms.txt", "llms-full.txt"):
         u = raw.rstrip(".,;:")
         corpus_urls.setdefault(u, set()).add(name)
 
-def check(u):
+def check_curl(u):
+    """Primary probe. urllib fails on several EU hosts from this machine (TLS /
+    connection reset) while curl returns 200 with a full body, so the measurement
+    would otherwise depend on the client rather than the URL."""
+    try:
+        p = subprocess.run(
+            ["curl.exe" if os.name == "nt" else "curl", "-s", "-o",
+             os.devnull, "-w", "%{http_code}", "-L", "--max-time", "40",
+             "-A", UA, u],
+            capture_output=True, text=True, timeout=60)
+        code = (p.stdout or "").strip()
+        if code.isdigit():
+            return u, int(code)
+        return u, "ERR:curlrc%s" % p.returncode
+    except Exception as e:
+        return u, "ERR:%s" % type(e).__name__
+
+
+def check_urllib(u):
     try:
         req = urllib.request.Request(u, headers={"User-Agent": UA}, method="GET")
         with urllib.request.urlopen(req, timeout=20) as r:
@@ -28,10 +46,17 @@ def check(u):
     except Exception as e:
         return u, "ERR:%s" % type(e).__name__
 
+
+def check(u):
+    u, st = check_curl(u)
+    if isinstance(st, str) and st.startswith("ERR"):
+        u, st = check_urllib(u)
+    return u, st
+
 # eur-lex answers parallel probing with 202 and an empty body. That is a
 # throttle, not a dead link, and once triggered it persists for a while. So those
 # URLs never enter the thread pool: they are fetched one at a time with a pause.
-THROTTLED = {"202"}
+THROTTLED = {202}  # int, because HTTPError.code and r.status are ints
 RATE_LIMITED_HOSTS = ("eur-lex.europa.eu",)
 
 def is_rate_limited(u):
