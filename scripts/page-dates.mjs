@@ -67,8 +67,14 @@ function gitFileDates() {
     let removed = [];
     let binary = false;
 
+    // Only page sources are ever looked up by the sitemap. Keeping every path
+    // would add a key on each docs or asset commit, so the committed map would
+    // go stale and dirty the tree on every build.
+    const isPageSource = (p) => p.startsWith('src/pages/') || p === 'src/data/insights-locale.ts';
+
     const settle = () => {
       if (!file || !date) return;
+      if (!isPageSource(file)) return;
       if (SUBJECT_SKIP.test(subject)) return;
       if (!binary && sameText(added, removed)) return;
       if (!Object.prototype.hasOwnProperty.call(dates, file)) dates[file] = date;
