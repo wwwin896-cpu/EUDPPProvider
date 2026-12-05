@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """GEO corpus URL health + JSON-LD required-property audit."""
-import os, re, json, sys, urllib.request, urllib.error
+import os, re, json, sys, time, urllib.request, urllib.error
 from concurrent.futures import ThreadPoolExecutor
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -28,15 +28,46 @@ def check(u):
     except Exception as e:
         return u, "ERR:%s" % type(e).__name__
 
-results = []
-with ThreadPoolExecutor(max_workers=8) as ex:
-    for u, st in ex.map(check, sorted(corpus_urls)):
-        results.append((u, st, sorted(corpus_urls[u])))
+# eur-lex answers parallel probing with 202 and an empty body. That is a
+# throttle, not a dead link, and once triggered it persists for a while. So those
+# URLs never enter the thread pool: they are fetched one at a time with a pause.
+THROTTLED = {"202"}
+RATE_LIMITED_HOSTS = ("eur-lex.europa.eu",)
 
-bad = [r for r in results if r[1] != 200]
-print("corpus_urls=%d  ok=%d  bad=%d" % (len(results), len(results) - len(bad), len(bad)))
-for u, st, files in bad:
+def is_rate_limited(u):
+    return any(h in u for h in RATE_LIMITED_HOSTS)
+
+slow = [u for u in sorted(corpus_urls) if is_rate_limited(u)]
+fast = [u for u in sorted(corpus_urls) if not is_rate_limited(u)]
+
+status = {}
+with ThreadPoolExecutor(max_workers=8) as ex:
+    for u, st in ex.map(check, fast):
+        status[u] = st
+
+for i, u in enumerate(slow):
+    if i:
+        time.sleep(2.0)
+    status[u] = check(u)[1]
+
+# One retry for anything that failed, serially, after letting any throttle cool.
+for i, u in enumerate([u for u in sorted(status) if status[u] != 200]):
+    if i:
+        time.sleep(2.0)
+    status[u] = check(u)[1]
+
+results = [(u, status[u], sorted(corpus_urls[u])) for u in sorted(corpus_urls)]
+
+dead = [r for r in results if r[1] != 200]
+throttled = [r for r in dead if r[1] in THROTTLED and is_rate_limited(r[0])]
+dead = [r for r in dead if r not in throttled]
+
+print("corpus_urls=%d  ok=%d  dead=%d  throttled=%d"
+      % (len(results), len(results) - len(dead) - len(throttled), len(dead), len(throttled)))
+for u, st, files in dead:
     print("  [%s] %s  (%s)" % (st, u, ",".join(files)))
+for u, st, files in throttled:
+    print("  [%s rate-limited, not dead] %s" % (st, u))
 
 # ---------- 2. JSON-LD required properties ----------
 REQ = {
