@@ -53,6 +53,8 @@ Architectural consequence: the Registry holds a common EU-level index of unique 
 
 ### Legal instruments in force and in preparation (status as at 2026-12-03)
 
+Corpus last revised: 2026-12-05 (CELEX identifiers for ESPR and the registry act; Article 77(2)(b) audience correction, 77(1) scope, 77(3) identifier basis).
+
 | Instrument | Status | What it settles |
 |---|---|---|
 | Regulation (EU) 2023/1542 (Batteries Regulation) | In force | Articles 77–78 and Annex XIII define the passport and its data set |

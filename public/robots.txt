@@ -1,8 +1,14 @@
 # robots.txt for eudppprovider.com
-# Explicitly allowing all search engines and AI / GEO discovery bots
+# Retrieval and citation are allowed everywhere; model training is not.
+# Split: search crawlers and AI *search* crawlers stay fully allowed so answer
+# engines can fetch and cite these pages. Crawlers that exist only to build
+# training corpora are disallowed, which is what the Content-Signal states.
+
+Sitemap: https://eudppprovider.com/sitemap-index.xml
 
 User-agent: *
 Allow: /
+Content-Signal: search=yes, ai-train=no, use=reference
 
 # Classic search engines (also serve AI Overviews / AI Mode results)
 User-agent: Googlebot
@@ -14,20 +20,11 @@ Allow: /
 User-agent: DuckDuckBot
 Allow: /
 
-# OpenAI Search & Chat Crawlers
-User-agent: GPTBot
-Allow: /
-
+# AI search / answer crawlers - these fetch pages to cite them
 User-agent: OAI-SearchBot
 Allow: /
 
 User-agent: ChatGPT-User
-Allow: /
-
-# Anthropic Claude Crawlers
-# Claude-SearchBot decides citability inside Claude's search features; ClaudeBot is
-# the separate training crawler. Both are allowed here.
-User-agent: ClaudeBot
 Allow: /
 
 User-agent: Claude-SearchBot
@@ -36,21 +33,12 @@ Allow: /
 User-agent: Claude-User
 Allow: /
 
-# Perplexity AI Crawlers
 User-agent: PerplexityBot
 Allow: /
 
 User-agent: Perplexity-User
 Allow: /
 
-# Google & Apple AI Extensions
-User-agent: Google-Extended
-Allow: /
-
-User-agent: Applebot-Extended
-Allow: /
-
-# Other Major AI Retrieval Crawlers
 User-agent: meta-externalfetcher
 Allow: /
 
@@ -66,8 +54,20 @@ Allow: /
 User-agent: Amazonbot
 Allow: /
 
-User-agent: cohere-ai
-Allow: /
+# Training-only crawlers. Disallowed to match Content-Signal: ai-train=no.
+# Google-Extended and Applebot-Extended are the opt-out tokens for Gemini and
+# Apple foundation models; neither affects normal Search inclusion.
+User-agent: GPTBot
+Disallow: /
 
-# Sitemap Index Declaration
-Sitemap: https://eudppprovider.com/sitemap-index.xml
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: Google-Extended
+Disallow: /
+
+User-agent: Applebot-Extended
+Disallow: /
+
+User-agent: cohere-ai
+Disallow: /
