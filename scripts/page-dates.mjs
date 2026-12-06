@@ -34,15 +34,26 @@ const SUBJECT_SKIP = /^(chore|test|ci|build|style)(\(|!?:)/i;
 // props still register as a text change.
 const URL_ATTR = /\b(href|src|srcset|action|poster|formaction)\s*=\s*("[^"]*"|'[^']*')/gi;
 
+// Neither comments nor a schema-only date assignment can reach a reader. No page
+// on the site prints a revision date (checked across all 149 built pages), so
+// dropping these lines cannot hide a visible change - but deleting a hardcoded
+// `dateModified` was enough to re-date sixteen articles before this guard.
+const COMMENT_ONLY = /^(\/\/|\/\*|\*|\{\/\*)/;
+const DATE_ONLY =
+  /^(?:export\s+)?(?:const|let|var\s+)?\s*(?:dateModified|datePublished|lastmod|LOCALE_ARTICLES_REVISED|revised|updated)\s*[:=]\s*['"]?\d{4}-\d{2}-\d{2}['"]?\s*,?\s*;?$/;
+
+function isCopy(line) {
+  const t = line.trim();
+  return t.length > 0 && !COMMENT_ONLY.test(t) && !DATE_ONLY.test(t);
+}
+
 function visible(line) {
   return line.replace(URL_ATTR, '').replace(/\s+/g, ' ').trim();
 }
 
 function sameText(added, removed) {
-  if (added.length === 0 && removed.length === 0) return true;
-  const norm = (arr) => arr.map(visible).filter((s) => s.length > 0).sort();
-  const a = norm(added);
-  const b = norm(removed);
+  const a = added.filter(isCopy).map(visible).filter((s) => s.length > 0).sort();
+  const b = removed.filter(isCopy).map(visible).filter((s) => s.length > 0).sort();
   if (a.length !== b.length) return false;
   for (let i = 0; i < a.length; i += 1) if (a[i] !== b[i]) return false;
   return true;
