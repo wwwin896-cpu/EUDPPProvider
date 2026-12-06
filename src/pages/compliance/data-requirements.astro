@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import { buildChecklistSchema } from '../../lib/checklist-schema';
 
 const domains = [
   { id: 'all', name: 'All 71 Attributes' },
@@ -98,11 +99,21 @@ const checklistItems = [
   { no: '70', domain: 'd7', domainName: '7. eIDAS & Filing', name: 'Zero-Knowledge Proof Cryptographic Hash Receipt', legal: 'Privacy Standard', desc: 'SHA-256 verifiable hash validating BOM compliance without raw exposure', owner: 'DPP Sandbox', tier: 'Regulatory Tier', date: '2027-02-18' },
   { no: '71', domain: 'd7', domainName: '7. eIDAS & Filing', name: 'Cryptographic Immutable History Timestamp', legal: 'RFC 3161 / eIDAS', desc: 'Append-only audit ledger recording every lifecycle status modification', owner: 'DPP Platform', tier: 'Customs/Public', date: '2027-02-18' },
 ];
+
+const checklistSchema = buildChecklistSchema(
+  checklistItems,
+  'https://eudppprovider.com/compliance/data-requirements/',
+  "EU Battery Passport 71 Mandatory Data Attributes Checklist | EU DPP Provider",
+  "Official 71-item declaration checklist mandated by Regulation (EU) 2023/1542 Annex XIII. Download the Excel/CSV template for supply chain self-audit."
+);
+
 ---
 
 <Layout
   title="EU Battery Passport 71 Mandatory Data Attributes Checklist | EU DPP Provider"
   description="Official 71-item declaration checklist mandated by Regulation (EU) 2023/1542 Annex XIII. Download the Excel/CSV template for supply chain self-audit."
+
+  extraSchema={checklistSchema}
 >
   <div class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     

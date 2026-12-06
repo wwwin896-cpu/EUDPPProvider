@@ -1,5 +1,6 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
+import { buildChecklistSchema } from '../../../lib/checklist-schema';
 
 const domains = [
   { id: 'all', name: 'Alle 71 Verplichte Attributen' },
@@ -85,11 +86,21 @@ const checklistItems = [
   { no: '70', domain: 'd7', name: 'Zero-Knowledge Proof Verificatiehash', legal: 'Privacynorm', desc: 'SHA-256 hash die naleving valideert zonder de BOM bloot te leggen', owner: 'DPP Sandbox', tier: 'Toezichthouder', date: '2027-02-18' },
   { no: '71', domain: 'd7', name: 'Cryptografisch Onveranderlijk Historietijdstempel', legal: 'RFC 3161 / eIDAS', desc: 'Manipulatiebestendig auditlogboek van alle wijzigingen', owner: 'DPP Platform', tier: 'Douane/Openbaar', date: '2027-02-18' },
 ];
+
+const checklistSchema = buildChecklistSchema(
+  checklistItems,
+  'https://eudppprovider.com/nl/compliance/data-requirements/',
+  "EU Batterijpaspoort: 71 Verplichte Attributen Checklijst | EU DPP Provider",
+  "Volledige specificatie van alle 71 verplichte velden onder Verordening (EU) 2023/1542 Bijlage XIII. Download het gratis Excel/CSV overzicht."
+);
+
 ---
 
 <Layout
   title="EU Batterijpaspoort: 71 Verplichte Attributen Checklijst | EU DPP Provider"
   description="Volledige specificatie van alle 71 verplichte velden onder Verordening (EU) 2023/1542 Bijlage XIII. Download het gratis Excel/CSV overzicht."
+
+  extraSchema={checklistSchema}
 >
   <div class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     

@@ -1,5 +1,6 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
+import { buildChecklistSchema } from '../../../lib/checklist-schema';
 
 const domains = [
   { id: 'all', name: '全部 71 项法定字段' },
@@ -98,11 +99,21 @@ const checklistItems = [
   { no: '70', domain: 'd7', domainName: '7. eIDAS 数字印章', name: '零知识证明加密验证回执 (ZKP Proof Hash)', legal: '隐私合规标准', desc: '配方加密存证与哈希指纹校验码 (BOM 机密保护)', owner: 'DPP 隐私沙箱', tier: '监管机构', date: '2027-02-18' },
   { no: '71', domain: 'd7', domainName: '7. eIDAS 数字印章', name: '数据链不可篡改时间戳 (Cryptographic Timestamp)', legal: 'RFC 3161 / eIDAS', desc: '不可篡改的历史版本存证时间戳', owner: 'DPP 存证平台', tier: '海关/公众', date: '2027-02-18' },
 ];
+
+const checklistSchema = buildChecklistSchema(
+  checklistItems,
+  'https://eudppprovider.com/zh/compliance/data-requirements/',
+  "欧盟新电池法 71 项法定填报清单与全景对照表 | EU DPP Provider",
+  "欧盟新电池法 (EU 2023/1542) 附录 XIII 规定的 7 大合规领域、71 项法定填报字段技术规范。支持一键下载 Excel/CSV 格式对照表供企业自查。"
+);
+
 ---
 
 <Layout
   title="欧盟新电池法 71 项法定填报清单与全景对照表 | EU DPP Provider"
   description="欧盟新电池法 (EU 2023/1542) 附录 XIII 规定的 7 大合规领域、71 项法定填报字段技术规范。支持一键下载 Excel/CSV 格式对照表供企业自查。"
+
+  extraSchema={checklistSchema}
 >
   <div class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     

@@ -66,7 +66,8 @@ const {
   noHreflang = false,
   noindex = false,
   altLangs = ['en', 'zh', 'de', 'fr', 'nl'],
-  article = null
+  article = null,
+  extraSchema = null
 } = Astro.props;
 
 // dateModified comes from the same git-derived map as the sitemap's lastmod, so a
@@ -220,6 +221,13 @@ if (faqs && faqs.length > 0) {
       }
     }))
   });
+}
+
+// Page-specific nodes (for example a dataset or item list) join the same graph so
+// every page still ships exactly one JSON-LD block.
+if (extraSchema) {
+  if (Array.isArray(extraSchema)) schemaGraph.push(...extraSchema);
+  else schemaGraph.push(extraSchema);
 }
 
 const schemaOrg = {

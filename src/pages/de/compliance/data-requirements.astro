@@ -1,5 +1,6 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
+import { buildChecklistSchema } from '../../../lib/checklist-schema';
 
 const domains = [
   { id: 'all', name: 'Alle 71 Pflichtattribute' },
@@ -85,11 +86,21 @@ const checklistItems = [
   { no: '70', domain: 'd7', name: 'Zero-Knowledge-Proof Verifikations-Hash', legal: 'Datenschutzstandard', desc: 'Kryptographischer SHA-256 Prüfhash zur Rezeptursicherung', owner: 'DPP-Sandbox', tier: 'Regulierer', date: '2027-02-18' },
   { no: '71', domain: 'd7', name: 'Kryptographischer Historien-Zeitstempel', legal: 'RFC 3161 / eIDAS', desc: 'Manipulationssicherer Prüfprotokoll-Zeitstempel', owner: 'DPP-Plattform', tier: 'Zoll/Öffentlich', date: '2027-02-18' },
 ];
+
+const checklistSchema = buildChecklistSchema(
+  checklistItems,
+  'https://eudppprovider.com/de/compliance/data-requirements/',
+  "EU-Batteriepass 71 Pflichtdaten Checkliste | EU DPP Provider",
+  "Vollständige technische Spezifikation aller 71 Pflichtattribute gemäß Verordnung (EU) 2023/1542 Anhang XIII. Kostenlose Excel/CSV-Matrix zum Download."
+);
+
 ---
 
 <Layout
   title="EU-Batteriepass 71 Pflichtdaten Checkliste | EU DPP Provider"
   description="Vollständige technische Spezifikation aller 71 Pflichtattribute gemäß Verordnung (EU) 2023/1542 Anhang XIII. Kostenlose Excel/CSV-Matrix zum Download."
+
+  extraSchema={checklistSchema}
 >
   <div class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     

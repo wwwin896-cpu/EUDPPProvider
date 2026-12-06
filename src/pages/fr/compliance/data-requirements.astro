@@ -1,5 +1,6 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
+import { buildChecklistSchema } from '../../../lib/checklist-schema';
 
 const domains = [
   { id: 'all', name: '71 Attributs Réglementaires' },
@@ -85,11 +86,21 @@ const checklistItems = [
   { no: '70', domain: 'd7', name: 'Empreinte de Preuve Zéro Connaissance (ZKP)', legal: 'Norme Confidentialité', desc: 'Hash SHA-256 certifiant le respect des règles sans dévoiler le BOM', owner: 'Sandbox DPP', tier: 'Régulateur', date: '2027-02-18' },
   { no: '71', domain: 'd7', name: 'Horodatage Cryptographique d’Historique Immuable', legal: 'RFC 3161 / eIDAS', desc: 'Journal d’audit infalsifiable consignant les modifications', owner: 'Plateforme DPP', tier: 'Douanes/Public', date: '2027-02-18' },
 ];
+
+const checklistSchema = buildChecklistSchema(
+  checklistItems,
+  'https://eudppprovider.com/fr/compliance/data-requirements/',
+  "Passeport Batterie UE : Liste des 71 Attributs Obligatoires | EU DPP Provider",
+  "Spécification technique des 71 champs obligatoires fixés par le règlement (UE) 2023/1542 Annexe XIII. Téléchargez la matrice Excel/CSV pour votre auto-audit."
+);
+
 ---
 
 <Layout
   title="Passeport Batterie UE : Liste des 71 Attributs Obligatoires | EU DPP Provider"
   description="Spécification technique des 71 champs obligatoires fixés par le règlement (UE) 2023/1542 Annexe XIII. Téléchargez la matrice Excel/CSV pour votre auto-audit."
+
+  extraSchema={checklistSchema}
 >
   <div class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     
