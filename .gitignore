@@ -13,3 +13,11 @@ node_modules/
 # system files
 .DS_Store
 Thumbs.db
+
+# audit scratch: source documents, live captures and one-off probe output.
+# Nothing here is a build input, and the regulatory corpus keeps originals local
+# on purpose rather than committing OJ text.
+temp/
+*.log
+live_*.html
+live_*.txt
