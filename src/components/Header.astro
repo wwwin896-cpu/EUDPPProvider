@@ -66,31 +66,31 @@ function switchLanguageUrl(targetLang: string) {
         <div class="absolute left-1/2 -translate-x-1/2 mt-3 w-84 rounded-2xl bg-[#F0F4F8]/95 backdrop-blur-xl border border-white/80 shadow-[10px_10px_30px_rgba(209,217,230,0.8),-10px_-10px_30px_rgba(255,255,255,0.95)] opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 p-3 z-50">
           <a href={`/${lang === 'en' ? '' : lang + '/'}battery-passport/`} class="block p-2.5 rounded-xl hover:bg-white/70 transition-all border-b border-slate-200/50 mb-1">
             <div class="text-xs font-bold text-cyan-800 flex items-center justify-between">
-              <span>Battery Passport Platform Hub</span>
+              <span>{t('nav.menu.hub')}</span>
               <span class="text-[10px] px-1.5 py-0.2 bg-cyan-100 text-cyan-800 rounded font-mono">Overview</span>
             </div>
-            <div class="text-[11px] text-slate-500 mt-0.5">Core platform, carbon engine & data vault</div>
+            <div class="text-[11px] text-slate-500 mt-0.5">{t('nav.menu.hubSub')}</div>
           </a>
 
           <a href={`/${lang === 'en' ? '' : lang + '/'}pilot-program/`} class="block p-2.5 rounded-xl hover:bg-white/70 transition-all border-b border-slate-200/50 mb-1">
             <div class="text-xs font-bold text-green-800 flex items-center justify-between">
-              <span>Early Adopter Pilot Program</span>
+              <span>{t('nav.menu.pilot')}</span>
               <span class="text-[10px] px-1.5 py-0.2 bg-green-100 text-green-800 rounded font-mono">2026-2027</span>
             </div>
-            <div class="text-[11px] text-slate-500 mt-0.5">1-3 Pack models, sandbox & pre-validation</div>
+            <div class="text-[11px] text-slate-500 mt-0.5">{t('nav.menu.pilotSub')}</div>
           </a>
 
           <a href={`/${lang === 'en' ? '' : lang + '/'}portal-simulator/`} class="block p-2.5 rounded-xl hover:bg-white/70 transition-all border-b border-slate-200/50 mb-1">
             <div class="text-xs font-bold text-purple-800 flex items-center justify-between">
-              <span>Portal Simulator</span>
+              <span>{t('nav.menu.simulator')}</span>
               <span class="text-[10px] px-1.5 py-0.2 bg-purple-100 text-purple-800 rounded font-mono">Sandbox</span>
             </div>
-            <div class="text-[11px] text-slate-500 mt-0.5">Interactive 7-domain data declaration simulator</div>
+            <div class="text-[11px] text-slate-500 mt-0.5">{t('nav.menu.simulatorSub')}</div>
           </a>
 
           <a href={`/${lang === 'en' ? '' : lang + '/'}solutions/ev-battery-passport/`} class="block p-2.5 rounded-xl hover:bg-white/70 transition-all">
             <div class="text-xs font-bold text-slate-900">{t('nav.evBattery')}</div>
-            <div class="text-[11px] text-slate-500 mt-0.5">EV battery pack compliance & OEM linking</div>
+            <div class="text-[11px] text-slate-500 mt-0.5">{t('nav.menu.evSub')}</div>
           </a>
           
           <a href={`/${lang === 'en' ? '' : lang + '/'}solutions/lmt-battery-passport/`} class="block p-2.5 rounded-xl hover:bg-white/70 transition-all">
@@ -98,12 +98,12 @@ function switchLanguageUrl(targetLang: string) {
               <span>{t('nav.lmtBattery')}</span>
               <span class="text-[10px] px-1.5 py-0.2 bg-cyan-100 text-cyan-800 rounded font-mono">E-Bike</span>
             </div>
-            <div class="text-[11px] text-slate-500 mt-0.5">Light mobility & 2/3-wheeler traction packs</div>
+            <div class="text-[11px] text-slate-500 mt-0.5">{t('nav.menu.lmtSub')}</div>
           </a>
 
           <a href={`/${lang === 'en' ? '' : lang + '/'}solutions/storage-battery-passport/`} class="block p-2.5 rounded-xl hover:bg-white/70 transition-all">
             <div class="text-xs font-bold text-slate-900">{t('nav.storageBattery')}</div>
-            <div class="text-[11px] text-slate-500 mt-0.5">Industrial & stationary BESS (>2kWh)</div>
+            <div class="text-[11px] text-slate-500 mt-0.5">{t('nav.menu.bessSub')}</div>
           </a>
           <div class="my-1.5 border-t border-slate-200/60"></div>
           <a href={`/${lang === 'en' ? '' : lang + '/'}solutions/software-license/`} class="block p-2.5 rounded-xl hover:bg-cyan-100/40 transition-all">
@@ -124,7 +124,7 @@ function switchLanguageUrl(targetLang: string) {
       <!-- Compliance Dropdown -->
       <div class="relative group">
         <button class="px-3.5 py-2 text-xs font-bold uppercase tracking-wider text-slate-700 hover:text-cyan-700 rounded-full hover:bg-white/60 transition-all flex items-center gap-1.5">
-          <span>Regulation & Standards</span>
+          <span>{t('nav.menu.regGroup')}</span>
           <svg class="w-3.5 h-3.5 text-slate-400 group-hover:text-cyan-700 transition-transform group-hover:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
           </svg>
@@ -133,22 +133,22 @@ function switchLanguageUrl(targetLang: string) {
         <div class="absolute left-1/2 -translate-x-1/2 mt-3 w-80 rounded-2xl bg-[#F0F4F8]/95 backdrop-blur-xl border border-white/80 shadow-[10px_10px_30px_rgba(209,217,230,0.8),-10px_-10px_30px_rgba(255,255,255,0.95)] opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 p-3 z-50">
           <a href={`/${lang === 'en' ? '' : lang + '/'}compliance/eu-battery-regulation-2023-1542/`} class="block p-2.5 rounded-xl hover:bg-white/70 transition-all">
             <div class="text-xs font-bold text-slate-900">{t('nav.regulation')}</div>
-            <div class="text-[11px] text-slate-500 mt-0.5">Articles 77-78 mandates & timeline</div>
+            <div class="text-[11px] text-slate-500 mt-0.5">{t('nav.menu.regSub')}</div>
           </a>
           <a href={`/${lang === 'en' ? '' : lang + '/'}compliance/data-requirements/`} class="block p-2.5 rounded-xl hover:bg-white/70 transition-all">
             <div class="text-xs font-bold text-cyan-800 flex items-center justify-between">
-              <span>71 Data Requirements</span>
+              <span>{t('nav.menu.dataReq')}</span>
               <span class="text-[10px] px-1.5 py-0.5 bg-cyan-100 text-cyan-800 rounded font-mono">Annex XIII</span>
             </div>
-            <div class="text-[11px] text-slate-500 mt-0.5">Full field checklist & role access tiers</div>
+            <div class="text-[11px] text-slate-500 mt-0.5">{t('nav.menu.dataReqSub')}</div>
           </a>
           <a href={`/${lang === 'en' ? '' : lang + '/'}compliance/en-standards-guide/`} class="block p-2.5 rounded-xl hover:bg-white/70 transition-all">
-            <div class="text-xs font-bold text-slate-900">EN 18220 / 18219 Guide</div>
-            <div class="text-[11px] text-slate-500 mt-0.5">Laser marking, 2D QR specs & UPI</div>
+            <div class="text-xs font-bold text-slate-900">{t('nav.menu.stdGuide')}</div>
+            <div class="text-[11px] text-slate-500 mt-0.5">{t('nav.menu.stdSub')}</div>
           </a>
           <a href={`/${lang === 'en' ? '' : lang + '/'}compliance/eu-dpp-registry-guide/`} class="block p-2.5 rounded-xl hover:bg-white/70 transition-all">
             <div class="text-xs font-bold text-slate-900">{t('nav.registry')}</div>
-            <div class="text-[11px] text-slate-500 mt-0.5">DG GROW EU Central Registry filing</div>
+            <div class="text-[11px] text-slate-500 mt-0.5">{t('nav.menu.registrySub')}</div>
           </a>
         </div>
       </div>
@@ -165,11 +165,11 @@ function switchLanguageUrl(targetLang: string) {
         <div class="absolute left-1/2 -translate-x-1/2 mt-3 w-72 rounded-2xl bg-[#F0F4F8]/95 backdrop-blur-xl border border-white/80 shadow-[10px_10px_30px_rgba(209,217,230,0.8),-10px_-10px_30px_rgba(255,255,255,0.95)] opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 p-3 z-50">
           <a href={`/${lang === 'en' ? '' : lang + '/'}platform/carbon-footprint-engine/`} class="block p-2.5 rounded-xl hover:bg-white/70 transition-all">
             <div class="text-xs font-bold text-slate-900">{t('nav.pcf')}</div>
-            <div class="text-[11px] text-slate-500 mt-0.5">PEFCR Scope 1-3 lifecycle emission calculation</div>
+            <div class="text-[11px] text-slate-500 mt-0.5">{t('nav.menu.pcfSub')}</div>
           </a>
           <a href={`/${lang === 'en' ? '' : lang + '/'}platform/gs1-qr-serialization/`} class="block p-2.5 rounded-xl hover:bg-white/70 transition-all">
             <div class="text-xs font-bold text-slate-900">{t('nav.gs1')}</div>
-            <div class="text-[11px] text-slate-500 mt-0.5">Laser-marked 2D QR codes & resolver</div>
+            <div class="text-[11px] text-slate-500 mt-0.5">{t('nav.menu.gs1Sub')}</div>
           </a>
         </div>
       </div>

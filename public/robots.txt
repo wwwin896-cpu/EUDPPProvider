@@ -1,82 +1,111 @@
 # robots.txt for eudppprovider.com
 # Retrieval and citation are allowed everywhere; model training is not.
-# Split: search crawlers and AI *search* crawlers stay fully allowed so answer
-# engines can fetch and cite these pages. Crawlers that exist only to build
-# training corpora are disallowed, which is what the Content-Signal states.
+#
+# Two mechanics are at work here:
+#   1. Disallow lines stop the crawlers that exist only to build training corpora.
+#   2. Content-Signal declares intent using the Content Signals Policy token set
+#      (search / ai-input / ai-train, each yes|no). ai-input=yes is deliberate:
+#      answer engines may use these pages as grounding context so they can cite us.
+#
+# The Content-Signal line is repeated inside every named group on purpose. Under
+# RFC 9309 a crawler that matches its own User-agent group obeys only that group
+# and never inherits User-agent: *, so a signal written only under * is invisible
+# to every crawler named below.
 
 Sitemap: https://eudppprovider.com/sitemap-index.xml
 
 User-agent: *
 Allow: /
-Content-Signal: search=yes, ai-train=no, use=reference
+Content-Signal: search=yes, ai-input=yes, ai-train=no
 
 # Classic search engines (also serve AI Overviews / AI Mode results)
 User-agent: Googlebot
 Allow: /
+Content-Signal: search=yes, ai-input=yes, ai-train=no
 
 User-agent: Bingbot
 Allow: /
+Content-Signal: search=yes, ai-input=yes, ai-train=no
 
 User-agent: DuckDuckBot
 Allow: /
+Content-Signal: search=yes, ai-input=yes, ai-train=no
 
 # AI search / answer crawlers - these fetch pages to cite them
 User-agent: OAI-SearchBot
 Allow: /
+Content-Signal: search=yes, ai-input=yes, ai-train=no
 
 User-agent: ChatGPT-User
 Allow: /
+Content-Signal: search=yes, ai-input=yes, ai-train=no
 
 User-agent: Claude-SearchBot
 Allow: /
+Content-Signal: search=yes, ai-input=yes, ai-train=no
 
 User-agent: Claude-User
 Allow: /
+Content-Signal: search=yes, ai-input=yes, ai-train=no
 
 User-agent: PerplexityBot
 Allow: /
+Content-Signal: search=yes, ai-input=yes, ai-train=no
 
 User-agent: Perplexity-User
 Allow: /
+Content-Signal: search=yes, ai-input=yes, ai-train=no
 
 User-agent: meta-externalfetcher
 Allow: /
+Content-Signal: search=yes, ai-input=yes, ai-train=no
 
 User-agent: MistralAI-User
 Allow: /
+Content-Signal: search=yes, ai-input=yes, ai-train=no
 
 User-agent: Kimi-User
 Allow: /
+Content-Signal: search=yes, ai-input=yes, ai-train=no
 
 User-agent: Amzn-User
 Allow: /
+Content-Signal: search=yes, ai-input=yes, ai-train=no
 
 User-agent: Amazonbot
 Allow: /
+Content-Signal: search=yes, ai-input=yes, ai-train=no
 
 # Training-only crawlers. Disallowed to match Content-Signal: ai-train=no.
 # Google-Extended and Applebot-Extended are the opt-out tokens for Gemini and
 # Apple foundation models; neither affects normal Search inclusion.
 User-agent: GPTBot
 Disallow: /
+Content-Signal: ai-train=no, ai-input=no
 
 User-agent: ClaudeBot
 Disallow: /
+Content-Signal: ai-train=no, ai-input=no
 
 User-agent: Google-Extended
 Disallow: /
+Content-Signal: ai-train=no, ai-input=no
 
 User-agent: Applebot-Extended
 Disallow: /
+Content-Signal: ai-train=no, ai-input=no
 
 User-agent: cohere-ai
 Disallow: /
+Content-Signal: ai-train=no, ai-input=no
 
 # No search surface of their own: Common Crawl exists to build corpora, and
 # meta-externalagent feeds Meta's models (meta-externalfetcher above only renders
 # link previews, so it stays allowed).
 User-agent: CCBot
 Disallow: /
+Content-Signal: ai-train=no, ai-input=no
 
 User-agent: meta-externalagent
 Disallow: /
+Content-Signal: ai-train=no, ai-input=no
