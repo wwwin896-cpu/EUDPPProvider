@@ -24,6 +24,15 @@ interface Props {
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 
+// Open Graph expects language_TERRITORY, not a bare language tag.
+const ogLocale: Record<string, string> = {
+  en: 'en_US',
+  zh: 'zh_CN',
+  de: 'de_DE',
+  fr: 'fr_FR',
+  nl: 'nl_NL',
+};
+
 const siteUrl = 'https://eudppprovider.com';
 
 const rawPath = Astro.url.pathname;
@@ -256,6 +265,10 @@ const schemaOrg = {
     <meta property="og:description" content={description} />
     <meta property="og:image" content={image} />
     <meta property="og:site_name" content="EU DPP Provider" />
+    <meta property="og:locale" content={ogLocale[lang] ?? 'en_US'} />
+    {altLangs.filter((l) => l !== lang).map((l) => (
+      <meta property="og:locale:alternate" content={ogLocale[l] ?? l} />
+    ))}
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
