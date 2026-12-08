@@ -3,7 +3,7 @@ import Layout from '../../../layouts/Layout.astro';
 import { buildChecklistSchema } from '../../../lib/checklist-schema';
 
 const domains = [
-  { id: 'all', name: '71 Attributs Réglementaires' },
+  { id: 'all', name: '71 points de données' },
   { id: 'd1', name: '1. Identité & Fabricant (12)' },
   { id: 'd2', name: '2. Matériaux & Recyclé (11)' },
   { id: 'd3', name: '3. Empreinte Carbone (9)' },
@@ -90,15 +90,15 @@ const checklistItems = [
 const checklistSchema = buildChecklistSchema(
   checklistItems,
   'https://eudppprovider.com/fr/compliance/data-requirements/',
-  "Passeport Batterie UE : Liste des 71 Attributs Obligatoires | EU DPP Provider",
-  "Spécification technique des 71 champs obligatoires fixés par le règlement (UE) 2023/1542 Annexe XIII. Téléchargez la matrice Excel/CSV pour votre auto-audit."
+  "Passeport Batterie UE : 71 points de données par catégorie | EU DPP Provider",
+  "Liste de travail des 71 points de données du passeport batterie au titre du règlement (UE) 2023/1542, annexe XIII : base juridique, responsable de la donnée et niveau d'accès par ligne, export Excel/CSV. L'applicabilité varie selon la catégorie de batterie."
 );
 
 ---
 
 <Layout
-  title="Passeport Batterie UE : Liste des 71 Attributs Obligatoires | EU DPP Provider"
-  description="Spécification technique des 71 champs obligatoires fixés par le règlement (UE) 2023/1542 Annexe XIII. Téléchargez la matrice Excel/CSV pour votre auto-audit."
+  title="Passeport Batterie UE : 71 points de données par catégorie | EU DPP Provider"
+  description="Liste de travail des 71 points de données du passeport batterie au titre du règlement (UE) 2023/1542, annexe XIII : base juridique, responsable de la donnée et niveau d'accès par ligne, export Excel/CSV. L'applicabilité varie selon la catégorie de batterie."
 
   extraSchema={checklistSchema}
 >
@@ -108,10 +108,10 @@ const checklistSchema = buildChecklistSchema(
       <div class="eyebrow-pill mb-3 mx-auto">Règlement (UE) 2023/1542 · Annexe XIII</div>
       <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
         Passeport Batterie UE <br class="hidden sm:inline" />
-        <span class="text-cyan-600">Liste des 71 Attributs Réglementaires</span>
+        <span class="text-cyan-600">71 points de données par catégorie</span>
       </h1>
       <p class="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed">
-        Spécification complète des 71 champs obligatoires répartis sur 7 domaines de conformité. Téléchargez la matrice officielle Excel/CSV pour votre audit interne.
+        Liste de travail des 71 points de données du passeport batterie, répartis en 7 domaines, avec base juridique, responsable de la donnée et niveau d'accès pour chaque ligne. L'applicabilité n'est pas uniforme : les lignes directrices de la Commission distinguent les batteries EV, LMT et industrielles. Export Excel/CSV pour votre auto-évaluation.
       </p>
     </div>
 
@@ -181,7 +181,7 @@ const checklistSchema = buildChecklistSchema(
           <thead>
             <tr class="bg-slate-900 text-white font-mono text-[11px] uppercase tracking-wider">
               <th class="p-3.5 rounded-l-xl">N°</th>
-              <th class="p-3.5">Nom Réglementaire du Champ</th>
+              <th class="p-3.5">Nom du point de données</th>
               <th class="p-3.5">Base Juridique Annexe XIII</th>
               <th class="p-3.5">Spécification / Description</th>
               <th class="p-3.5">Responsable</th>

@@ -3,7 +3,7 @@ import Layout from '../../../layouts/Layout.astro';
 import { buildChecklistSchema } from '../../../lib/checklist-schema';
 
 const domains = [
-  { id: 'all', name: 'Alle 71 Pflichtattribute' },
+  { id: 'all', name: 'Alle 71 Datenpunkte' },
   { id: 'd1', name: '1. Identität & Hersteller (12)' },
   { id: 'd2', name: '2. Materialien & Rezyklat (11)' },
   { id: 'd3', name: '3. CO₂-Fußabdruck (9)' },
@@ -90,15 +90,15 @@ const checklistItems = [
 const checklistSchema = buildChecklistSchema(
   checklistItems,
   'https://eudppprovider.com/de/compliance/data-requirements/',
-  "EU-Batteriepass 71 Pflichtdaten Checkliste | EU DPP Provider",
-  "Vollständige technische Spezifikation aller 71 Pflichtattribute gemäß Verordnung (EU) 2023/1542 Anhang XIII. Kostenlose Excel/CSV-Matrix zum Download."
+  "EU-Batteriepass: 71 Datenpunkte nach Batteriekategorie | EU DPP Provider",
+  "Arbeitscheckliste mit 71 Datenpunkten zum Batteriepass nach Verordnung (EU) 2023/1542 Anhang XIII: Rechtsgrundlage, Datenverantwortlicher und Zugriffsstufe je Zeile, mit Excel/CSV-Export. Die Anwendbarkeit unterscheidet sich je Batteriekategorie."
 );
 
 ---
 
 <Layout
-  title="EU-Batteriepass 71 Pflichtdaten Checkliste | EU DPP Provider"
-  description="Vollständige technische Spezifikation aller 71 Pflichtattribute gemäß Verordnung (EU) 2023/1542 Anhang XIII. Kostenlose Excel/CSV-Matrix zum Download."
+  title="EU-Batteriepass: 71 Datenpunkte nach Batteriekategorie | EU DPP Provider"
+  description="Arbeitscheckliste mit 71 Datenpunkten zum Batteriepass nach Verordnung (EU) 2023/1542 Anhang XIII: Rechtsgrundlage, Datenverantwortlicher und Zugriffsstufe je Zeile, mit Excel/CSV-Export. Die Anwendbarkeit unterscheidet sich je Batteriekategorie."
 
   extraSchema={checklistSchema}
 >
@@ -108,10 +108,10 @@ const checklistSchema = buildChecklistSchema(
       <div class="eyebrow-pill mb-3 mx-auto">Verordnung (EU) 2023/1542 · Anhang XIII</div>
       <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
         EU-Batteriepass <br class="hidden sm:inline" />
-        <span class="text-cyan-600">71 Gesetzliche Pflichtdaten & Checkliste</span>
+        <span class="text-cyan-600">71 Datenpunkte nach Batteriekategorie</span>
       </h1>
       <p class="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed">
-        Technische Übersicht aller 71 Datenanforderungen in 7 Compliance-Bereichen. Laden Sie die offizielle Excel/CSV-Matrix für Ihre interne Gap-Analyse herunter.
+        Arbeitscheckliste der 71 Datenpunkte zum Batteriepass, gegliedert in 7 Bereiche, mit Rechtsgrundlage, Datenverantwortlichem und Zugriffsstufe je Zeile. Die Anwendbarkeit ist nicht einheitlich: Die Leitlinien der Kommission unterscheiden zwischen EV-, LMT- und Industriebatterien. Excel/CSV-Export für die interne Selbsteinschätzung.
       </p>
     </div>
 
@@ -181,7 +181,7 @@ const checklistSchema = buildChecklistSchema(
           <thead>
             <tr class="bg-slate-900 text-white font-mono text-[11px] uppercase tracking-wider">
               <th class="p-3.5 rounded-l-xl">Nr.</th>
-              <th class="p-3.5">Gesetzlicher Attributname</th>
+              <th class="p-3.5">Datenpunkt</th>
               <th class="p-3.5">EU-Rechtsgrundlage</th>
               <th class="p-3.5">Spezifikation / Beschreibung</th>
               <th class="p-3.5">Zuständigkeit</th>

@@ -22,10 +22,10 @@
 - **18 August 2028** (2028-08-18): Mandatory recycled content documentation declarations (Cobalt, Lithium, Nickel, Lead).
 - **18 August 2031** (2031-08-18): Mandatory recycled content minimum percentage targets enforced (Cobalt 16%, Lead 85%, Lithium 6%, Nickel 6%).
 
-## Current Legal Status (as at 3 December 2026)
-Corpus last revised: 2026-12-06 (Article 78 essential requirements added as an eight-row acceptance table; access tiers separated from the draft-act bullet).
+## Current Legal Status (as at 8 December 2026)
+Corpus last revised: 2026-12-08 (data-points guidance pinned to Version 4 of 19 November 2026 with its four applicability values; the claim that all 71 data points are mandatory replaced by per-category applicability, and the Annex XIII point 2 audience stated in full).
 - **Binding today**: Regulation (EU) 2023/1542; Commission Implementing Regulation (EU) 2026/1778 (DPP Registry implementing act, covering registration workflow and economic-operator verification); Commission Implementing Decision (EU) 2026/1736 (cites 6 of the 8 JTC 24 harmonised DPP standards — EN 18216, EN 18219, EN 18220, EN 18221, EN 18222, EN 18223, enumerated with titles in llms-full.txt). Trust services for qualified electronic seals and signatures follow Regulation (EU) No 910/2014, as amended by Regulation (EU) 2024/1183 (eIDAS).
-- **Commission guidance published**: "Digital Batteries Passport — data point by category", splitting data points into those required from February 2027, those required only in particular circumstances, those not required in February 2027, and those applying only to particular battery types.
+- **Commission guidance — Version 4, 19 November 2026**: "Digital Batteries Passport — data points by category" numbers 71 data points and marks each one, separately for EV, LMT and industrial batteries, as mandatory, optional, applicable only in certain cases, or not to be filled/displayed as of February 2027. The 71 is a total across all three categories, not the number of mandatory fields for any one category. https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en
 - **Registry readiness**: the DPP Registry has been live since 20 July 2026 under Implementing Regulation (EU) 2026/1778 (in force 6 August 2026). Registry integration resources, battery semantic artefacts and authentication guidance were published on 30 October 2026; a further technical package followed on 16 November 2026.
 - **Still in draft**: the implementing act on access to restricted passport data (Ares(2026)9814179), adopted under Article 77(9), which set 18 August 2026 as the date for that act. It was notified to the WTO on 26 October 2026 as G/TBT/N/EU/1248 (comments due 25 December 2026); the Commission register targets Q4 2026 and the notification indicates January 2027. As notified, it names entitled parties block by block: repairers, remanufacturers, repurposers, waste-treatment operators, recyclers and training centres for Annex XIII 2(a) and 2(c); the same plus the purchaser for 2(b); the same plus ELV and WEEE treatment facilities for 2(d), where safety measures may be shared and published freely; and the purchaser plus parties acting for them for point 4. Public consultation ran 19 October to 16 November 2026 and drew 98 responses; adoption planned for Q4 2026. The Fourth Commission webinar on 26 November 2026 covered the data points guidance and the DPP Registry API specification plus semantic data model.
 
@@ -52,7 +52,7 @@ Corpus last revised: 2026-12-06 (Article 78 essential requirements added as an e
 - Enterprise DPP Software License: https://eudppprovider.com/solutions/software-license/
 - Managed DPP Data Hosting: https://eudppprovider.com/solutions/managed-data-hosting/
 - EU Battery Regulation (EU 2023/1542) Guide: https://eudppprovider.com/compliance/eu-battery-regulation-2023-1542/
-- 71 Mandatory Data Attributes Checklist: https://eudppprovider.com/compliance/data-requirements/
+- Battery passport data checklist (71 rows; applicability differs by battery category): https://eudppprovider.com/compliance/data-requirements/
 - EN 18220 / EN 18219 Standards Guide: https://eudppprovider.com/compliance/en-standards-guide/
 - EU DPP Registry & eIDAS 2.0 Guide: https://eudppprovider.com/compliance/eu-dpp-registry-guide/
 - Regulatory Insights Hub: https://eudppprovider.com/insights/
@@ -81,5 +81,5 @@ Every page above has a localized counterpart with identical technical content. L
 - Dutch (Nederlands): https://eudppprovider.com/nl/
 Localized slug pattern: /{locale}/{slug}/ (for example https://eudppprovider.com/de/compliance/data-requirements/). Language availability: English, German, French, Dutch, Chinese.
 - DPP Registry Implementing Act (EU) 2026/1778: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ%3AL_202601778
-- Battery Passport data points by category (Commission guidance): https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en
+- Battery Passport data points by category (Commission guidance, Version 4, 19 November 2026): https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en
 - Commission battery DPP FAQ: https://single-market-economy.ec.europa.eu/single-market/digital-product-passport/eu-digital-product-passport-faq-batteries_en

@@ -3,7 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 import { buildChecklistSchema } from '../../lib/checklist-schema';
 
 const domains = [
-  { id: 'all', name: 'All 71 Attributes' },
+  { id: 'all', name: 'All 71 data points' },
   { id: 'd1', name: '1. Identity & Manufacturer (12)' },
   { id: 'd2', name: '2. Materials & Recycled (11)' },
   { id: 'd3', name: '3. Carbon Footprint (9)' },
@@ -103,15 +103,15 @@ const checklistItems = [
 const checklistSchema = buildChecklistSchema(
   checklistItems,
   'https://eudppprovider.com/compliance/data-requirements/',
-  "EU Battery Passport 71 Mandatory Data Attributes Checklist | EU DPP Provider",
-  "Official 71-item declaration checklist mandated by Regulation (EU) 2023/1542 Annex XIII. Download the Excel/CSV template for supply chain self-audit."
+  "EU Battery Passport Data Points: 71-Field Checklist by Category | EU DPP Provider",
+  "Working checklist of 71 battery passport data points under Regulation (EU) 2023/1542 Annex XIII, with legal basis, data owner and access tier per row, plus Excel/CSV export. Applicability differs by battery category."
 );
 
 ---
 
 <Layout
-  title="EU Battery Passport 71 Mandatory Data Attributes Checklist | EU DPP Provider"
-  description="Official 71-item declaration checklist mandated by Regulation (EU) 2023/1542 Annex XIII. Download the Excel/CSV template for supply chain self-audit."
+  title="EU Battery Passport Data Points: 71-Field Checklist by Category | EU DPP Provider"
+  description="Working checklist of 71 battery passport data points under Regulation (EU) 2023/1542 Annex XIII, with legal basis, data owner and access tier per row, plus Excel/CSV export. Applicability differs by battery category."
 
   extraSchema={checklistSchema}
 >
@@ -122,10 +122,10 @@ const checklistSchema = buildChecklistSchema(
       <div class="eyebrow-pill mb-3 mx-auto">Regulation (EU) 2023/1542 · Annex XIII</div>
       <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
         EU Battery Passport <br class="hidden sm:inline" />
-        <span class="text-cyan-600">71 Mandatory Data Attributes Checklist</span>
+        <span class="text-cyan-600">71 Data Points by Battery Category</span>
       </h1>
       <p class="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed">
-        Complete regulatory specification of all 71 statutory fields across 7 compliance domains. Download the official Excel/CSV checklist for your engineering, procurement, and QA teams.
+        A working checklist of the 71 battery passport data points, grouped into 7 domains, with legal basis, data owner and access tier for each row. Applicability is not uniform: the Commission's data-points guidance marks data points differently for EV, LMT and industrial batteries. Excel/CSV export for internal self-assessment.
       </p>
     </div>
 
@@ -196,7 +196,7 @@ const checklistSchema = buildChecklistSchema(
           <thead>
             <tr class="bg-slate-900 text-white font-mono text-[11px] uppercase tracking-wider">
               <th class="p-3.5 rounded-l-xl">No.</th>
-              <th class="p-3.5">Statutory Attribute Name</th>
+              <th class="p-3.5">Data point name</th>
               <th class="p-3.5">Annex XIII Legal Basis</th>
               <th class="p-3.5">Specification / Content</th>
               <th class="p-3.5">Data Owner</th>

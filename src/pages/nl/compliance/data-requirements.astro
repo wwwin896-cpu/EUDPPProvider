@@ -3,7 +3,7 @@ import Layout from '../../../layouts/Layout.astro';
 import { buildChecklistSchema } from '../../../lib/checklist-schema';
 
 const domains = [
-  { id: 'all', name: 'Alle 71 Verplichte Attributen' },
+  { id: 'all', name: 'Alle 71 Datapunten' },
   { id: 'd1', name: '1. Identiteit & Fabrikant (12)' },
   { id: 'd2', name: '2. Materialen & Rezyklat (11)' },
   { id: 'd3', name: '3. Koolstofvoetafdruk (9)' },
@@ -90,15 +90,15 @@ const checklistItems = [
 const checklistSchema = buildChecklistSchema(
   checklistItems,
   'https://eudppprovider.com/nl/compliance/data-requirements/',
-  "EU Batterijpaspoort: 71 Verplichte Attributen Checklijst | EU DPP Provider",
-  "Volledige specificatie van alle 71 verplichte velden onder Verordening (EU) 2023/1542 Bijlage XIII. Download het gratis Excel/CSV overzicht."
+  "EU Batterijpaspoort: 71 Datapunten per Batterijcategorie | EU DPP Provider",
+  "Werkchecklist met 71 datapunten voor het batterijpaspoort onder Verordening (EU) 2023/1542 Bijlage XIII: rechtsgrond, data-eigenaar en toegangsniveau per rij, met Excel/CSV-export. De toepasselijkheid verschilt per batterijcategorie."
 );
 
 ---
 
 <Layout
-  title="EU Batterijpaspoort: 71 Verplichte Attributen Checklijst | EU DPP Provider"
-  description="Volledige specificatie van alle 71 verplichte velden onder Verordening (EU) 2023/1542 Bijlage XIII. Download het gratis Excel/CSV overzicht."
+  title="EU Batterijpaspoort: 71 Datapunten per Batterijcategorie | EU DPP Provider"
+  description="Werkchecklist met 71 datapunten voor het batterijpaspoort onder Verordening (EU) 2023/1542 Bijlage XIII: rechtsgrond, data-eigenaar en toegangsniveau per rij, met Excel/CSV-export. De toepasselijkheid verschilt per batterijcategorie."
 
   extraSchema={checklistSchema}
 >
@@ -108,10 +108,10 @@ const checklistSchema = buildChecklistSchema(
       <div class="eyebrow-pill mb-3 mx-auto">Verordening (EU) 2023/1542 · Bijlage XIII</div>
       <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
         EU Batterijpaspoort <br class="hidden sm:inline" />
-        <span class="text-cyan-600">71 Wettelijk Verplichte Attributen & Checklijst</span>
+        <span class="text-cyan-600">71 Datapunten per Batterijcategorie</span>
       </h1>
       <p class="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed">
-        Compleet overzicht van alle 71 verplichte datavelden verdeeld over 7 compliance-domeinen. Download de officiële Excel/CSV-matrix voor uw interne gap-analyse.
+        Werkchecklist van de 71 datapunten voor het batterijpaspoort, verdeeld over 7 domeinen, met rechtsgrond, data-eigenaar en toegangsniveau per rij. De toepasselijkheid is niet uniform: de leidraad van de Commissie maakt onderscheid tussen EV-, LMT- en industriële batterijen. Excel/CSV-export voor interne zelfbeoordeling.
       </p>
     </div>
 
@@ -181,7 +181,7 @@ const checklistSchema = buildChecklistSchema(
           <thead>
             <tr class="bg-slate-900 text-white font-mono text-[11px] uppercase tracking-wider">
               <th class="p-3.5 rounded-l-xl">Nr.</th>
-              <th class="p-3.5">Wettelijke Veldnaam</th>
+              <th class="p-3.5">Datapunt</th>
               <th class="p-3.5">EU Bijlage XIII Rechtsgrondslag</th>
               <th class="p-3.5">Specificatie / Omschrijving</th>
               <th class="p-3.5">Verantwoordelijke</th>

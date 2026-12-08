@@ -3,7 +3,7 @@ import Layout from '../../../layouts/Layout.astro';
 import { buildChecklistSchema } from '../../../lib/checklist-schema';
 
 const domains = [
-  { id: 'all', name: '全部 71 项法定字段' },
+  { id: 'all', name: '全部 71 项数据点' },
   { id: 'd1', name: '1. 基础产品与制造商 (12)' },
   { id: 'd2', name: '2. 材料配方与再生成分 (11)' },
   { id: 'd3', name: '3. 碳足迹与尽职调查 (9)' },
@@ -103,15 +103,15 @@ const checklistItems = [
 const checklistSchema = buildChecklistSchema(
   checklistItems,
   'https://eudppprovider.com/zh/compliance/data-requirements/',
-  "欧盟新电池法 71 项法定填报清单与全景对照表 | EU DPP Provider",
-  "欧盟新电池法 (EU 2023/1542) 附录 XIII 规定的 7 大合规领域、71 项法定填报字段技术规范。支持一键下载 Excel/CSV 格式对照表供企业自查。"
+  "欧盟新电池法 71 项数据点与分类适用对照表 | EU DPP Provider",
+  "欧盟新电池法 (EU 2023/1542) 附录 XIII 数据点的 71 行工作清单：逐行标注法源、数据责任方与访问层级，支持 Excel/CSV 下载供内部自查。适用性因电池类别而异。"
 );
 
 ---
 
 <Layout
-  title="欧盟新电池法 71 项法定填报清单与全景对照表 | EU DPP Provider"
-  description="欧盟新电池法 (EU 2023/1542) 附录 XIII 规定的 7 大合规领域、71 项法定填报字段技术规范。支持一键下载 Excel/CSV 格式对照表供企业自查。"
+  title="欧盟新电池法 71 项数据点与分类适用对照表 | EU DPP Provider"
+  description="欧盟新电池法 (EU 2023/1542) 附录 XIII 数据点的 71 行工作清单：逐行标注法源、数据责任方与访问层级，支持 Excel/CSV 下载供内部自查。适用性因电池类别而异。"
 
   extraSchema={checklistSchema}
 >
@@ -122,10 +122,10 @@ const checklistSchema = buildChecklistSchema(
       <div class="eyebrow-pill mb-3 mx-auto">欧盟新电池法 Regulation (EU) 2023/1542 · 附录 XIII</div>
       <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
         欧盟数字电池护照 (DPP) <br class="hidden sm:inline" />
-        <span class="text-cyan-600">71 项法定填报清单与全景对照表</span>
+        <span class="text-cyan-600">71 项数据点与分类适用对照表</span>
       </h1>
       <p class="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed">
-        涵盖 7 大合规领域、法定法条依据、数据责任方、权限分级与 2026–2031 强制时间线。支持一键下载标准 Excel/CSV 对照表供研发、采购及合规团队内部自查。
+        涵盖 7 大领域、71 行数据点，逐行标注法源、数据责任方、权限分级与强制时间线。适用性并非一概而论：欧委会数据点指南对电动汽车电池、LMT 电池与工业电池分别标注。支持一键下载 Excel/CSV 对照表供研发、采购及合规团队内部自查。
       </p>
     </div>
 
@@ -196,7 +196,7 @@ const checklistSchema = buildChecklistSchema(
           <thead>
             <tr class="bg-slate-900 text-white font-mono text-[11px] uppercase tracking-wider">
               <th class="p-3.5 rounded-l-xl">序号</th>
-              <th class="p-3.5">法定字段名称</th>
+              <th class="p-3.5">数据点名称</th>
               <th class="p-3.5">欧盟法条依据</th>
               <th class="p-3.5">填报内容与规格说明</th>
               <th class="p-3.5">数据责任方</th>
