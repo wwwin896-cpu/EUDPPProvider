@@ -3,6 +3,20 @@ import { getLangFromUrl, useTranslations } from '../i18n/utils';
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
+
+const calcJs = {
+  unit: t('calc.unit'),
+  archVault: t('calc.archValue'),
+  archOnprem: t('calc.archOnprem'),
+  modelPilot: t('calc.modelPilot'),
+  modelScale: t('calc.modelScale'),
+  modelGiga: t('calc.modelGiga'),
+  modelOnprem: t('calc.modelOnprem'),
+  tlPilot: t('calc.tlPilot'),
+  tlScale: t('calc.timelineValue'),
+  tlGiga: t('calc.tlGiga'),
+  tlOnprem: t('calc.tlOnprem'),
+};
 ---
 
 <div class="max-w-5xl mx-auto space-y-12">
@@ -11,13 +25,13 @@ const t = useTranslations(lang);
   <div class="neo-surface p-8 sm:p-10 border-2 border-cyan-500/30">
     <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-6 border-b border-slate-200">
       <div>
-        <div class="eyebrow-pill mb-1">Interactive Configuration Engine</div>
+        <div class="eyebrow-pill mb-1">{t('calc.eyebrow')}</div>
         <h3 class="text-xl sm:text-2xl font-bold text-slate-900">
-          EU Battery Passport Scoping & Architecture Configurator
+          {t('calc.title')}
         </h3>
       </div>
       <span class="text-xs font-mono px-3 py-1 bg-slate-100 rounded-full text-slate-600 border border-slate-200">
-        Framework Version 2026.4
+        {t('calc.framework')}
       </span>
     </div>
 
@@ -31,10 +45,10 @@ const t = useTranslations(lang);
         <div>
           <div class="flex justify-between items-center mb-2">
             <label class="text-xs sm:text-sm font-bold text-slate-800">
-              Annual Export Battery Pack Volume
+              {t('calc.volumeLabel')}
             </label>
             <span id="volume-val" class="font-mono text-sm font-extrabold text-cyan-800 px-2.5 py-0.5 bg-cyan-100 rounded-md">
-              25,000 packs/yr
+              {t('calc.volumeDefault')}
             </span>
           </div>
           <input 
@@ -47,32 +61,32 @@ const t = useTranslations(lang);
             class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-cyan-700"
           />
           <div class="flex justify-between text-[11px] text-slate-600 mt-1 font-mono">
-            <span>1K (Sample / Pilot)</span>
-            <span>50K (Medium Volume)</span>
-            <span>200K+ (Gigafactory)</span>
+            <span>{t('calc.vol1')}</span>
+            <span>{t('calc.vol2')}</span>
+            <span>{t('calc.vol3')}</span>
           </div>
         </div>
 
         <!-- Radio: Battery Category -->
         <div>
           <label class="block text-xs sm:text-sm font-bold text-slate-800 mb-2">
-            Battery Category & Form Factor
+            {t('calc.catLabel')}
           </label>
           <div class="grid grid-cols-3 gap-2">
             <label class="neo-surface p-3 cursor-pointer text-center text-xs font-bold text-slate-800 flex flex-col items-center gap-1 hover:border-cyan-500 transition-all has-[:checked]:border-cyan-600 has-[:checked]:bg-cyan-50/50">
               <input type="radio" name="calc-category" value="ev" checked class="sr-only" />
-              <span>🚗 EV Packs</span>
-              <span class="text-[10px] text-slate-600 font-normal">Traction</span>
+              <span>🚗 {t('calc.ev')}</span>
+              <span class="text-[10px] text-slate-600 font-normal">{t('calc.evSub')}</span>
             </label>
             <label class="neo-surface p-3 cursor-pointer text-center text-xs font-bold text-slate-800 flex flex-col items-center gap-1 hover:border-cyan-500 transition-all has-[:checked]:border-cyan-600 has-[:checked]:bg-cyan-50/50">
               <input type="radio" name="calc-category" value="lmt" class="sr-only" />
-              <span>🚲 LMT (≤25kg)</span>
-              <span class="text-[10px] text-slate-600 font-normal">E-Bikes</span>
+              <span>🚲 {t('calc.lmt')}</span>
+              <span class="text-[10px] text-slate-600 font-normal">{t('calc.lmtSub')}</span>
             </label>
             <label class="neo-surface p-3 cursor-pointer text-center text-xs font-bold text-slate-800 flex flex-col items-center gap-1 hover:border-cyan-500 transition-all has-[:checked]:border-cyan-600 has-[:checked]:bg-cyan-50/50">
               <input type="radio" name="calc-category" value="bess" class="sr-only" />
-              <span>🏭 BESS (>2kWh)</span>
-              <span class="text-[10px] text-slate-600 font-normal">Storage</span>
+              <span>🏭 {t('calc.bess')}</span>
+              <span class="text-[10px] text-slate-600 font-normal">{t('calc.bessSub')}</span>
             </label>
           </div>
         </div>
@@ -80,21 +94,21 @@ const t = useTranslations(lang);
         <!-- Radio: Architecture Delivery Preference -->
         <div>
           <label class="block text-xs sm:text-sm font-bold text-slate-800 mb-2">
-            Delivery & Architecture Preference
+            {t('calc.modeLabel')}
           </label>
           <div class="grid grid-cols-2 gap-3">
             <label class="neo-surface p-3.5 cursor-pointer text-xs font-bold text-slate-800 flex items-center gap-2 hover:border-cyan-500 transition-all has-[:checked]:border-cyan-600 has-[:checked]:bg-cyan-50/50">
               <input type="radio" name="calc-mode" value="vault" checked class="sr-only" />
               <div>
-                <div>☁️ Managed Cloud (10-Yr)</div>
-                <div class="text-[10px] text-slate-600 font-normal mt-0.5">Frankfurt Sovereign Node</div>
+                <div>☁️ {t('calc.cloud')}</div>
+                <div class="text-[10px] text-slate-600 font-normal mt-0.5">{t('calc.cloudSub')}</div>
               </div>
             </label>
             <label class="neo-surface p-3.5 cursor-pointer text-xs font-bold text-slate-800 flex items-center gap-2 hover:border-cyan-500 transition-all has-[:checked]:border-cyan-600 has-[:checked]:bg-cyan-50/50">
               <input type="radio" name="calc-mode" value="onprem" class="sr-only" />
               <div>
-                <div>🏢 Enterprise Software</div>
-                <div class="text-[10px] text-slate-600 font-normal mt-0.5">On-Prem / Private Cloud</div>
+                <div>🏢 {t('calc.onprem')}</div>
+                <div class="text-[10px] text-slate-600 font-normal mt-0.5">{t('calc.onpremSub')}</div>
               </div>
             </label>
           </div>
@@ -103,24 +117,24 @@ const t = useTranslations(lang);
         <!-- Checkbox: Factory System Integration -->
         <div>
           <label class="block text-xs sm:text-sm font-bold text-slate-800 mb-2">
-            Factory Data Source Connectors
+            {t('calc.connLabel')}
           </label>
           <div class="grid grid-cols-2 gap-2 text-xs">
             <label class="flex items-center gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer">
               <input type="checkbox" id="int-mes" checked class="rounded text-cyan-700" />
-              <span class="text-slate-700 font-medium">Plant MES Connector</span>
+              <span class="text-slate-700 font-medium">{t('calc.mes')}</span>
             </label>
             <label class="flex items-center gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer">
               <input type="checkbox" id="int-erp" checked class="rounded text-cyan-700" />
-              <span class="text-slate-700 font-medium">ERP (SAP/Oracle) BOM</span>
+              <span class="text-slate-700 font-medium">{t('calc.erp')}</span>
             </label>
             <label class="flex items-center gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer">
               <input type="checkbox" id="int-bms" checked class="rounded text-cyan-700" />
-              <span class="text-slate-700 font-medium">Cloud BMS Telemetry</span>
+              <span class="text-slate-700 font-medium">{t('calc.bms')}</span>
             </label>
             <label class="flex items-center gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer">
               <input type="checkbox" id="int-lca" checked class="rounded text-cyan-700" />
-              <span class="text-slate-700 font-medium">PEFCR Carbon Engine</span>
+              <span class="text-slate-700 font-medium">{t('calc.pefcr')}</span>
             </label>
           </div>
         </div>
@@ -131,44 +145,44 @@ const t = useTranslations(lang);
       <div class="neo-surface p-6 sm:p-8 flex flex-col justify-between border-l-4 border-cyan-600 bg-white/70">
         <div>
           <div class="text-xs font-mono uppercase tracking-wider text-slate-400 mb-1">
-            Tailored Implementation Scope Breakdown
+            {t('calc.scopeLabel')}
           </div>
           
           <div id="scope-model-title" class="text-lg font-bold text-slate-900 mb-4">
-            Managed Sovereign Cloud Tier · Scale Deployment
+            {t('calc.modelDefault')}
           </div>
 
           <!-- Feature Matrix Breakdown -->
           <div class="space-y-3 py-4 border-y border-slate-200 text-xs">
             <div class="flex justify-between items-center text-slate-700">
-              <span>Delivery Architecture:</span>
-              <span id="scope-arch" class="font-bold text-slate-900">Frankfurt Sovereign Node (10-Yr SLA)</span>
+              <span>{t('calc.arch')}</span>
+              <span id="scope-arch" class="font-bold text-slate-900">{t('calc.archValue')}</span>
             </div>
             <div class="flex justify-between items-center text-slate-700">
-              <span>Mandatory Data Fields:</span>
-              <span class="font-mono font-bold text-cyan-700">71 Annex XIII Attributes</span>
+              <span>{t('calc.fields')}</span>
+              <span class="font-mono font-bold text-cyan-700">{t('calc.fieldsValue')}</span>
             </div>
             <div class="flex justify-between items-center text-slate-700">
-              <span>ZKP Formula Secrecy:</span>
-              <span class="font-bold text-green-700">Active (Zero-Leak)</span>
+              <span>{t('calc.zkp')}</span>
+              <span class="font-bold text-green-700">{t('calc.zkpValue')}</span>
             </div>
             <div class="flex justify-between items-center text-slate-700">
-              <span>Registry Interoperability:</span>
-              <span class="font-bold text-slate-900">DG GROW & eIDAS 2.0 QSeal</span>
+              <span>{t('calc.registry')}</span>
+              <span class="font-bold text-slate-900">{t('calc.registryValue')}</span>
             </div>
             <div class="flex justify-between items-center text-slate-700">
-              <span>Estimated Timeline:</span>
-              <span id="scope-timeline" class="font-mono font-bold text-slate-900">4–6 Weeks to Live</span>
+              <span>{t('calc.timeline')}</span>
+              <span id="scope-timeline" class="font-mono font-bold text-slate-900">{t('calc.timelineValue')}</span>
             </div>
           </div>
 
           <!-- Deliverables Checklist -->
           <div class="mt-4 p-3.5 bg-slate-50 rounded-xl border border-slate-200/80 text-[11px] text-slate-600 space-y-1.5">
-            <div class="font-bold text-slate-800">Included Scope & Deliverables:</div>
-            <div>• Factory BOM & Supply Chain Data Clean Room Mapping</div>
-            <div>• 2D Laser Marking Optical Resolution & EN 18220 Verification</div>
-            <div>• EU Registry Economic Operator (EO) Linkage & UPI Generation</div>
-            <div>• Staff Operational Training & Technical Documentation Package</div>
+            <div class="font-bold text-slate-800">{t('calc.included')}</div>
+            <div>• {t('calc.del1')}</div>
+            <div>• {t('calc.del2')}</div>
+            <div>• {t('calc.del3')}</div>
+            <div>• {t('calc.del4')}</div>
           </div>
         </div>
 
@@ -178,10 +192,10 @@ const t = useTranslations(lang);
             href="/contact/?vol=25000&cat=ev&mode=vault"
             class="neo-btn-primary block w-full text-center text-xs sm:text-sm font-bold shadow-md hover:shadow-lg transition-all"
           >
-            <span>Request Tailored Proposal & Scoping Sheet →</span>
+            <span>{t('calc.cta')}</span>
           </a>
           <p class="text-[11px] text-center text-slate-600 mt-2">
-            Formal commercial proposal & technical scope sheet delivered within 24 business hours.
+            {t('calc.footnote')}
           </p>
         </div>
 
@@ -193,7 +207,7 @@ const t = useTranslations(lang);
 
 </div>
 
-<script is:inline>
+<script is:inline define:vars={{ calcJs }}>
   document.addEventListener('DOMContentLoaded', () => {
     const slider = document.getElementById('volume-slider');
     const volumeVal = document.getElementById('volume-val');
@@ -205,27 +219,27 @@ const t = useTranslations(lang);
     function updateScope() {
       if (!slider || !volumeVal) return;
       const vol = parseInt(slider.value);
-      volumeVal.textContent = vol >= 1000 ? `${vol.toLocaleString()} packs/yr` : `${vol} packs/yr`;
+      volumeVal.textContent = vol >= 1000 ? `${vol.toLocaleString()} ${calcJs.unit}` : `${vol} ${calcJs.unit}`;
 
       const category = document.querySelector('input[name="calc-category"]:checked')?.value || 'ev';
       const mode = document.querySelector('input[name="calc-mode"]:checked')?.value || 'vault';
 
       if (mode === 'vault') {
-        scopeArch.textContent = 'Frankfurt Sovereign Node (10-Yr SLA)';
+        scopeArch.textContent = calcJs.archVault;
         if (vol < 10000) {
-          scopeModelTitle.textContent = 'Managed Sovereign Cloud · Pilot Cohort';
-          scopeTimeline.textContent = '3–4 Weeks to Sandbox';
+          scopeModelTitle.textContent = calcJs.modelPilot;
+          scopeTimeline.textContent = calcJs.tlPilot;
         } else if (vol <= 100000) {
-          scopeModelTitle.textContent = 'Managed Sovereign Cloud · Scale Production';
-          scopeTimeline.textContent = '4–6 Weeks to Live';
+          scopeModelTitle.textContent = calcJs.modelScale;
+          scopeTimeline.textContent = calcJs.tlScale;
         } else {
-          scopeModelTitle.textContent = 'Managed Sovereign Cloud · High-Capacity Gigafactory';
-          scopeTimeline.textContent = '6–8 Weeks Commissioning';
+          scopeModelTitle.textContent = calcJs.modelGiga;
+          scopeTimeline.textContent = calcJs.tlGiga;
         }
       } else {
-        scopeArch.textContent = 'Enterprise On-Premise / Private Datacenter';
-        scopeModelTitle.textContent = 'Enterprise Software Suite · Turnkey Deployment';
-        scopeTimeline.textContent = '6–10 Weeks Full Commissioning';
+        scopeArch.textContent = calcJs.archOnprem;
+        scopeModelTitle.textContent = calcJs.modelOnprem;
+        scopeTimeline.textContent = calcJs.tlOnprem;
       }
 
       if (ctaBtn) {

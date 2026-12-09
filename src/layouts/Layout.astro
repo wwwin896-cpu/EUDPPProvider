@@ -310,16 +310,16 @@ const schemaOrg = {
       <div class="flex items-start gap-3">
         <span class="text-xl">🍪</span>
         <div class="space-y-2 text-xs text-slate-700">
-          <div class="font-bold text-slate-900 text-sm">Privacy & Data Governance</div>
+          <div class="font-bold text-slate-900 text-sm">{t('cookie.title')}</div>
           <p class="leading-relaxed">
-            We use strictly essential technical cookies to ensure high availability, security, and multi-language routing. No third-party behavioral trackers or foreign ad scripts are executed.
+            {t('cookie.body')}
           </p>
           <div class="flex items-center gap-3 pt-1">
             <button id="cookie-accept-btn" class="neo-btn-primary px-4 py-1.5 text-xs">
-              Accept Essential
+              {t('cookie.accept')}
             </button>
             <a href="/privacy/" class="text-[11px] font-bold text-cyan-700 hover:underline">
-              Privacy Policy →
+              {t('cookie.policy')}
             </a>
           </div>
         </div>

@@ -32,7 +32,7 @@ const t = useTranslations(lang);
       class="neo-pill-active px-4 py-2 rounded-full text-xs font-bold transition-all"
       onclick="switchPassportRole('public')"
     >
-      👁️ Public View
+      👁️ {t('viewer.tabPublic')}
     </button>
 
     <button 
@@ -40,7 +40,7 @@ const t = useTranslations(lang);
       class="neo-pill px-4 py-2 rounded-full text-xs font-bold text-slate-700 transition-all"
       onclick="switchPassportRole('customs')"
     >
-      🏛️ Customs & Authority (DoC)
+      🏛️ {t('viewer.tabCustoms')}
     </button>
 
     <button 
@@ -48,7 +48,7 @@ const t = useTranslations(lang);
       class="neo-pill px-4 py-2 rounded-full text-xs font-bold text-slate-700 transition-all"
       onclick="switchPassportRole('recycler')"
     >
-      ♻️ Dismantler & Materials
+      ♻️ {t('viewer.tabRecycler')}
     </button>
 
     <button 
@@ -56,7 +56,7 @@ const t = useTranslations(lang);
       class="neo-pill px-4 py-2 rounded-full text-xs font-bold text-slate-700 transition-all"
       onclick="switchPassportRole('oem')"
     >
-      ⚙️ OEM & Cloud BMS
+      ⚙️ {t('viewer.tabOem')}
     </button>
   </div>
 
@@ -240,10 +240,10 @@ const t = useTranslations(lang);
   <div class="mt-4 px-4 py-2.5 rounded-xl bg-slate-100/80 border border-slate-200/80 flex items-center justify-between gap-3 text-[11px] text-slate-500">
     <div class="flex items-center gap-1.5">
       <span class="text-amber-600 font-bold">ℹ️</span>
-      <span><strong>Illustrative sample data:</strong> Simulated dataset for technical architecture and role-based access demonstration. No official affiliation or certification relationship implied.</span>
+      <span><strong>{t('viewer.disclaimerLead')}</strong> {t('viewer.disclaimerBody')}</span>
     </div>
     <a href="mailto:info@eudppprovider.com" class="text-cyan-700 hover:text-cyan-800 font-bold whitespace-nowrap hidden sm:inline">
-      Request Custom Spec Demo →
+      {t('viewer.cta')}
     </a>
   </div>
 

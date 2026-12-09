@@ -15,7 +15,14 @@ const translations = {
     scene3Title: '03. E-Bike Pack (LMT 48V)',
     scene3Desc: '750Wh · 2/3-Wheeler Module · Batch SGTIN QR · CE DoC Attached',
     actionBtn: 'Launch Full Interactive Simulator →',
-    autoPlayNote: 'Continuous Real-Time Simulation Loop (Click any tab to pause)'
+    autoPlayNote: 'Continuous Real-Time Simulation Loop (Click any tab to pause)',
+    stageTitle: 'Step 1: Product Serialization & Formulation Entry',
+    ruleVerified: 'Rule Verified',
+    productId: 'Product Identification',
+    annexValidation: 'Annex XIII Statutory Validation:',
+    readyQSeal: 'Ready for eIDAS QSeal',
+    playerBadge: 'Live Workflow Player',
+    resolverBadge: 'LIVE RESOLVER'
   },
   zh: {
     badge: '解决方案实时动态演示',
@@ -28,7 +35,14 @@ const translations = {
     scene3Title: '03. 电助力自行车电池 (LMT 48V)',
     scene3Desc: '750Wh · 轻型出行标配 · 批次级 SGTIN 赋码 · CE DoC 数字签章',
     actionBtn: '进入完整企业交互模拟器 →',
-    autoPlayNote: '60 FPS 动态工作流循环播放中（点击任意场景可暂停并手动交互）'
+    autoPlayNote: '60 FPS 动态工作流循环播放中（点击任意场景可暂停并手动交互）',
+    stageTitle: '第 1 步：产品序列化与配方录入',
+    ruleVerified: '规则校验通过',
+    productId: '产品标识',
+    annexValidation: 'Annex XIII 法定校验：',
+    readyQSeal: 'eIDAS QSeal 已就绪',
+    playerBadge: '实时流程播放器',
+    resolverBadge: '实时解析器'
   },
   de: {
     badge: 'Live-Workflow-Demonstration',
@@ -41,7 +55,14 @@ const translations = {
     scene3Title: '03. E-Bike-Akku (LMT 48V)',
     scene3Desc: '750Wh · Leichtmobilität · SGTIN-Chargencode · eIDAS 2.0 Siegel',
     actionBtn: 'Interaktiven Simulator öffnen →',
-    autoPlayNote: 'Automatischer Echtzeit-Demonstrations-Loop (Klick pausiert)'
+    autoPlayNote: 'Automatischer Echtzeit-Demonstrations-Loop (Klick pausiert)',
+    stageTitle: 'Schritt 1: Produktserialisierung & Formulareingabe',
+    ruleVerified: 'Regel geprüft',
+    productId: 'Produktidentifikation',
+    annexValidation: 'Anhang-XIII-Prüfung:',
+    readyQSeal: 'Bereit für eIDAS QSeal',
+    playerBadge: 'Live-Workflow-Player',
+    resolverBadge: 'LIVE-RESOLVER'
   },
   fr: {
     badge: 'Démonstration Vidéo en Direct',
@@ -54,7 +75,14 @@ const translations = {
     scene3Title: '03. Batterie VAE (LMT 48V)',
     scene3Desc: '750Wh · Mobilité Légère · Code SGTIN Lot · Sceau DoC eIDAS',
     actionBtn: 'Lancer le Simulateur Interactif →',
-    autoPlayNote: 'Boucle de démonstration continue (Cliquez pour mettre en pause)'
+    autoPlayNote: 'Boucle de démonstration continue (Cliquez pour mettre en pause)',
+    stageTitle: 'Étape 1 : Sérialisation produit et saisie de formulation',
+    ruleVerified: 'Règle vérifiée',
+    productId: 'Identification produit',
+    annexValidation: 'Validation réglementaire Annexe XIII :',
+    readyQSeal: 'Prêt pour eIDAS QSeal',
+    playerBadge: 'Lecteur de workflow en direct',
+    resolverBadge: 'RÉSOLVEUR EN DIRECT'
   },
   nl: {
     badge: 'Live Oplossingsdemonstratie',
@@ -67,7 +95,14 @@ const translations = {
     scene3Title: '03. E-Bike Accu (LMT 48V)',
     scene3Desc: '750Wh · Lichte Mobiliteit · Batch SGTIN QR · eIDAS Zegel',
     actionBtn: 'Open Interactieve Simulator →',
-    autoPlayNote: 'Doorlopende demonstratie-loop (Klik om te pauzeren)'
+    autoPlayNote: 'Doorlopende demonstratie-loop (Klik om te pauzeren)',
+    stageTitle: 'Stap 1: Productserialisatie & formule-invoer',
+    ruleVerified: 'Regel geverifieerd',
+    productId: 'Productidentificatie',
+    annexValidation: 'Annex XIII-validatie:',
+    readyQSeal: 'Gereed voor eIDAS QSeal',
+    playerBadge: 'Live workflow-speler',
+    resolverBadge: 'LIVE RESOLVER'
   }
 };
 
@@ -103,7 +138,7 @@ const tLocal = translations[lang as keyof typeof translations] || translations.e
         </button>
         <div>
           <div class="flex items-center gap-2">
-            <span class="text-xs font-bold text-slate-900">Live Workflow Player</span>
+            <span class="text-xs font-bold text-slate-900">{tLocal.playerBadge}</span>
             <span class="px-2 py-0.2 rounded-full bg-red-100 text-red-700 text-[10px] font-mono font-bold flex items-center gap-1">
               <span class="w-1.5 h-1.5 rounded-full bg-red-500 animate-ping"></span>
               <span>AUTO LOOP</span>
@@ -145,17 +180,17 @@ const tLocal = translations[lang as keyof typeof translations] || translations.e
           <div class="flex items-center justify-between pb-2 border-b border-slate-100">
             <div class="text-xs font-bold text-slate-900 flex items-center gap-2">
               <span class="w-2.5 h-2.5 rounded-full bg-cyan-500"></span>
-              <span id="demo-stage-title">Step 1: Product Serialization & Formulation Entry</span>
+              <span id="demo-stage-title">{tLocal.stageTitle}</span>
             </div>
             <span id="demo-stage-badge" class="px-2 py-0.5 rounded bg-green-100 text-green-800 text-[10px] font-mono font-bold">
-              ✓ Rule Verified
+              ✓ {tLocal.ruleVerified}
             </span>
           </div>
 
           <!-- Operator Action Highlight Box -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
             <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70">
-              <div class="text-[10px] text-slate-400 uppercase font-mono">Product Identification</div>
+              <div class="text-[10px] text-slate-400 uppercase font-mono">{tLocal.productId}</div>
               <div id="demo-model-val" class="font-bold text-slate-900 text-sm mt-0.5 transition-all">Apex HyperDrive 82kWh</div>
               <div id="demo-serial-val" class="text-[11px] font-mono text-cyan-700 mt-1">SN: BP-2027-EU-88902</div>
             </div>
@@ -170,7 +205,7 @@ const tLocal = translations[lang as keyof typeof translations] || translations.e
           <!-- Live Compliance Check Indicators -->
           <div class="p-3 rounded-xl bg-gradient-to-r from-cyan-50 to-blue-50 border border-cyan-200 text-xs space-y-1.5">
             <div class="flex items-center justify-between">
-              <span class="text-slate-700 font-medium">Annex XIII Statutory Validation:</span>
+              <span class="text-slate-700 font-medium">{tLocal.annexValidation}</span>
               <span class="text-green-700 font-bold font-mono">100% Passed</span>
             </div>
             <div class="flex items-center justify-between">
@@ -179,7 +214,7 @@ const tLocal = translations[lang as keyof typeof translations] || translations.e
             </div>
             <div class="flex items-center justify-between">
               <span class="text-slate-700 font-medium">DG GROW Central Registry Filing:</span>
-              <span class="text-blue-700 font-bold font-mono">Ready for eIDAS QSeal</span>
+              <span class="text-blue-700 font-bold font-mono">{tLocal.readyQSeal}</span>
             </div>
           </div>
 
@@ -213,7 +248,7 @@ const tLocal = translations[lang as keyof typeof translations] || translations.e
                 <span>🇪🇺</span>
                 <span class="text-[9px] font-extrabold uppercase text-slate-900">Digital Battery Passport</span>
               </div>
-              <span class="px-1 py-0.2 rounded bg-green-100 text-green-800 text-[8px] font-mono font-bold">LIVE RESOLVER</span>
+              <span class="px-1 py-0.2 rounded bg-green-100 text-green-800 text-[8px] font-mono font-bold">{tLocal.resolverBadge}</span>
             </div>
 
             <!-- Dynamic Product Header -->
