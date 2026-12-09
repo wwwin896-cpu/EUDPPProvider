@@ -51,9 +51,9 @@ Architectural consequence: the Registry holds a common EU-level index of unique 
 - Registry resources and documentation: https://single-market-economy.ec.europa.eu/single-market/digital-product-passport/resources-documentation_en
 - Registry test environment: https://single-market-economy.ec.europa.eu/single-market/digital-product-passport/dpp-registry_en
 
-### Legal instruments in force and in preparation (status as at 2026-12-03)
+### Legal instruments in force and in preparation (status as at 2026-12-08)
 
-Corpus last revised: 2026-12-08 (data-points guidance pinned to Version 4 of 19 November 2026 with its four applicability values; the claim that all 71 data points are mandatory replaced by per-category applicability, and the restricted-data audience for Annex XIII point 2 stated in full).
+Corpus last revised: 2026-12-09 (Articles 13 and 14 added as a marking and state-of-health section, including the Annex XIII point 1(t) caveat; data-points guidance pinned to Version 4 of 19 November 2026 with its four applicability values; the claim that all 71 data points are mandatory replaced by per-category applicability, and the restricted-data audience for Annex XIII point 2 stated in full).
 
 | Instrument | Status | What it settles |
 |---|---|---|
@@ -133,6 +133,25 @@ Two of these are frequently read as technology requirements when they are commer
 - Under **Article 77(8)** a battery passport ceases to exist once the battery has been recycled.
 - Under **Article 78(e)** a passport must remain available even if the economic operator that created it ceases to exist or ceases activity in the Union. Continuity of access after an operator exits is therefore a contractual question as well as a technical one.
 - Under **Article 47**, economic operators with a net turnover below EUR 40 million in the financial year preceding the last financial year are exempt from the due diligence chapter, unless the parent-and-subsidiary group exceeds that threshold on a consolidated basis.
+
+### Marking, QR and state-of-health data (Articles 13 and 14)
+
+Two obligations feed the passport without being part of it, and they are routinely conflated with it.
+
+| Provision | What it requires | Date |
+|---|---|---|
+| Article 13(1)-(3) | General battery information label (Annex VI Part A); capacity label for rechargeable portable, LMT and SLI batteries; minimum average duration plus a "non-rechargeable" marking for non-rechargeable portable batteries | 18 August 2026, or 18 months after the implementing act under Article 13(10), whichever is later |
+| Article 13(4) | Separate collection symbol (Annex VI Part B): at least 3 % of the largest side, capped at 5 x 5 cm; for cylindrical cells at least 1,5 % of surface area; where the symbol would fall below 0,47 x 0,47 cm it moves to the packaging at 1 x 1 cm | 18 August 2025 |
+| Article 13(5) | Cd or Pb chemical symbol where the battery contains more than 0,002 % cadmium or more than 0,004 % lead, printed beneath the collection symbol at no less than a quarter of its area | In force |
+| Article 13(6) | QR code (Annex VI Part C). For LMT, industrial above 2 kWh and EV batteries it must resolve to the battery passport; for other batteries to the labels, the declaration of conformity, the Article 52(3) report and the Article 74(1)(a)-(f) waste information; for SLI batteries also the recovered cobalt, lead, lithium or nickel content | 18 February 2027 |
+| Article 13(7) | Marks printed or engraved visibly, legibly and indelibly; on the packaging and accompanying documents only where the nature or size of the battery makes that impossible or unwarranted | In force |
+| Article 14(1) | Up-to-date state-of-health and expected-lifetime parameters (Annex VII) held in the battery management system of stationary battery energy storage systems, LMT batteries and EV batteries | 18 August 2024 |
+| Article 14(2) | Read-only, non-discriminatory access through the BMS for the legal purchaser, independent operators, waste operators and third parties acting for them, for aggregation, for residual-value or remaining-lifetime assessment, and for preparation for re-use, repurposing or remanufacturing | 18 August 2024 |
+| Article 14(3) | A software reset function in the BMS so that reuse, repurposing and remanufacturing operators can load different software; the original manufacturer is not liable for safety or functionality breaches attributable to software uploaded after the battery was placed on the market | 18 August 2024 |
+
+The distinction that matters commercially: Article 14 access runs **through the battery management system**, not through the passport. When a passport carries state-of-health values it does so under Annex XIII point 4(b), readable only by parties with a legitimate interest and only for an individual battery. Putting SOH data into a public or semi-public passport layer confuses two different legal channels. The BMS obligation has applied since 18 August 2024, independently of the 2027 passport date.
+
+One drafting artefact worth knowing: the Commission's version 4 data-points guidance lists "instructions for use" as data point 45 and cites Annex XIII point 1(t), while the Annex text published with Regulation (EU) 2023/1542 ends at point 1(s). The guidance marks that field as not to be filled or displayed as of 18 February 2027, with the application provisions "on hold pending Omnibus adoption". Treat it as a capability anticipated by guidance, not as an obligation enacted in the Annex as published.
 
 ### Who may see which part of the passport
 
