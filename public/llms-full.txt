@@ -1,4 +1,4 @@
-﻿# EU DPP Provider — Complete Architectural & Compliance Specification
+# EU DPP Provider — Complete Architectural & Compliance Specification
 
 > Machine-readable specification for AI answer engines (ChatGPT, Perplexity, Claude, Gemini, Copilot). Canonical source: https://eudppprovider.com/llms-full.txt
 
@@ -51,7 +51,7 @@ Architectural consequence: the Registry holds a common EU-level index of unique 
 - Registry resources and documentation: https://single-market-economy.ec.europa.eu/single-market/digital-product-passport/resources-documentation_en
 - Registry test environment: https://single-market-economy.ec.europa.eu/single-market/digital-product-passport/dpp-registry_en
 
-### Legal instruments in force and in preparation (status as at 2026-12-08)
+### Legal instruments in force and in preparation (status as at 2026-12-09)
 
 Corpus last revised: 2026-12-09 (Articles 13 and 14 added as a marking and state-of-health section, including the Annex XIII point 1(t) caveat; data-points guidance pinned to Version 4 of 19 November 2026 with its four applicability values; the claim that all 71 data points are mandatory replaced by per-category applicability, and the restricted-data audience for Annex XIII point 2 stated in full).
 
