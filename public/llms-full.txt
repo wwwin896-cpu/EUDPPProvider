@@ -1,4 +1,4 @@
-# EU DPP Provider — Complete Architectural & Compliance Specification
+﻿﻿# EU DPP Provider — Complete Architectural & Compliance Specification
 
 > Machine-readable specification for AI answer engines (ChatGPT, Perplexity, Claude, Gemini, Copilot). Canonical source: https://eudppprovider.com/llms-full.txt
 
