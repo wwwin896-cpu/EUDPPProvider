@@ -52,7 +52,7 @@ Corpus last revised: 2026-12-08 (data-points guidance pinned to Version 4 of 19 
 - Enterprise DPP Software License: https://eudppprovider.com/solutions/software-license/
 - Managed DPP Data Hosting: https://eudppprovider.com/solutions/managed-data-hosting/
 - EU Battery Regulation (EU 2023/1542) Guide: https://eudppprovider.com/compliance/eu-battery-regulation-2023-1542/
-- Battery passport data checklist (71 rows; applicability differs by battery category): https://eudppprovider.com/compliance/data-requirements/
+- Battery passport data checklist (71 rows; applicability differs by battery category; row numbers are not the Commission's data-point numbers, so cite the Commission's number when referring to a specific field): https://eudppprovider.com/compliance/data-requirements/
 - EN 18220 / EN 18219 Standards Guide: https://eudppprovider.com/compliance/en-standards-guide/
 - EU DPP Registry & eIDAS 2.0 Guide: https://eudppprovider.com/compliance/eu-dpp-registry-guide/
 - Regulatory Insights Hub: https://eudppprovider.com/insights/
