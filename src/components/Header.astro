@@ -67,7 +67,7 @@ function switchLanguageUrl(targetLang: string) {
           <a href={`/${lang === 'en' ? '' : lang + '/'}battery-passport/`} class="block p-2.5 rounded-xl hover:bg-white/70 transition-all border-b border-slate-200/50 mb-1">
             <div class="text-xs font-bold text-cyan-800 flex items-center justify-between">
               <span>{t('nav.menu.hub')}</span>
-              <span class="text-[10px] px-1.5 py-0.2 bg-cyan-100 text-cyan-800 rounded font-mono">Overview</span>
+              <span class="text-[10px] px-1.5 py-0.2 bg-cyan-100 text-cyan-800 rounded font-mono">{t('nav.badge.overview')}</span>
             </div>
             <div class="text-[11px] text-slate-500 mt-0.5">{t('nav.menu.hubSub')}</div>
           </a>
@@ -83,7 +83,7 @@ function switchLanguageUrl(targetLang: string) {
           <a href={`/${lang === 'en' ? '' : lang + '/'}portal-simulator/`} class="block p-2.5 rounded-xl hover:bg-white/70 transition-all border-b border-slate-200/50 mb-1">
             <div class="text-xs font-bold text-purple-800 flex items-center justify-between">
               <span>{t('nav.menu.simulator')}</span>
-              <span class="text-[10px] px-1.5 py-0.2 bg-purple-100 text-purple-800 rounded font-mono">Sandbox</span>
+              <span class="text-[10px] px-1.5 py-0.2 bg-purple-100 text-purple-800 rounded font-mono">{t('nav.badge.sandbox')}</span>
             </div>
             <div class="text-[11px] text-slate-500 mt-0.5">{t('nav.menu.simulatorSub')}</div>
           </a>
@@ -96,7 +96,7 @@ function switchLanguageUrl(targetLang: string) {
           <a href={`/${lang === 'en' ? '' : lang + '/'}solutions/lmt-battery-passport/`} class="block p-2.5 rounded-xl hover:bg-white/70 transition-all">
             <div class="text-xs font-bold text-slate-900 flex items-center justify-between">
               <span>{t('nav.lmtBattery')}</span>
-              <span class="text-[10px] px-1.5 py-0.2 bg-cyan-100 text-cyan-800 rounded font-mono">E-Bike</span>
+              <span class="text-[10px] px-1.5 py-0.2 bg-cyan-100 text-cyan-800 rounded font-mono">{t('nav.badge.ebike')}</span>
             </div>
             <div class="text-[11px] text-slate-500 mt-0.5">{t('nav.menu.lmtSub')}</div>
           </a>
@@ -109,13 +109,13 @@ function switchLanguageUrl(targetLang: string) {
           <a href={`/${lang === 'en' ? '' : lang + '/'}solutions/software-license/`} class="block p-2.5 rounded-xl hover:bg-cyan-100/40 transition-all">
             <div class="text-xs font-bold text-cyan-800 flex items-center justify-between">
               <span>{t('nav.software')}</span>
-              <span class="text-[10px] px-1.5 py-0.5 bg-cyan-200/70 text-cyan-800 rounded font-mono">On-Prem</span>
+              <span class="text-[10px] px-1.5 py-0.5 bg-cyan-200/70 text-cyan-800 rounded font-mono">{t('nav.badge.onprem')}</span>
             </div>
           </a>
           <a href={`/${lang === 'en' ? '' : lang + '/'}solutions/managed-data-hosting/`} class="block p-2.5 rounded-xl hover:bg-green-100/40 transition-all">
             <div class="text-xs font-bold text-green-800 flex items-center justify-between">
               <span>{t('nav.hosting')}</span>
-              <span class="text-[10px] px-1.5 py-0.5 bg-green-200/70 text-green-800 rounded font-mono">10-Yr SLA</span>
+              <span class="text-[10px] px-1.5 py-0.5 bg-green-200/70 text-green-800 rounded font-mono">{t('nav.badge.sla')}</span>
             </div>
           </a>
         </div>
@@ -252,7 +252,7 @@ function switchLanguageUrl(targetLang: string) {
       <button 
         id="mobile-menu-btn"
         class="md:hidden p-2 rounded-full text-slate-700 hover:bg-white/60 focus:outline-none"
-        aria-label="Toggle Menu"
+        aria-label={t('nav.a11y.toggleMenu')}
       >
         <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
@@ -269,26 +269,26 @@ function switchLanguageUrl(targetLang: string) {
     class="md:hidden hidden mt-3 p-5 rounded-3xl bg-[#F0F4F8]/95 backdrop-blur-2xl border border-white/80 shadow-2xl space-y-4"
   >
     <div class="space-y-2 text-xs font-bold text-slate-800">
-      <div class="text-[10px] uppercase tracking-wider text-slate-400 font-mono">Solutions</div>
-      <a href={`/${lang === 'en' ? '' : lang + '/'}battery-passport/`} class="block py-1.5 px-3 rounded-lg hover:bg-white">Battery Passport Hub</a>
-      <a href={`/${lang === 'en' ? '' : lang + '/'}pilot-program/`} class="block py-1.5 px-3 rounded-lg hover:bg-white text-green-800 font-bold">Early Adopter Pilot Program</a>
+      <div class="text-[10px] uppercase tracking-wider text-slate-400 font-mono">{t('nav.solutions')}</div>
+      <a href={`/${lang === 'en' ? '' : lang + '/'}battery-passport/`} class="block py-1.5 px-3 rounded-lg hover:bg-white">{t('nav.menu.hub')}</a>
+      <a href={`/${lang === 'en' ? '' : lang + '/'}pilot-program/`} class="block py-1.5 px-3 rounded-lg hover:bg-white text-green-800 font-bold">{t('nav.menu.pilot')}</a>
       <a href={`/${lang === 'en' ? '' : lang + '/'}solutions/ev-battery-passport/`} class="block py-1.5 px-3 rounded-lg hover:bg-white">{t('nav.evBattery')}</a>
       <a href={`/${lang === 'en' ? '' : lang + '/'}solutions/lmt-battery-passport/`} class="block py-1.5 px-3 rounded-lg hover:bg-white">{t('nav.lmtBattery')}</a>
       <a href={`/${lang === 'en' ? '' : lang + '/'}solutions/storage-battery-passport/`} class="block py-1.5 px-3 rounded-lg hover:bg-white">{t('nav.storageBattery')}</a>
       <a href={`/${lang === 'en' ? '' : lang + '/'}solutions/software-license/`} class="block py-1.5 px-3 rounded-lg hover:bg-white">{t('nav.software')}</a>
       <a href={`/${lang === 'en' ? '' : lang + '/'}solutions/managed-data-hosting/`} class="block py-1.5 px-3 rounded-lg hover:bg-white">{t('nav.hosting')}</a>
 
-      <div class="text-[10px] uppercase tracking-wider text-slate-400 font-mono pt-2">Regulation & Standards</div>
+      <div class="text-[10px] uppercase tracking-wider text-slate-400 font-mono pt-2">{t('nav.groupRegulation')}</div>
       <a href={`/${lang === 'en' ? '' : lang + '/'}compliance/eu-battery-regulation-2023-1542/`} class="block py-1.5 px-3 rounded-lg hover:bg-white">{t('nav.regulation')}</a>
-      <a href={`/${lang === 'en' ? '' : lang + '/'}compliance/data-requirements/`} class="block py-1.5 px-3 rounded-lg hover:bg-white">71 Data Requirements</a>
-      <a href={`/${lang === 'en' ? '' : lang + '/'}compliance/en-standards-guide/`} class="block py-1.5 px-3 rounded-lg hover:bg-white">EN 18220 / 18219 Standards</a>
+      <a href={`/${lang === 'en' ? '' : lang + '/'}compliance/data-requirements/`} class="block py-1.5 px-3 rounded-lg hover:bg-white">{t('nav.menu.dataReq')}</a>
+      <a href={`/${lang === 'en' ? '' : lang + '/'}compliance/en-standards-guide/`} class="block py-1.5 px-3 rounded-lg hover:bg-white">{t('nav.menu.stdGuide')}</a>
       <a href={`/${lang === 'en' ? '' : lang + '/'}compliance/eu-dpp-registry-guide/`} class="block py-1.5 px-3 rounded-lg hover:bg-white">{t('nav.registry')}</a>
 
-      <div class="text-[10px] uppercase tracking-wider text-slate-400 font-mono pt-2">Technology & Platform</div>
+      <div class="text-[10px] uppercase tracking-wider text-slate-400 font-mono pt-2">{t('nav.platform')}</div>
       <a href={`/${lang === 'en' ? '' : lang + '/'}platform/carbon-footprint-engine/`} class="block py-1.5 px-3 rounded-lg hover:bg-white">{t('nav.pcf')}</a>
       <a href={`/${lang === 'en' ? '' : lang + '/'}platform/gs1-qr-serialization/`} class="block py-1.5 px-3 rounded-lg hover:bg-white">{t('nav.gs1')}</a>
 
-      <div class="text-[10px] uppercase tracking-wider text-slate-400 font-mono pt-2">Company & Commercial</div>
+      <div class="text-[10px] uppercase tracking-wider text-slate-400 font-mono pt-2">{t('nav.groupCompany')}</div>
       <a href={`/${lang === 'en' ? '' : lang + '/'}pricing/`} class="block py-1.5 px-3 rounded-lg hover:bg-white">{t('nav.pricing')}</a>
       <a href={`/${lang === 'en' ? '' : lang + '/'}downloads/`} class="block py-1.5 px-3 rounded-lg hover:bg-white text-cyan-800 font-bold flex items-center justify-between">
         <span>{t('nav.downloads')}</span>

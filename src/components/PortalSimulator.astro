@@ -147,7 +147,7 @@ const tLocal = translations[lang as keyof typeof translations] || translations.e
       <div class="flex items-center justify-between pb-3 border-b border-slate-200">
         <div class="flex items-center gap-2">
           <span class="w-3 h-3 rounded-full bg-cyan-500"></span>
-          <h3 class="text-base font-bold text-slate-900">{tLocal.leftHeader}</h3>
+          <h2 class="text-base font-bold text-slate-900">{tLocal.leftHeader}</h2>
         </div>
         <span class="text-[11px] font-mono text-cyan-700 font-bold bg-cyan-50 px-2.5 py-1 rounded-lg border border-cyan-200">
           Annex XIII Ready
@@ -156,10 +156,10 @@ const tLocal = translations[lang as keyof typeof translations] || translations.e
 
       <!-- Section 1: Identity -->
       <div class="p-5 rounded-2xl bg-white border border-slate-200/90 shadow-sm space-y-3">
-        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center justify-between">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center justify-between">
           <span>{tLocal.groupGeneral}</span>
           <span class="text-[10px] text-green-700 font-mono">Public Verified</span>
-        </h4>
+        </h3>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
           <div>
             <label class="block font-bold text-slate-700 mb-1">Product / Model Name</label>
@@ -186,10 +186,10 @@ const tLocal = translations[lang as keyof typeof translations] || translations.e
 
       <!-- Section 2: Chemistry & Recycled -->
       <div class="p-5 rounded-2xl bg-white border border-slate-200/90 shadow-sm space-y-3">
-        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center justify-between">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center justify-between">
           <span>{tLocal.groupChem}</span>
           <span class="text-[10px] text-purple-700 font-mono">ZKP Shielded</span>
-        </h4>
+        </h3>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
           <div>
             <label class="block font-bold text-slate-700 mb-1">Cathode Chemistry</label>
@@ -213,10 +213,10 @@ const tLocal = translations[lang as keyof typeof translations] || translations.e
 
       <!-- Section 3: Carbon Footprint (PCF) & Durability -->
       <div class="p-5 rounded-2xl bg-white border border-slate-200/90 shadow-sm space-y-3">
-        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center justify-between">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center justify-between">
           <span>{tLocal.groupPcf}</span>
           <span class="text-[10px] text-green-700 font-mono">ISO 14067 LCA</span>
-        </h4>
+        </h3>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
           <div>
             <label class="block font-bold text-slate-700 mb-1">Carbon Intensity (kg CO₂e/kWh)</label>
@@ -261,7 +261,7 @@ const tLocal = translations[lang as keyof typeof translations] || translations.e
       <div class="flex items-center justify-between pb-3 border-b border-slate-200 mb-4">
         <div class="flex items-center gap-2">
           <span class="w-3 h-3 rounded-full bg-green-500 animate-pulse"></span>
-          <h3 class="text-base font-bold text-slate-900">{tLocal.rightHeader}</h3>
+          <h2 class="text-base font-bold text-slate-900">{tLocal.rightHeader}</h2>
         </div>
         <span class="text-[10px] font-mono text-slate-500 bg-slate-100 px-2 py-0.5 rounded">
           GS1 2D Data Matrix

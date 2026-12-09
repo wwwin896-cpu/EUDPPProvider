@@ -3,6 +3,313 @@ import { getLangFromUrl, useTranslations } from '../i18n/utils';
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
+
+const V: Record<string, Record<string, string>> = {
+  en: {
+    sgtin: "Item-Level SGTIN",
+    qseal: "eIDAS QSeal Verified →",
+    model: "Model: APEX-EV-Pack-82kWh · Traction Battery",
+    thirdParty: "Third-Party Verified",
+    product: "High-Energy NMC 811 Traction Battery System",
+    docRef: "✓ Regulation EU 2023/1542 · DoC reference (demo)",
+    iso14067: "ISO 14067 Verified",
+    pcfTitle: "Carbon Footprint (PCF)",
+    pcfUnit: "kg CO₂e/kWh",
+    euRating: "EU Rating:",
+    classA: "Class A (Top 10%)",
+    labDoc: "Lab Documented",
+    capacityTitle: "Capacity & Voltage",
+    archLabel: "Architecture:",
+    arch800: "800V System",
+    zkpShielded: "ZKP Shielded",
+    circularTitle: "Circularity Share",
+    recyclability: "Recyclability",
+    recycledCo: "Recycled Cobalt:",
+    publicTrace: "Public Traceability:",
+    publicTraceBody: "Scanned via QR code on battery cover without authentication.",
+    registryId: "DG GROW Registry ID:",
+    docTitle: "Declaration of Conformity (DoC)",
+    docFile: "EU DoC File:",
+    docSigned: "DOC-2023-1542-APEX.pdf (Signed)",
+    nbLabel: "Notified Body:",
+    passLabel: "Safety Test:",
+    oecd: "OECD Supply Chain Due Diligence",
+    coLabel: "Cobalt Sourcing:",
+    rmi: "RMI Audited / Conflict-Free",
+    liLabel: "Lithium Origin:",
+    irma: "IRMA Certified Origin",
+    hrLabel: "Human Rights (CSDDD):",
+    hrValue: "Full 3rd Party Report Attached",
+    crmTitle: "Critical Raw Materials Formulation",
+    niBar: "Nickel (Ni) - 48.60 kg",
+    coBar: "Cobalt (Co) - 11.45 kg",
+    liBar: "Lithium (Li) - 7.20 kg",
+    disasmTitle: "Disassembly & Safety Guidance",
+    selfDeclared: "Self-Declared",
+    encLabel: "Enclosure:",
+    encBody: "24x Torx Plus M8 bolts (Torque: 28 Nm). Non-destructive removal.",
+    coolLabel: "Coolant:",
+    coolBody: "8.5L Water-Glycol. Drain via Port B before dismantling.",
+    hazLabel: "Hazardous Substances:",
+    hazBody: "Zero cadmium/mercury/lead added beyond statutory limits.",
+    bmsFeed: "Live BMS Feed",
+    sohTitle: "State of Health (SOH)",
+    cycles: "Cycles:",
+    rint: "R_int:",
+    eidasSigned: "eIDAS Signed",
+    vinTitle: "Vehicle Pairing",
+    twinLabel: "Digital Twin:",
+    active: "Active",
+    zkpActive: "ZKP Active",
+    privacyTitle: "Privacy Sandbox",
+    zeroLeak: "Zero-Leak Shield",
+    formulationGuard: "Formulations & Costs Protected",
+  },
+  zh: {
+    sgtin: "单品级 SGTIN",
+    qseal: "eIDAS 合格电子印章已验证 →",
+    model: "型号：APEX-EV-Pack-82kWh · 动力电池",
+    thirdParty: "第三方已验证",
+    product: "高能量 NMC 811 动力电池系统",
+    docRef: "✓ 法规 (EU) 2023/1542 · 符合性声明引用（演示）",
+    iso14067: "ISO 14067 已核证",
+    pcfTitle: "碳足迹 (PCF)",
+    pcfUnit: "kg CO₂e/kWh",
+    euRating: "欧盟评级：",
+    classA: "A 级（前 10%）",
+    labDoc: "实验室已记录",
+    capacityTitle: "容量与电压",
+    archLabel: "架构：",
+    arch800: "800V 系统",
+    zkpShielded: "零知识证明保护",
+    circularTitle: "循环利用占比",
+    recyclability: "可回收率",
+    recycledCo: "再生钴：",
+    publicTrace: "公开可追溯：",
+    publicTraceBody: "扫描电池外壳二维码即可查看，无需身份认证。",
+    registryId: "DG GROW 注册簿编号：",
+    docTitle: "符合性声明 (DoC)",
+    docFile: "欧盟 DoC 文件：",
+    docSigned: "DOC-2023-1542-APEX.pdf（已签署）",
+    nbLabel: "公告机构：",
+    passLabel: "安全测试：",
+    oecd: "OECD 供应链尽职调查",
+    coLabel: "钴采购来源：",
+    rmi: "RMI 已审核 / 无冲突",
+    liLabel: "锂来源：",
+    irma: "IRMA 认证产地",
+    hrLabel: "人权（CSDDD）：",
+    hrValue: "第三方完整报告已附",
+    crmTitle: "关键原材料配方",
+    niBar: "镍 (Ni) - 48.60 kg",
+    coBar: "钴 (Co) - 11.45 kg",
+    liBar: "锂 (Li) - 7.20 kg",
+    disasmTitle: "拆解与安全指引",
+    selfDeclared: "自我声明",
+    encLabel: "外壳：",
+    encBody: "24 颗 Torx Plus M8 螺栓（扭矩 28 Nm），可无损拆卸。",
+    coolLabel: "冷却液：",
+    coolBody: "8.5L 水乙二醇，拆卸前请从 B 口排空。",
+    hazLabel: "有害物质：",
+    hazBody: "镉、汞、铅均未超出法定限值添加。",
+    bmsFeed: "BMS 实时数据",
+    sohTitle: "健康状态 (SOH)",
+    cycles: "循环次数：",
+    rint: "内阻：",
+    eidasSigned: "eIDAS 已签署",
+    vinTitle: "车辆配对",
+    twinLabel: "数字孪生：",
+    active: "运行中",
+    zkpActive: "零知识证明已启用",
+    privacyTitle: "隐私沙箱",
+    zeroLeak: "零泄漏防护",
+    formulationGuard: "配方与成本受保护",
+  },
+  de: {
+    sgtin: "SGTIN auf Artikelebene",
+    qseal: "eIDAS-QSiegel verifiziert →",
+    model: "Modell: APEX-EV-Pack-82kWh · Traktionsbatterie",
+    thirdParty: "Durch Dritte verifiziert",
+    product: "Hochenergie-NMC-811-Traktionsbatteriesystem",
+    docRef: "✓ Verordnung (EU) 2023/1542 · DoC-Referenz (Demo)",
+    iso14067: "ISO 14067 verifiziert",
+    pcfTitle: "CO₂-Fußabdruck (PCF)",
+    pcfUnit: "kg CO₂e/kWh",
+    euRating: "EU-Bewertung:",
+    classA: "Klasse A (Top 10 %)",
+    labDoc: "Laborbelegt",
+    capacityTitle: "Kapazität & Spannung",
+    archLabel: "Architektur:",
+    arch800: "800-V-System",
+    zkpShielded: "ZKP-geschützt",
+    circularTitle: "Kreislaufanteil",
+    recyclability: "Recyclingfähigkeit",
+    recycledCo: "Recyceltes Kobalt:",
+    publicTrace: "Öffentliche Rückverfolgbarkeit:",
+    publicTraceBody: "Abfrage per QR-Code auf dem Batteriedeckel, ohne Authentifizierung.",
+    registryId: "DG GROW Register-ID:",
+    docTitle: "Konformitätserklärung (DoC)",
+    docFile: "EU-DoC-Datei:",
+    docSigned: "DOC-2023-1542-APEX.pdf (signiert)",
+    nbLabel: "Benannte Stelle:",
+    passLabel: "Sicherheitstest:",
+    oecd: "OECD-Sorgfaltspflichten in der Lieferkette",
+    coLabel: "Kobaltbeschaffung:",
+    rmi: "RMI-geprüft / konfliktfrei",
+    liLabel: "Lithiumherkunft:",
+    irma: "IRMA-zertifizierte Herkunft",
+    hrLabel: "Menschenrechte (CSDDD):",
+    hrValue: "Vollständiger Drittbericht beigefügt",
+    crmTitle: "Formulierung kritischer Rohstoffe",
+    niBar: "Nickel (Ni) - 48,60 kg",
+    coBar: "Kobalt (Co) - 11,45 kg",
+    liBar: "Lithium (Li) - 7,20 kg",
+    disasmTitle: "Demontage- und Sicherheitshinweise",
+    selfDeclared: "Selbsterklärt",
+    encLabel: "Gehäuse:",
+    encBody: "24 Torx-Plus-M8-Schrauben (Drehmoment: 28 Nm). Zerstörungsfreie Demontage.",
+    coolLabel: "Kühlmittel:",
+    coolBody: "8,5 l Wasser-Glykol. Vor der Demontage über Anschluss B ablassen.",
+    hazLabel: "Gefahrstoffe:",
+    hazBody: "Kein Cadmium, Quecksilber oder Blei über die gesetzlichen Grenzwerte hinaus zugesetzt.",
+    bmsFeed: "Live-BMS-Daten",
+    sohTitle: "Gesundheitszustand (SOH)",
+    cycles: "Zyklen:",
+    rint: "R_int:",
+    eidasSigned: "eIDAS-signiert",
+    vinTitle: "Fahrzeugzuordnung",
+    twinLabel: "Digitaler Zwilling:",
+    active: "Aktiv",
+    zkpActive: "ZKP aktiv",
+    privacyTitle: "Privacy-Sandbox",
+    zeroLeak: "Zero-Leak-Schutz",
+    formulationGuard: "Formulierungen & Kosten geschützt",
+  },
+  fr: {
+    sgtin: "SGTIN au niveau de l'article",
+    qseal: "Cachet qualifié eIDAS vérifié →",
+    model: "Modèle : APEX-EV-Pack-82kWh · Batterie de traction",
+    thirdParty: "Vérifié par un tiers",
+    product: "Système de batterie de traction NMC 811 haute énergie",
+    docRef: "✓ Règlement (UE) 2023/1542 · Référence DoC (démo)",
+    iso14067: "ISO 14067 vérifié",
+    pcfTitle: "Empreinte carbone (PCF)",
+    pcfUnit: "kg CO₂e/kWh",
+    euRating: "Classement UE :",
+    classA: "Classe A (top 10 %)",
+    labDoc: "Documenté en laboratoire",
+    capacityTitle: "Capacité et tension",
+    archLabel: "Architecture :",
+    arch800: "Système 800 V",
+    zkpShielded: "Protégé par ZKP",
+    circularTitle: "Part de circularité",
+    recyclability: "Recyclabilité",
+    recycledCo: "Cobalt recyclé :",
+    publicTrace: "Traçabilité publique :",
+    publicTraceBody: "Consultation par QR code sur le couvercle de la batterie, sans authentification.",
+    registryId: "ID du registre DG GROW :",
+    docTitle: "Déclaration de conformité (DoC)",
+    docFile: "Fichier DoC UE :",
+    docSigned: "DOC-2023-1542-APEX.pdf (signé)",
+    nbLabel: "Organisme notifié :",
+    passLabel: "Test de sécurité :",
+    oecd: "Devoir de diligence de la chaîne d'approvisionnement OCDE",
+    coLabel: "Approvisionnement en cobalt :",
+    rmi: "Audité RMI / sans conflit",
+    liLabel: "Origine du lithium :",
+    irma: "Origine certifiée IRMA",
+    hrLabel: "Droits humains (CSDDD) :",
+    hrValue: "Rapport tiers complet joint",
+    crmTitle: "Formulation des matières premières critiques",
+    niBar: "Nickel (Ni) - 48,60 kg",
+    coBar: "Cobalt (Co) - 11,45 kg",
+    liBar: "Lithium (Li) - 7,20 kg",
+    disasmTitle: "Consignes de démontage et de sécurité",
+    selfDeclared: "Auto-déclaré",
+    encLabel: "Boîtier :",
+    encBody: "24 vis Torx Plus M8 (couple : 28 Nm). Démontage non destructif.",
+    coolLabel: "Liquide de refroidissement :",
+    coolBody: "8,5 L eau-glycol. Vidanger par le port B avant démontage.",
+    hazLabel: "Substances dangereuses :",
+    hazBody: "Aucun cadmium, mercure ou plomb ajouté au-delà des limites légales.",
+    bmsFeed: "Flux BMS en direct",
+    sohTitle: "État de santé (SOH)",
+    cycles: "Cycles :",
+    rint: "R_int :",
+    eidasSigned: "Signé eIDAS",
+    vinTitle: "Appairage véhicule",
+    twinLabel: "Jumeau numérique :",
+    active: "Actif",
+    zkpActive: "ZKP actif",
+    privacyTitle: "Bac à sable de confidentialité",
+    zeroLeak: "Bouclier zéro fuite",
+    formulationGuard: "Formulations et coûts protégés",
+  },
+  nl: {
+    sgtin: "SGTIN op artikelniveau",
+    qseal: "eIDAS Q-seal geverifieerd →",
+    model: "Model: APEX-EV-Pack-82kWh · Tractiebatterij",
+    thirdParty: "Door derden geverifieerd",
+    product: "Hoogenergetisch NMC 811-tractiebatterijsysteem",
+    docRef: "✓ Verordening (EU) 2023/1542 · DoC-referentie (demo)",
+    iso14067: "ISO 14067 geverifieerd",
+    pcfTitle: "CO₂-voetafdruk (PCF)",
+    pcfUnit: "kg CO₂e/kWh",
+    euRating: "EU-classificatie:",
+    classA: "Klasse A (top 10%)",
+    labDoc: "Laboratorium gedocumenteerd",
+    capacityTitle: "Capaciteit & spanning",
+    archLabel: "Architectuur:",
+    arch800: "800V-systeem",
+    zkpShielded: "ZKP-afgeschermd",
+    circularTitle: "Circulariteitsaandeel",
+    recyclability: "Recyclebaarheid",
+    recycledCo: "Gerecycled kobalt:",
+    publicTrace: "Openbare traceerbaarheid:",
+    publicTraceBody: "Uitlezen via QR-code op de batterijkap, zonder authenticatie.",
+    registryId: "DG GROW register-ID:",
+    docTitle: "Conformiteitsverklaring (DoC)",
+    docFile: "EU DoC-bestand:",
+    docSigned: "DOC-2023-1542-APEX.pdf (ondertekend)",
+    nbLabel: "Aangemelde instantie:",
+    passLabel: "Veiligheidstest:",
+    oecd: "OECD due diligence in de toeleveringsketen",
+    coLabel: "Kobaltinkoop:",
+    rmi: "RMI-geaudit / conflictvrij",
+    liLabel: "Herkomst lithium:",
+    irma: "IRMA-gecertificeerde herkomst",
+    hrLabel: "Mensenrechten (CSDDD):",
+    hrValue: "Volledig derdenrapport bijgevoegd",
+    crmTitle: "Samenstelling kritieke grondstoffen",
+    niBar: "Nikkel (Ni) - 48,60 kg",
+    coBar: "Kobalt (Co) - 11,45 kg",
+    liBar: "Lithium (Li) - 7,20 kg",
+    disasmTitle: "Demontage- en veiligheidsinstructies",
+    selfDeclared: "Zelfverklaard",
+    encLabel: "Behuizing:",
+    encBody: "24 Torx Plus M8-bouten (koppel: 28 Nm). Niet-destructieve demontage.",
+    coolLabel: "Koelvloeistof:",
+    coolBody: "8,5 L water-glycol. Aftappen via poort B voor demontage.",
+    hazLabel: "Gevaarlijke stoffen:",
+    hazBody: "Geen cadmium, kwik of lood toegevoegd boven de wettelijke limieten.",
+    bmsFeed: "Live BMS-feed",
+    sohTitle: "Gezondheidstoestand (SOH)",
+    cycles: "Cycli:",
+    rint: "R_int:",
+    eidasSigned: "eIDAS ondertekend",
+    vinTitle: "Voertuigkoppeling",
+    twinLabel: "Digitale tweeling:",
+    active: "Actief",
+    zkpActive: "ZKP actief",
+    privacyTitle: "Privacy-sandbox",
+    zeroLeak: "Zero-leak-schild",
+    formulationGuard: "Samenstellingen & kosten beschermd",
+  },
+};
+
+// Narrow to plain string lookups so a missing key degrades to English
+// rather than to a TypeScript union error.
+const v = (V[lang] || V.en) as Record<string, string>;
 ---
 
 <div class="neo-surface p-6 sm:p-8">
@@ -17,10 +324,10 @@ const t = useTranslations(lang);
     </div>
     <div class="flex items-center gap-2">
       <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-cyan-100 text-cyan-800 font-bold">
-        Item-Level SGTIN
+        {v.sgtin}
       </span>
       <a href="/01/04012345999991/21/BP-2027-EU-88902/" class="text-[11px] font-mono font-bold text-green-700 bg-green-100/80 px-2.5 py-0.5 rounded-full hover:bg-green-200 transition-colors">
-        eIDAS QSeal Verified →
+        {v.qseal}
       </a>
     </div>
   </div>
@@ -67,13 +374,13 @@ const t = useTranslations(lang);
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200/80">
       <div>
         <div class="flex items-center gap-2">
-          <span class="text-[11px] font-mono text-slate-400 uppercase tracking-wider">Model: APEX-EV-Pack-82kWh · Traction Battery</span>
-          <span class="px-2 py-0.2 rounded bg-green-100 text-green-800 text-[10px] font-mono font-bold">Third-Party Verified</span>
+          <span class="text-[11px] font-mono text-slate-400 uppercase tracking-wider">{v.model}</span>
+          <span class="px-2 py-0.2 rounded bg-green-100 text-green-800 text-[10px] font-mono font-bold">{v.thirdParty}</span>
         </div>
-        <h4 class="text-lg sm:text-xl font-bold text-slate-900 mt-0.5">High-Energy NMC 811 Traction Battery System</h4>
+        <div class="text-lg sm:text-xl font-bold text-slate-900 mt-0.5">{v.product}</div>
       </div>
       <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-green-100 text-green-800 text-xs font-bold self-start sm:self-auto">
-        <span>✓ Regulation EU 2023/1542 · DoC reference (demo)</span>
+        <span>{v.docRef}</span>
       </div>
     </div>
 
@@ -82,31 +389,31 @@ const t = useTranslations(lang);
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
         
         <div class="neo-well p-4 relative">
-          <span class="absolute top-3 right-3 text-[9px] font-mono font-bold px-1.5 py-0.5 rounded bg-green-100 text-green-800">ISO 14067 Verified</span>
-          <div class="text-[11px] font-mono font-bold text-slate-500 uppercase">Carbon Footprint (PCF)</div>
-          <div class="text-2xl font-extrabold text-green-700 mt-1">68.4 <span class="text-xs font-normal text-slate-500">kg CO₂e/kWh</span></div>
-          <div class="text-[11px] text-slate-600 mt-1">EU Rating: <strong class="text-green-700">Class A (Top 10%)</strong></div>
+          <span class="absolute top-3 right-3 text-[9px] font-mono font-bold px-1.5 py-0.5 rounded bg-green-100 text-green-800">{v.iso14067}</span>
+          <div class="text-[11px] font-mono font-bold text-slate-500 uppercase">{v.pcfTitle}</div>
+          <div class="text-2xl font-extrabold text-green-700 mt-1">68.4 <span class="text-xs font-normal text-slate-500">{v.pcfUnit}</span></div>
+          <div class="text-[11px] text-slate-600 mt-1">{v.euRating} <strong class="text-green-700">{v.classA}</strong></div>
         </div>
 
         <div class="neo-well p-4 relative">
-          <span class="absolute top-3 right-3 text-[9px] font-mono font-bold px-1.5 py-0.5 rounded bg-blue-100 text-blue-800">Lab Documented</span>
-          <div class="text-[11px] font-mono font-bold text-slate-500 uppercase">Capacity & Voltage</div>
+          <span class="absolute top-3 right-3 text-[9px] font-mono font-bold px-1.5 py-0.5 rounded bg-blue-100 text-blue-800">{v.labDoc}</span>
+          <div class="text-[11px] font-mono font-bold text-slate-500 uppercase">{v.capacityTitle}</div>
           <div class="text-2xl font-extrabold text-navy-900 mt-1">82.0 <span class="text-xs font-normal text-slate-500">kWh</span></div>
-          <div class="text-[11px] text-slate-600 mt-1">Architecture: <strong class="text-slate-900 font-mono">800V System</strong></div>
+          <div class="text-[11px] text-slate-600 mt-1">{v.archLabel} <strong class="text-slate-900 font-mono">{v.arch800}</strong></div>
         </div>
 
         <div class="neo-well p-4 relative">
-          <span class="absolute top-3 right-3 text-[9px] font-mono font-bold px-1.5 py-0.5 rounded bg-purple-100 text-purple-800">ZKP Shielded</span>
-          <div class="text-[11px] font-mono font-bold text-slate-500 uppercase">Circularity Share</div>
-          <div class="text-2xl font-extrabold text-cyan-700 mt-1">94.2% <span class="text-xs font-normal text-slate-500">Recyclability</span></div>
-          <div class="text-[11px] text-slate-600 mt-1">Recycled Cobalt: <strong class="text-green-700 font-mono">18.5%</strong></div>
+          <span class="absolute top-3 right-3 text-[9px] font-mono font-bold px-1.5 py-0.5 rounded bg-purple-100 text-purple-800">{v.zkpShielded}</span>
+          <div class="text-[11px] font-mono font-bold text-slate-500 uppercase">{v.circularTitle}</div>
+          <div class="text-2xl font-extrabold text-cyan-700 mt-1">94.2% <span class="text-xs font-normal text-slate-500">{v.recyclability}</span></div>
+          <div class="text-[11px] text-slate-600 mt-1">{v.recycledCo} <strong class="text-green-700 font-mono">18.5%</strong></div>
         </div>
 
       </div>
 
       <div class="mt-4 p-3.5 rounded-xl bg-slate-50/80 border border-slate-200/80 flex flex-wrap items-center justify-between text-xs text-slate-600 gap-2">
-        <span><strong>Public Traceability:</strong> Scanned via QR code on battery cover without authentication.</span>
-        <span class="font-mono text-cyan-700 font-bold">DG GROW Registry ID: #UPI-EU-2026-88902</span>
+        <span><strong>{v.publicTrace}</strong> {v.publicTraceBody}</span>
+        <span class="font-mono text-cyan-700 font-bold">{v.registryId} #UPI-EU-2026-88902</span>
       </div>
     </div>
 
@@ -115,39 +422,39 @@ const t = useTranslations(lang);
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div class="neo-well p-4 space-y-2 text-xs">
           <div class="flex items-center justify-between mb-1">
-            <span class="font-bold text-slate-900">Declaration of Conformity (DoC)</span>
-            <span class="text-[9px] font-mono font-bold px-1.5 py-0.5 rounded bg-green-100 text-green-800">Third-Party Verified</span>
+            <span class="font-bold text-slate-900">{v.docTitle}</span>
+            <span class="text-[9px] font-mono font-bold px-1.5 py-0.5 rounded bg-green-100 text-green-800">{v.thirdParty}</span>
           </div>
           <div class="flex justify-between py-1 border-b border-slate-200/60">
-            <span class="text-slate-500">EU DoC File:</span>
-            <span class="font-mono font-bold text-cyan-700">DOC-2023-1542-APEX.pdf (Signed)</span>
+            <span class="text-slate-500">{v.docFile}</span>
+            <span class="font-mono font-bold text-cyan-700">{v.docSigned}</span>
           </div>
           <div class="flex justify-between py-1 border-b border-slate-200/60">
-            <span class="text-slate-500">Notified Body:</span>
+            <span class="text-slate-500">{v.nbLabel}</span>
             <span class="font-mono text-slate-800">NB 0123 (TÜV SÜD)</span>
           </div>
           <div class="flex justify-between py-1">
-            <span class="text-slate-500">Safety Test:</span>
+            <span class="text-slate-500">{v.passLabel}</span>
             <span class="font-mono font-bold text-green-700">UN GTR 20 / ECE R100 Passed</span>
           </div>
         </div>
 
         <div class="neo-well p-4 space-y-2 text-xs">
           <div class="flex items-center justify-between mb-1">
-            <span class="font-bold text-slate-900">OECD Supply Chain Due Diligence</span>
-            <span class="text-[9px] font-mono font-bold px-1.5 py-0.5 rounded bg-purple-100 text-purple-800">ZKP Shielded</span>
+            <span class="font-bold text-slate-900">{v.oecd}</span>
+            <span class="text-[9px] font-mono font-bold px-1.5 py-0.5 rounded bg-purple-100 text-purple-800">{v.zkpShielded}</span>
           </div>
           <div class="flex justify-between py-1 border-b border-slate-200/60">
-            <span class="text-slate-500">Cobalt Sourcing:</span>
-            <span class="font-mono font-bold text-green-700">RMI Audited / Conflict-Free</span>
+            <span class="text-slate-500">{v.coLabel}</span>
+            <span class="font-mono font-bold text-green-700">{v.rmi}</span>
           </div>
           <div class="flex justify-between py-1 border-b border-slate-200/60">
-            <span class="text-slate-500">Lithium Origin:</span>
-            <span class="font-mono text-slate-800">IRMA Certified Origin</span>
+            <span class="text-slate-500">{v.liLabel}</span>
+            <span class="font-mono text-slate-800">{v.irma}</span>
           </div>
           <div class="flex justify-between py-1">
-            <span class="text-slate-500">Human Rights (CSDDD):</span>
-            <span class="font-mono font-bold text-green-700">Full 3rd Party Report Attached</span>
+            <span class="text-slate-500">{v.hrLabel}</span>
+            <span class="font-mono font-bold text-green-700">{v.hrValue}</span>
           </div>
         </div>
       </div>
@@ -158,15 +465,15 @@ const t = useTranslations(lang);
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div class="neo-well p-4 text-xs space-y-2">
           <div class="flex items-center justify-between mb-1">
-            <span class="font-bold text-slate-900">Critical Raw Materials Formulation</span>
-            <span class="text-[9px] font-mono font-bold px-1.5 py-0.5 rounded bg-blue-100 text-blue-800">Lab Documented</span>
+            <span class="font-bold text-slate-900">{v.crmTitle}</span>
+            <span class="text-[9px] font-mono font-bold px-1.5 py-0.5 rounded bg-blue-100 text-blue-800">{v.labDoc}</span>
           </div>
           
           <!-- Recipe Bars -->
           <div class="space-y-1.5 pt-1">
             <div>
               <div class="flex justify-between text-[11px] mb-0.5">
-                <span class="text-slate-600">Nickel (Ni) - 48.60 kg</span>
+                <span class="text-slate-600">{v.niBar}</span>
                 <span class="font-mono font-bold text-slate-800">59.3%</span>
               </div>
               <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden">
@@ -176,7 +483,7 @@ const t = useTranslations(lang);
 
             <div>
               <div class="flex justify-between text-[11px] mb-0.5">
-                <span class="text-slate-600">Cobalt (Co) - 11.45 kg</span>
+                <span class="text-slate-600">{v.coBar}</span>
                 <span class="font-mono font-bold text-slate-800">14.0%</span>
               </div>
               <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden">
@@ -186,7 +493,7 @@ const t = useTranslations(lang);
 
             <div>
               <div class="flex justify-between text-[11px] mb-0.5">
-                <span class="text-slate-600">Lithium (Li) - 7.20 kg</span>
+                <span class="text-slate-600">{v.liBar}</span>
                 <span class="font-mono font-bold text-slate-800">8.8%</span>
               </div>
               <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden">
@@ -198,12 +505,12 @@ const t = useTranslations(lang);
 
         <div class="neo-well p-4 text-xs space-y-2">
           <div class="flex items-center justify-between mb-1">
-            <span class="font-bold text-slate-900">Disassembly & Safety Guidance</span>
-            <span class="text-[9px] font-mono font-bold px-1.5 py-0.5 rounded bg-slate-200 text-slate-700">Self-Declared</span>
+            <span class="font-bold text-slate-900">{v.disasmTitle}</span>
+            <span class="text-[9px] font-mono font-bold px-1.5 py-0.5 rounded bg-slate-200 text-slate-700">{v.selfDeclared}</span>
           </div>
-          <p class="text-slate-600"><strong>Enclosure:</strong> 24x Torx Plus M8 bolts (Torque: 28 Nm). Non-destructive removal.</p>
-          <p class="text-slate-600"><strong>Coolant:</strong> 8.5L Water-Glycol. Drain via Port B before dismantling.</p>
-          <p class="text-slate-600"><strong>Hazardous Substances:</strong> Zero cadmium/mercury/lead added beyond statutory limits.</p>
+          <p class="text-slate-600"><strong>{v.encLabel}</strong> {v.encBody}</p>
+          <p class="text-slate-600"><strong>{v.coolLabel}</strong> {v.coolBody}</p>
+          <p class="text-slate-600"><strong>{v.hazLabel}</strong> {v.hazBody}</p>
         </div>
       </div>
     </div>
@@ -212,24 +519,24 @@ const t = useTranslations(lang);
     <div id="view-oem" class="role-view hidden pt-5">
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div class="neo-well p-4 relative">
-          <span class="absolute top-3 right-3 text-[9px] font-mono font-bold px-1.5 py-0.5 rounded bg-blue-100 text-blue-800">Live BMS Feed</span>
-          <div class="text-[11px] font-mono font-bold text-slate-500 uppercase">State of Health (SOH)</div>
+          <span class="absolute top-3 right-3 text-[9px] font-mono font-bold px-1.5 py-0.5 rounded bg-blue-100 text-blue-800">{v.bmsFeed}</span>
+          <div class="text-[11px] font-mono font-bold text-slate-500 uppercase">{v.sohTitle}</div>
           <div class="text-2xl font-extrabold text-navy-900 mt-1">98.6%</div>
-          <div class="text-[11px] text-slate-600 mt-1">Cycles: <strong class="font-mono text-slate-900">142</strong> · R_int: +0.4%</div>
+          <div class="text-[11px] text-slate-600 mt-1">{v.cycles} <strong class="font-mono text-slate-900">142</strong> · {v.rint} +0.4%</div>
         </div>
 
         <div class="neo-well p-4 relative">
-          <span class="absolute top-3 right-3 text-[9px] font-mono font-bold px-1.5 py-0.5 rounded bg-green-100 text-green-800">eIDAS Signed</span>
-          <div class="text-[11px] font-mono font-bold text-slate-500 uppercase">Vehicle Pairing</div>
+          <span class="absolute top-3 right-3 text-[9px] font-mono font-bold px-1.5 py-0.5 rounded bg-green-100 text-green-800">{v.eidasSigned}</span>
+          <div class="text-[11px] font-mono font-bold text-slate-500 uppercase">{v.vinTitle}</div>
           <div class="font-mono text-sm font-bold text-navy-900 mt-1">VIN: WBA11209384...</div>
-          <div class="text-[11px] text-slate-600 mt-1">Digital Twin: <strong class="text-green-700">Active</strong></div>
+          <div class="text-[11px] text-slate-600 mt-1">{v.twinLabel} <strong class="text-green-700">{v.active}</strong></div>
         </div>
 
         <div class="neo-well p-4 relative">
-          <span class="absolute top-3 right-3 text-[9px] font-mono font-bold px-1.5 py-0.5 rounded bg-purple-100 text-purple-800">ZKP Active</span>
-          <div class="text-[11px] font-mono font-bold text-slate-500 uppercase">Privacy Sandbox</div>
-          <div class="text-base font-bold text-purple-700 mt-1">Zero-Leak Shield</div>
-          <div class="text-[11px] text-slate-600 mt-1">Formulations & Costs Protected</div>
+          <span class="absolute top-3 right-3 text-[9px] font-mono font-bold px-1.5 py-0.5 rounded bg-purple-100 text-purple-800">{v.zkpActive}</span>
+          <div class="text-[11px] font-mono font-bold text-slate-500 uppercase">{v.privacyTitle}</div>
+          <div class="text-base font-bold text-purple-700 mt-1">{v.zeroLeak}</div>
+          <div class="text-[11px] text-slate-600 mt-1">{v.formulationGuard}</div>
         </div>
       </div>
     </div>

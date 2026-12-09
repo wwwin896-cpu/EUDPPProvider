@@ -36,21 +36,21 @@ const t = useTranslations(lang);
 
       <!-- Solutions Column -->
       <div>
-        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-900 mb-3.5">{t('nav.solutions')}</h4>
+        <h2 class="text-xs font-bold uppercase tracking-wider text-slate-900 mb-3.5">{t('nav.solutions')}</h2>
         <ul class="space-y-2.5 text-xs sm:text-sm">
           <li>
             <a href={`/${lang === 'en' ? '' : lang + '/'}battery-passport/`} class="hover:text-cyan-700 transition-colors font-semibold text-slate-800">
-              Battery Passport Hub
+              {t('nav.menu.hub')}
             </a>
           </li>
           <li>
             <a href={`/${lang === 'en' ? '' : lang + '/'}pilot-program/`} class="hover:text-cyan-700 transition-colors font-bold text-cyan-800">
-              Early Adopter Pilot Program
+              {t('nav.menu.pilot')}
             </a>
           </li>
           <li>
             <a href={`/${lang === 'en' ? '' : lang + '/'}portal-simulator/`} class="hover:text-purple-700 transition-colors font-bold text-purple-800">
-              Portal Simulator (Sandbox)
+              {t('nav.menu.simulator')} ({t('nav.badge.sandbox')})
             </a>
           </li>
           <li>
@@ -83,7 +83,7 @@ const t = useTranslations(lang);
 
       <!-- Platform & Tech -->
       <div>
-        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-900 mb-3.5">{t('nav.platform')}</h4>
+        <h2 class="text-xs font-bold uppercase tracking-wider text-slate-900 mb-3.5">{t('nav.platform')}</h2>
         <ul class="space-y-2.5 text-xs sm:text-sm">
           <li>
             <a href={`/${lang === 'en' ? '' : lang + '/'}platform/carbon-footprint-engine/`} class="hover:text-cyan-700 transition-colors">
@@ -105,7 +105,7 @@ const t = useTranslations(lang);
 
       <!-- Regulatory & Standards -->
       <div>
-        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-900 mb-3.5">Regulation & Registry</h4>
+        <h2 class="text-xs font-bold uppercase tracking-wider text-slate-900 mb-3.5">{t('footer.colRegulation')}</h2>
         <ul class="space-y-2.5 text-xs sm:text-sm">
           <li>
             <a href={`/${lang === 'en' ? '' : lang + '/'}compliance/eu-battery-regulation-2023-1542/`} class="hover:text-cyan-700 transition-colors">
@@ -119,7 +119,7 @@ const t = useTranslations(lang);
           </li>
           <li>
             <a href={`/${lang === 'en' ? '' : lang + '/'}compliance/en-standards-guide/`} class="hover:text-cyan-700 transition-colors font-medium text-slate-800">
-              EN 18220 / 18219 Standards
+              {t('nav.menu.stdGuide')}
             </a>
           </li>
           <li>
@@ -130,12 +130,12 @@ const t = useTranslations(lang);
           <li class="pt-1">
             <a href={`/${lang === 'en' ? '' : lang + '/'}downloads/`} class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-cyan-100/80 text-cyan-900 hover:bg-cyan-200 transition-colors font-bold text-xs">
               <span>📥</span>
-              <span>{t('nav.downloads')} (Excel / CSV)</span>
+              <span>{t('footer.downloadsLink')}</span>
             </a>
           </li>
           <li>
             <a href={`/${lang === 'en' ? '' : lang + '/'}insights/`} class="hover:text-cyan-700 transition-colors font-medium text-slate-800">
-              {t('nav.insights')} (Regulatory Briefs)
+              {t('footer.insightsLink')}
             </a>
           </li>
           <li>
@@ -145,12 +145,12 @@ const t = useTranslations(lang);
           </li>
           <li>
             <a href={`/${lang === 'en' ? '' : lang + '/'}legal-notice/`} class="hover:text-cyan-700 transition-colors">
-              Legal Notice (Impressum)
+              {t('footer.legalNotice')}
             </a>
           </li>
           <li>
             <a href={`/${lang === 'en' ? '' : lang + '/'}security/`} class="hover:text-cyan-700 transition-colors">
-              Security Architecture
+              {t('footer.security')}
             </a>
           </li>
         </ul>
