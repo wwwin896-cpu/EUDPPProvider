@@ -53,7 +53,7 @@ Architectural consequence: the Registry holds a common EU-level index of unique 
 
 ### Legal instruments in force and in preparation (status as at 2026-12-09)
 
-Corpus last revised: 2026-12-09 (Articles 13 and 14 added as a marking and state-of-health section, including the Annex XIII point 1(t) caveat; data-points guidance pinned to Version 4 of 19 November 2026 with its four applicability values; the claim that all 71 data points are mandatory replaced by per-category applicability, and the restricted-data audience for Annex XIII point 2 stated in full).
+Corpus last revised: 2026-12-12 (Commission FAQ section added; Articles 13 and 14 added as a marking and state-of-health section, including the Annex XIII point 1(t) caveat; data-points guidance pinned to Version 4 of 19 November 2026 with its four applicability values; the claim that all 71 data points are mandatory replaced by per-category applicability, and the restricted-data audience for Annex XIII point 2 stated in full).
 
 | Instrument | Status | What it settles |
 |---|---|---|
@@ -89,6 +89,17 @@ One signal from the consultation worth tracking: the TÜV Association asked for 
 - The Registry user guide for economic operators reached version 1.03 on 16 September 2026. In that version, production registration of battery passports could not complete because the battery semantic catalogue for the product group had not yet been defined.
 - On 30 October 2026 the Commission published Registry integration resources, battery semantic data artefacts (with EV, industrial and LMT sub-groups) and authentication guidance. A further technical documentation package followed on 16 November 2026, covering the OpenAPI specification, service-account machine-to-machine access, self-hosted authentication and data validation rules.
 - The battery data points guidance ("Digital Batteries Passport — Data Points by Category") is guidance rather than binding text and has been revised more than once. Cite the version and date actually used rather than "the guidance" generically.
+
+### Commission FAQ: the answers that settle recurring questions (1st edition, September 2026)
+
+The battery-specific FAQ is not binding, but it is the Commission's own reading and resolves several points the Regulation leaves to interpretation. Source: https://single-market-economy.ec.europa.eu/single-market/digital-product-passport/eu-digital-product-passport-faq-batteries_en
+
+- **Are all passport fields mandatory from February 2027?** No. The FAQ answers this directly: some fields apply only to certain types of battery or only where technically relevant, and others attach to obligations that will not yet apply in February 2027 (Q7.1). Carbon footprint, recycled content and due diligence are the three named as not yet required (Q7.2).
+- **Is any technology mandated?** No. No specific technology is mandated, blockchain is neither required nor prohibited, and zero-knowledge proofs "were not specifically discussed" (Q11.3). A zero-knowledge design is therefore a commercial and security choice, not a regulatory mechanism, and should not be presented as one.
+- **Are passport solution providers a regulated role?** Not under the Batteries Regulation. Unlike ESPR, which provides for DPP service providers, the Batteries Regulation leaves the choice of a commercial provider entirely to the responsible economic operator, governed by the contract between them (Q10.3).
+- **Is the testing environment open?** Yes. It is already available at `registry.acc.product-passport.ec.europa.eu`, with a helpdesk running 08:00-20:00 CET since the Registry launched on 20 July 2026. The helpdesk covers Registry functionality and onboarding, not policy interpretation (Q1.2).
+- **Which parts are open, and to whom?** The FAQ describes point 1 as public, point 3 as limited to notified bodies, market surveillance authorities and the Commission, and points 2 and 4 as depending on the forthcoming access act (Q6.3). Read against Article 77(2)(b), that summary is incomplete: the Article itself gives notified bodies, market surveillance authorities and the Commission access to points 2 and 3. The FAQ is answering from the perspective of users outside those bodies.
+- **When do state-of-health requirements bite?** Only where the battery has a battery management system. For Annex XIII point 4(d) use data, the Regulation gives no such exemption (Q8.5).
 
 ### Legal basis of the access-rights act
 
