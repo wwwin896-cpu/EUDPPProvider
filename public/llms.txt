@@ -39,6 +39,8 @@ Corpus last revised: 2026-12-13 (Article 13 marking entry and the specimen passp
 - **Source**: Commission battery DPP FAQ https://single-market-economy.ec.europa.eu/single-market/digital-product-passport/eu-digital-product-passport-faq-batteries_en
 - **No technology mandated, and no regulated provider role**: the Commission FAQ states that no specific technology is required, that blockchain is neither required nor prohibited, and that zero-knowledge proofs were not specifically discussed (Q11.3); passport solution providers are not a regulated role under the Batteries Regulation, unlike DPP service providers under ESPR (Q10.3).
 
+- **ODR platform discontinued**: Regulation (EU) 2024/3228 repealed the ODR Regulation (EU) No 524/2013 — new complaints stopped on 20 March 2025 and the repeal took effect on 20 July 2025. Out-of-court dispute resolution itself is unaffected; only the EU platform is gone.
+
 ## Commercial Delivery Models
 1. **Managed Sovereign Cloud Subscription (SaaS)**: 10-year EU-hosted data vault in Frankfurt am Main, 99.9% uptime SLA, automated rolling regulatory schema updates, Zero-Knowledge Proof (ZKP) trade secret protection, and global GS1 Digital Link 2D resolution.
 2. **Enterprise On-Premise Turnkey Suite**: Private cloud / on-premise deployment, full code and data sovereignty, zero per-scan fees, native read-only MES / ERP / PLM / BMS connectors, historical data cleansing, and on-site commissioning.

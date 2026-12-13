@@ -192,6 +192,19 @@ Three consequences that are often missed:
 
 Source: Regulation (EU) 2023/1542, Annex XIII, headings of points 1 to 4 — https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1542
 
+### Consumer redress: the ODR platform no longer exists
+
+A detail that still produces stale compliance text on German and Austrian sites: the European Online Dispute Resolution platform has been switched off, so an obligation to link to it no longer has an object.
+
+| Instrument | What it does | Date |
+|---|---|---|
+| Regulation (EU) 2024/3228 | Repeals Regulation (EU) No 524/2013 (the ODR Regulation) and amends Regulations (EU) 2017/2394 and (EU) 2018/1724 to strip out references to the platform | Adopted 19 December 2024; OJ 30 December 2024; in force 19 January 2025 |
+| Article 1 | Repeal takes effect | 20 July 2025 |
+| Article 2(2) | Submission of new complaints to the platform stops | 20 March 2025 |
+| Article 2(4) | All case information, including personal data, deleted | by 20 July 2025 |
+
+The Commission's stated reason was proportionality: the platform attracted two to three million visitors a year, but only about 200 cases a year were actually transferred to an ADR entity (recitals 3 and 4). Article 2(2) is the date that matters in practice — from 20 March 2025 a consumer could no longer file there, although the repeal itself only took effect on 20 July 2025. Out-of-court dispute resolution is unaffected: Directive 2013/11/EU and the national ADR bodies remain in place.
+
 ### Conditions attached to the statutory dates
 
 Several Article 7 obligations run on a "later of" rule: the statutory date, or twelve months after entry into force of the carbon-footprint methodology delegated act, whichever falls later. That delegated act has not been adopted. The Commission therefore states that **carbon footprint, recycled content and due diligence information are not required when passports launch on 18 February 2027**; those fields become mandatory under their own application dates. Dynamic battery status and performance/durability data are expected to apply from February 2027.
