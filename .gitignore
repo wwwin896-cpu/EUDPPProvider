@@ -21,3 +21,16 @@ temp/
 *.log
 live_*.html
 live_*.txt
+
+# One-off audit scripts and live captures that live in the repo root during a
+# run. Maintained build inputs belong in scripts/; keeping these out of history
+# means `git add -A` stages only real changes instead of 60 scratch files.
+/*.py
+/*.mjs
+/*.txt
+/*.xml
+audit*.json
+/overview-switches.json
+/security-controls.json
+/sim-*.json
+/temp_*.json

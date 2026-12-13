@@ -57,6 +57,16 @@ const SHELL_PREFIXES = ['src/components/', 'src/layouts/', 'src/i18n/'];
 // per-locale page files, so it is dated like a page source.
 const SHARED_PAGE_DATA = 'src/data/insights-locale.ts';
 
+// Rendered by every route. Folding their dates into the import closure re-dated
+// all 144 URLs for a nav-label or footer tweak, which is the "unreliable
+// lastmod" pattern crawlers discount. A page keeps the newest date from its own
+// source and from the components that are actually page-specific.
+const ALWAYS_ON = new Set([
+  'src/layouts/Layout.astro',
+  'src/components/Header.astro',
+  'src/components/Footer.astro',
+]);
+
 function isCopy(line) {
   const t = line.trim();
   return t.length > 0 && !COMMENT_ONLY.test(t) && !DATE_ONLY.test(t);
@@ -222,6 +232,7 @@ function effectiveDates(ownDates) {
   for (const page of pages) {
     let best = ownDates[page] || null;
     for (const dep of reach(page)) {
+      if (dep !== page && ALWAYS_ON.has(dep)) continue;
       const d = ownDates[dep];
       if (d && (!best || d > best)) best = d;
     }

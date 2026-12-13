@@ -51,9 +51,9 @@ Architectural consequence: the Registry holds a common EU-level index of unique 
 - Registry resources and documentation: https://single-market-economy.ec.europa.eu/single-market/digital-product-passport/resources-documentation_en
 - Registry test environment: https://single-market-economy.ec.europa.eu/single-market/digital-product-passport/dpp-registry_en
 
-### Legal instruments in force and in preparation (status as at 2026-12-12)
+### Legal instruments in force and in preparation (status as at 2026-12-13)
 
-Corpus last revised: 2026-12-12 (Commission FAQ section added; Articles 13 and 14 added as a marking and state-of-health section, including the Annex XIII point 1(t) caveat; data-points guidance pinned to Version 4 of 19 November 2026 with its four applicability values; the claim that all 71 data points are mandatory replaced by per-category applicability, and the restricted-data audience for Annex XIII point 2 stated in full).
+Corpus last revised: 2026-12-13 (Article 13 marking and QR-code article linked, derived from Regulation (EU) 2023/1542 Articles 13 and 14, Annex VI and WTO notification G/TBT/N/EU/1181; Commission FAQ answers added, including the confirmation that not all data points are mandatory for every category and that no specific technology is mandated; Articles 13 and 14 added as a marking and state-of-health section, including the Annex XIII point 1(t) caveat; the checklist entry now states that its row numbers are not the Commission's data-point numbers; data-points guidance pinned to Version 4 of 19 November 2026 with its four applicability values; the claim that all 71 data points are mandatory replaced by per-category applicability, and the restricted-data audience for Annex XIII point 2 stated in full).
 
 | Instrument | Status | What it settles |
 |---|---|---|
@@ -242,6 +242,7 @@ The Decision does not name which two of the eight drafted standards remain uncit
 - **CEN/CENELEC EN 18220 & EN 18219**: 2D data carrier syntax `/01/{GTIN}/21/{SERIAL}`, role-aware resolver tiers, and UPI issuance. https://eudppprovider.com/insights/en-18220-en-18219-gs1-digital-link-standards/
 - **Sovereign data vault & zero-knowledge proofs**: proving recycled-content quotas and carbon thresholds without disclosing cathode formulations, BOM costs, or supplier terms. https://eudppprovider.com/insights/sovereign-data-vault-zkp-privacy-guide/
 - **Passport access-layer architecture (2026-11-30)**: what Article 77 already fixes (passport duty from 2027-02-18, Annex XIII data fields, registry enrolment under Implementing Regulation (EU) 2026/1778) versus what is still pending (which economic operators hold a legitimate interest in restricted data under Article 77(9), whose implementing act was legally due 2026-08-18 and has not been adopted). Covers the four audience tiers to model now and five access-layer decisions that survive the final act. https://eudppprovider.com/insights/battery-passport-access-layer-design/
+- **Battery marking and QR code analysis (Article 13, Annex VI, G/TBT/N/EU/1181)**: what Article 13 requires on the battery itself, how the QR code's resolution target differs between LMT, industrial above 2 kWh and EV batteries on the one hand and other batteries on the other, and how Article 14 state-of-health access runs through the battery management system rather than the passport. https://eudppprovider.com/insights/battery-qr-code-article-13-annex-vi/
 - **Insights hub (all languages)**: https://eudppprovider.com/insights/
 - **Battery passport data checklist (71 rows)**: filterable, with per-row data owner and access-tier annotations plus XLSX / CSV export. The row count matches the Commission's 71 data points, but the rows are not numbered identically, so cite the Commission's data-point number when referring to a specific field. https://eudppprovider.com/compliance/data-requirements/
 - **Downloadable checklists and EU reference documents**: https://eudppprovider.com/downloads/
