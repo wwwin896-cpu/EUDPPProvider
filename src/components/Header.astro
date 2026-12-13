@@ -12,7 +12,10 @@ const hasLocalizedVariants = !currentPath.startsWith('/01/') && !currentPath.inc
 
 // Sections published in English and Chinese only. Linking the switcher to
 // /de/, /fr/ or /nl/ for these paths would create a dead link.
-const EN_ZH_ONLY_PATHS = ['/insights/battery-passport-access-layer-design/'];
+const EN_ZH_ONLY_PATHS = [
+  '/insights/battery-passport-access-layer-design/',
+  '/insights/battery-qr-code-article-13-annex-vi/'
+];
 const pathKey = (currentPath.endsWith('/') ? currentPath : `${currentPath}/`)
   .replace(/^\/(zh|de|fr|nl)(\/|$)/, '/');
 const switchableLangs = EN_ZH_ONLY_PATHS.includes(pathKey)

@@ -1,0 +1,228 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import FaqBlock from '../../../components/FaqBlock.astro';
+
+const faqs = [
+  {
+    question: "电池二维码和电池护照是同一件事吗？",
+    answer: "不是。Article 13(6) 要求自 2027 年 2 月 18 日起所有电池都须标注二维码。对轻型交通工具 (LMT) 电池、容量大于 2 kWh 的工业电池和电动汽车电池，该二维码须解析至 Article 77 项下的电池护照；对便携式电池和 SLI 电池，则解析至 Article 13 标刻信息、符合性声明、Article 52(3) 报告及 Article 74(1)(a)-(f) 废弃物信息。同一个符号，两个落点。"
+  },
+  {
+    question: "用 5 kg 重量作为「要护照还是要二维码页面」的分界线对吗？",
+    answer: "不对，这个简化说法需要纠正。Article 13(6) 与 Article 77 的判据是电池类别，工业电池另加额定容量是否大于 2 kWh，与重量无关。轻量但容量超 2 kWh 的工业电池仍需护照，而重型的便携式电池仍不需要。5 kg 之说源于 LMT 电池本身有质量上限，导致 LMT 电池包常落在 5 kg 以上，但质量并非法律判据。"
+  },
+  {
+    question: "信息铭牌义务究竟何时生效？",
+    answer: "Article 13(1)-(3) 适用日为 2026 年 8 月 18 日，或 Article 13(10) 项下实施条例生效后 18 个月，二者以较晚者为准。覆盖 Article 7 与 Article 13 标签要求的实施条例草案已以 G/TBT/N/EU/1181 通报 WTO 但尚未通过，因此适用较晚日期，铭牌义务目前尚未触发。"
+  },
+  {
+    question: "必须把安全与运输测试报告公开在二维码页面上吗？",
+    answer: "Article 13(6) 并未把一般安全或性能测试报告列入必需要素，其要求的是标刻信息、符合性声明、Article 52(3) 报告与废弃物信息。不少制造商自愿公开 UN 38.3、IEC 62133 及运输测试报告，因为市场监管机构与 B2B 买家会索取，但那是商业选择，不是 Article 13 的义务。"
+  }
+];
+---
+
+<Layout
+  title="电池二维码标注：Article 13 与附件 VI 究竟要求什么"
+  description="按电池类别拆解 Article 13(6) 二维码义务、附件 VI Part B 分类回收符号尺寸、镉铅化学符号阈值，以及 G/TBT/N/EU/1181 草案中仍未定稿的标签细节。"
+  type="article"
+  faqs={faqs}
+  article={{
+    headline: '电池二维码与标刻：Article 13 与附件 VI 要求什么、不要求什么',
+    datePublished: '2026-12-13',
+    author: 'EU DPP 欧洲合规研究组',
+    about: ['Regulation (EU) 2023/1542', 'Article 13', 'Annex VI', 'G/TBT/N/EU/1181']
+  }}
+>
+  <article class="py-16 sm:py-24 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <div class="mb-8">
+      <nav class="flex items-center gap-2 text-xs font-mono text-slate-400 mb-4">
+        <a href="/zh/" class="hover:text-cyan-700">首页</a>
+        <span>/</span>
+        <a href="/zh/insights/" class="hover:text-cyan-700">合规智库</a>
+        <span>/</span>
+        <span class="text-slate-600">标刻与标签</span>
+      </nav>
+
+      <div class="flex flex-wrap items-center gap-2 mb-3">
+        <span class="px-2.5 py-1 rounded-full text-xs font-bold font-mono bg-cyan-100 text-cyan-800">
+          Article 13 · 附件 VI
+        </span>
+        <span class="text-xs text-slate-400 font-mono">发布时间：2026年12月13日</span>
+      </div>
+
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight mb-4">
+        电池二维码与标刻：Article 13 与附件 VI 要求什么、不要求什么
+      </h1>
+
+      <div class="flex flex-wrap items-center gap-3 text-xs text-slate-500 pb-6 border-b border-slate-200">
+        <span class="font-bold text-slate-800">EU DPP 欧洲合规研究组</span>
+        <span>•</span>
+        <span>Regulation (EU) 2023/1542</span>
+        <span>•</span>
+        <span>复核日期：2026年12月13日</span>
+      </div>
+    </div>
+
+    <div class="prose prose-slate max-w-none space-y-6 text-sm text-slate-700 leading-relaxed">
+
+      <div class="neo-surface p-6 bg-cyan-50/50 border-cyan-200 rounded-2xl">
+        <h2 class="text-base font-bold text-cyan-950 mb-2">直接结论</h2>
+        <p class="text-xs text-slate-700 leading-relaxed mb-0">
+          自 2027 年 2 月 18 日起，投放到欧盟市场的每一块电池都须按 Article 13(6) 标注二维码。该码指向何处取决于电池类别：LMT 电池、容量大于 2 kWh 的工业电池与电动汽车电池须解析至电池护照；便携式与 SLI 电池则须解析至标刻信息、符合性声明与废弃物信息。二维码是信息载体，不是护照本身，也从不替代物理的分类回收符号。
+        </p>
+      </div>
+
+      <h2 class="text-xl font-bold text-slate-900 mt-8 mb-3">一、同一个符号，两个落点</h2>
+      <p>
+        最常见的规划错误，是把「二维码」与「电池护照」当成同一个项目的两个名称。它们是共用同一载体的两条独立信息链：Article 13(6) 规定须有该码，Article 77 决定它指向何处。
+      </p>
+
+      <div class="overflow-x-auto my-4">
+        <table class="w-full text-xs border-collapse">
+          <thead>
+            <tr class="bg-slate-100 text-left">
+              <th class="p-2.5 border border-slate-200 font-bold">电池类别</th>
+              <th class="p-2.5 border border-slate-200 font-bold">Article 13(6) 二维码须解析至</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="p-2.5 border border-slate-200">LMT · 容量大于 2 kWh 的工业电池 · 电动汽车电池</td>
+              <td class="p-2.5 border border-slate-200">电池护照（Article 77）。Article 77(3) 将 Article 13(6) 二维码确立为护照的访问入口。</td>
+            </tr>
+            <tr>
+              <td class="p-2.5 border border-slate-200">便携式电池</td>
+              <td class="p-2.5 border border-slate-200">Article 13 项下标刻信息、符合性声明、Article 52(3) 报告，以及 Article 74(1)(a)-(f) 废弃物信息。</td>
+            </tr>
+            <tr>
+              <td class="p-2.5 border border-slate-200">SLI 电池</td>
+              <td class="p-2.5 border border-slate-200">与便携式相同，另须显示再生钴、铅、锂或镍的含量。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="text-xl font-bold text-slate-900 mt-8 mb-3">二、判据是类别与容量，不是重量</h2>
+      <p>
+        供应商审核中流传一条经验法则：5 kg 及以上的电池需要护照，更轻的只要二维码页面。这不是法律判据。Article 13(6) 与 Article 77 的判据是类别——LMT、工业、电动——以及工业电池的额定容量是否大于 2 kWh。
+      </p>
+      <p>
+        这个简化说法大概源于 LMT 定义本身带质量上限：LMT 电池是为轻型交通工具提供牵引力、重量不超过 25 kg 的密封电池。由于许多 LMT 电池包与工业模组确实在 5 kg 以上，这个重量数字与答案的吻合度足够高，于是被反复转述——但它在两端都失效。便携式电池可能重于轻型工业电池；而容量超过 2 kWh 的工业电池无论多重都需要护照。
+      </p>
+      <p>
+        按字面套用这条经验法则，一个方向会留下合规缺口，另一个方向会白白增加成本。类别由电池的设计用途确定，工业电池另由额定容量确定，与电池包实际重量无关。
+      </p>
+
+      <h2 class="text-xl font-bold text-slate-900 mt-8 mb-3">三、标刻信息包含哪些内容</h2>
+      <div class="overflow-x-auto my-4">
+        <table class="w-full text-xs border-collapse">
+          <thead>
+            <tr class="bg-slate-100 text-left">
+              <th class="p-2.5 border border-slate-200 font-bold">条款</th>
+              <th class="p-2.5 border border-slate-200 font-bold">要求内容</th>
+              <th class="p-2.5 border border-slate-200 font-bold">适用时间</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="p-2.5 border border-slate-200 font-mono">13(1)-(3)</td>
+              <td class="p-2.5 border border-slate-200">电池通用信息标签（附件 VI Part A）；可充电便携式、LMT 与 SLI 电池的容量标签；不可充电便携式电池须标最小平均使用时长及「不可充电」标识。</td>
+              <td class="p-2.5 border border-slate-200">2026-08-18，或 Article 13(10) 实施条例生效后 18 个月，以较晚者为准</td>
+            </tr>
+            <tr>
+              <td class="p-2.5 border border-slate-200 font-mono">13(4)</td>
+              <td class="p-2.5 border border-slate-200">分类回收符号（附件 VI Part B）：不小于最大侧面的 3%，上限 5 &times; 5 cm；圆柱形电芯不小于表面积的 1.5%；若符号将小于 0.47 &times; 0.47 cm，则移至包装上按 1 &times; 1 cm 标注。</td>
+              <td class="p-2.5 border border-slate-200">2025-08-18</td>
+            </tr>
+            <tr>
+              <td class="p-2.5 border border-slate-200 font-mono">13(5)</td>
+              <td class="p-2.5 border border-slate-200">电池含镉超过 0.002% 或含铅超过 0.004% 时，须在分类回收符号下方印制 Cd 或 Pb 化学符号，面积不小于该符号的四分之一。</td>
+              <td class="p-2.5 border border-slate-200">已生效</td>
+            </tr>
+            <tr>
+              <td class="p-2.5 border border-slate-200 font-mono">13(6)</td>
+              <td class="p-2.5 border border-slate-200">二维码（附件 VI Part C），落点按上表按类别区分。</td>
+              <td class="p-2.5 border border-slate-200">2027-02-18</td>
+            </tr>
+            <tr>
+              <td class="p-2.5 border border-slate-200 font-mono">13(7)</td>
+              <td class="p-2.5 border border-slate-200">标记须清晰、易读、不可擦除地印制或刻印；仅在电池性质或尺寸使电池本体标注不可行或不合理时，方可标于包装与随附文件。</td>
+              <td class="p-2.5 border border-slate-200">已生效</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="text-xl font-bold text-slate-900 mt-8 mb-3">四、限值不等于标注阈值</h2>
+      <p>
+        两个数字经常被混为一谈，而且错误方向是双向的。附件 I 规定的是最大浓度限值，其中镉与铅的限值适用于便携式电池：镉 0.002%、铅 0.01%（按重量计）。Article 13(5) 则是另一套工具——它是标注触发阈值，适用于所有类别的电池，镉为 0.002%、铅为 0.004%。
+      </p>
+      <p>
+        合起来读，后果是不对称且容易判错的。含镉超过 0.002% 的工业电池或电动汽车电池并不违反附件 I 的含量限值，因为该限值不适用于它，但它必须标注 Cd 符号。含铅 0.006% 的便携式电池既须标注 Pb 符号，同时已超出附件 I 限值。通过标注测试，并不说明含量测试也通过；通过含量测试，也不能豁免标注义务。
+      </p>
+
+      <h2 class="text-xl font-bold text-slate-900 mt-8 mb-3">五、便携式电池二维码页面的实际构成</h2>
+      <p>
+        Article 13(6) 规定的是法定内容集合，并不规定页面版式。观察一个可运行的便携式电池合规页面——一块 14.4 V、144 Wh 锂离子电池包的公开样本——可以看到把该内容集合组织为十个板块的一种做法：
+      </p>
+      <ol class="list-decimal pl-5 space-y-1.5 text-xs text-slate-600">
+        <li><strong>基本信息</strong>：名称、类别、化学体系、型号、额定电压、额定容量、重量、生产日期与地点、原产国。</li>
+        <li><strong>制造商</strong>：法定名称、地址、邮编、官网、合规联系人。</li>
+        <li><strong>特性数据表</strong>：重量、额定容量、额定能量与额定电压汇于一表，即附件 VI Part A 信息铭牌的落地形态。</li>
+        <li><strong>化学成分</strong>：按质量分数列出超过 0.1% 的关键原材料及其占比。</li>
+        <li><strong>可用灭火剂</strong>：水、干沙、CO<sub>2</sub>、ABC 干粉，并注明锂离子热失控需要持续降温，单纯窒息并非处置策略。</li>
+        <li><strong>有害物质声明</strong>：汞、镉、铅三项声明，以及 REACH 附件 XVII 与 POPs 的合规立场。</li>
+        <li><strong>警告与注意事项</strong>：极性、短路、强制放电、新旧电芯混用、在电芯壳体上焊接、存储与运输、泄漏处置。</li>
+        <li><strong>废弃物预防与管理</strong>：即 Article 74(1)(a)-(f) 信息——终端用户角色、分类回收、回收与处理渠道、操作安全、各符号含义，以及所含物质对环境和健康的影响。</li>
+        <li><strong>类别专属声明</strong>：Article 11 项下可拆卸性与可更换性，包括「市售通用工具」的界定。</li>
+        <li><strong>符合性声明</strong>：DoC 编号、签发日期、签署人，以及评估所覆盖的条款清单。</li>
+      </ol>
+      <p>
+        同一份样本还把符合性声明与七份支撑文件一并公开：UL 2054 报告、IEC 62133 证书、MSDS、REACH SVHC 筛查报告、UN 38.3 测试报告及其单独的测试摘要，以及一份公路运输报告。这部分附件属于自愿。Article 13(6) 要求的是符合性声明，并不要求公开一般安全或性能测试报告。制造商公开它们，是因为海关、市场监管与 B2B 买家会索取，也因为把报告放在链接后比应付一场争议更便宜。
+      </p>
+
+      <h2 class="text-xl font-bold text-slate-900 mt-8 mb-3">六、尚未定稿的部分</h2>
+      <p>
+        标签细节目前由一份草案管辖。一份关于特定标签要求格式与统一规范的委员会实施条例草案，覆盖 Article 7 与 Article 13 的标签要求，已作为 G/TBT/N/EU/1181 通报 WTO：2025 年 12 月 22 日送达，评议期于 2026 年 2 月 20 日截止，中国与美国提交了评议意见，委员会对相关意见的答复持续发布至 2026 年年末。
+      </p>
+      <p>
+        实际后果就是 Article 13(1)-(3) 的「较晚者」规则。2026 年 8 月 18 日已过，但实施条例尚未通过，因此适用 18 个月那一支，信息铭牌义务尚未触发。已经印好铭牌的供应商属于提前，不算逾期；尚未印制的供应商也尚未违规。
+      </p>
+      <p>
+        值得把「条例本身已确定的内容」与「草案新增的内容」分开看。附件 VI Part A、B、C，Article 13(4) 的符号几何尺寸，以及 Article 13(5) 的阈值，都已在通过文本中。草案中的版式图示与规格表对设计工作有用，但尚不构成义务；向客户承诺某项草案版式即为最终版式，是那种会很快失效的表述。
+      </p>
+
+      <h2 class="text-xl font-bold text-slate-900 mt-8 mb-3">七、付印前的自检</h2>
+      <ul class="list-disc pl-5 space-y-2 text-xs text-slate-600">
+        <li><strong>先固定类别。</strong>写下电池类别，工业电池另写下额定容量。此后所有判断都由此两项推出。</li>
+        <li><strong>落点须与类别匹配。</strong>便携式电池页面挂护照链接、电动汽车电池页面挂普通合规页，都是错的，方向正好相反。</li>
+        <li><strong>符号与二维码分开处理。</strong>二维码不满足 Article 13(4)。分类回收符号是物理标记，有独立的尺寸下限。</li>
+        <li><strong>检验有效期，而不只是耐久性宣称。</strong>Article 13(6) 的链接须在电池使用寿命内保持可达；资产地址过期即不符合要求，与二维码印得多好无关。</li>
+        <li><strong>让二维码指向稳定解析器。</strong>由于码内承载的是 URL 而非数据，印后仍可修正内容——但这只在已印 URL 永不改变时成立，那是基础设施承诺，不是设计选项。</li>
+      </ul>
+
+      <div class="neo-surface p-5 bg-amber-50/60 border-amber-200 rounded-2xl">
+        <p class="text-xs text-slate-700 leading-relaxed mb-0">
+          <strong>范围说明。</strong>本文是对已公布文本 Regulation (EU) 2023/1542 及本网站法规语料中所记录的实施条例状态的解读，属技术分析而非法律意见；本文不陈述与欧盟委员会或任何市场监管机构之间存在任何认证、批准或隶属关系。
+        </p>
+      </div>
+
+    </div>
+
+    <div class="mt-12 pt-6 border-t border-slate-200 flex flex-wrap items-center justify-between gap-4">
+      <a href="/zh/insights/" class="font-bold text-cyan-800 text-xs flex items-center gap-1 hover:underline">
+        ← 返回合规智库
+      </a>
+      <div class="flex gap-3">
+        <a href="/zh/compliance/data-requirements/" class="px-4 py-2 rounded-full bg-cyan-50 border border-cyan-300 text-cyan-800 text-xs font-bold hover:bg-cyan-100">
+          Annex XIII 的 71 项数据点 →
+        </a>
+      </div>
+    </div>
+
+  </article>
+
+  <FaqBlock items={faqs} heading="标刻与二维码要点" />
+</Layout>

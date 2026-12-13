@@ -44,7 +44,10 @@ const languages = ['', 'zh', 'de', 'fr', 'nl'];
 
 // Subpaths that only exist in English and Chinese. Emitting de/fr/nl would
 // publish URLs that return 404, so the loop skips them for these sections.
-const EN_ZH_ONLY = new Set(['insights/battery-passport-access-layer-design']);
+const EN_ZH_ONLY = new Set([
+  'insights/battery-passport-access-layer-design',
+  'insights/battery-qr-code-article-13-annex-vi',
+]);
 
 const subpaths = [
   '',
@@ -76,6 +79,7 @@ const subpaths = [
   'insights/en-18220-en-18219-gs1-digital-link-standards',
   'insights/sovereign-data-vault-zkp-privacy-guide',
   'insights/battery-passport-access-layer-design',
+  'insights/battery-qr-code-article-13-annex-vi',
 ];
 
 const PREVIOUS_RELEASE = '2026-11-20';

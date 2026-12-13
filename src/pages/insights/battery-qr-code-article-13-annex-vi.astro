@@ -1,0 +1,228 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import FaqBlock from '../../components/FaqBlock.astro';
+
+const faqs = [
+  {
+    question: "Is a battery QR code the same thing as a battery passport?",
+    answer: "No. Article 13(6) requires a QR code on every battery from 18 February 2027. For LMT batteries, industrial batteries above 2 kWh and electric vehicle batteries that QR must resolve to the battery passport under Article 77. For every other battery — portable and SLI — the QR resolves to the markings, the declaration of conformity, the Article 52(3) report and the Article 74(1)(a)-(f) waste information. One symbol, two destinations."
+  },
+  {
+    question: "Does a 5 kg weight threshold decide whether I need a passport or a QR page?",
+    answer: "No, and this shortcut is worth correcting. Article 13(6) and Article 77 turn on battery category and, for industrial batteries, on capacity above 2 kWh — not on weight. A lightweight industrial battery above 2 kWh still needs a passport, and a heavy portable battery still does not. The 5 kg figure circulates because LMT batteries have a mass ceiling, so LMT packs are often above it, but mass is not the legal test."
+  },
+  {
+    question: "When does the information plate obligation actually start?",
+    answer: "Article 13(1)-(3) applies from 18 August 2026 or 18 months after the implementing act under Article 13(10), whichever is later. The draft implementing act covering the labelling requirements of Articles 7 and 13 was notified to the WTO as G/TBT/N/EU/1181 and has not been adopted, so the later date governs and the plate duty has not yet been triggered."
+  },
+  {
+    question: "Do I have to publish my safety and transport test reports on the QR page?",
+    answer: "Article 13(6) does not list general safety or performance test reports among the required contents. It requires the markings, the declaration of conformity, the Article 52(3) report and the waste information. Many manufacturers publish UN 38.3, IEC 62133 and transport reports voluntarily because market surveillance authorities and B2B buyers ask for them, but that is a commercial choice, not an Article 13 duty."
+  }
+];
+---
+
+<Layout
+  title="Battery QR Codes: What Article 13 and Annex VI Actually Require"
+  description="Article 13(6) QR obligations by battery category, the Annex VI Part B symbol dimensions, the Cd and Pb marking thresholds, and which labelling details are still draft under G/TBT/N/EU/1181."
+  type="article"
+  faqs={faqs}
+  article={{
+    headline: 'Battery QR Codes and Markings: What Article 13 and Annex VI Require, and What They Do Not',
+    datePublished: '2026-12-13',
+    author: 'EU DPP Regulatory Research Team',
+    about: ['Regulation (EU) 2023/1542', 'Article 13', 'Annex VI', 'G/TBT/N/EU/1181']
+  }}
+>
+  <article class="py-16 sm:py-24 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <div class="mb-8">
+      <nav class="flex items-center gap-2 text-xs font-mono text-slate-400 mb-4">
+        <a href="/" class="hover:text-cyan-700">Home</a>
+        <span>/</span>
+        <a href="/insights/" class="hover:text-cyan-700">Insights</a>
+        <span>/</span>
+        <span class="text-slate-600">Marking &amp; Labelling</span>
+      </nav>
+
+      <div class="flex flex-wrap items-center gap-2 mb-3">
+        <span class="px-2.5 py-1 rounded-full text-xs font-bold font-mono bg-cyan-100 text-cyan-800">
+          Article 13 · Annex VI
+        </span>
+        <span class="text-xs text-slate-400 font-mono">Published Dec 13, 2026</span>
+      </div>
+
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight mb-4">
+        Battery QR Codes and Markings: What Article 13 and Annex VI Require, and What They Do Not
+      </h1>
+
+      <div class="flex flex-wrap items-center gap-3 text-xs text-slate-500 pb-6 border-b border-slate-200">
+        <span class="font-bold text-slate-800">EU DPP Regulatory Research Team</span>
+        <span>•</span>
+        <span>Regulation (EU) 2023/1542</span>
+        <span>•</span>
+        <span>Last reviewed Dec 13, 2026</span>
+      </div>
+    </div>
+
+    <div class="prose prose-slate max-w-none space-y-6 text-sm text-slate-700 leading-relaxed">
+
+      <div class="neo-surface p-6 bg-cyan-50/50 border-cyan-200 rounded-2xl">
+        <h2 class="text-base font-bold text-cyan-950 mb-2">Direct answer</h2>
+        <p class="text-xs text-slate-700 leading-relaxed mb-0">
+          From 18 February 2027 every battery placed on the EU market must carry a QR code under Article 13(6). What that code must lead to depends on the battery&rsquo;s category: for LMT, industrial above 2 kWh and EV batteries it must resolve to the battery passport; for portable and SLI batteries it must resolve to the markings, the declaration of conformity and the waste information. The QR code is a carrier, not the passport itself, and it never replaces the physical collection symbol.
+        </p>
+      </div>
+
+      <h2 class="text-xl font-bold text-slate-900 mt-8 mb-3">1. One symbol, two destinations</h2>
+      <p>
+        The most common planning error is to treat &ldquo;QR code&rdquo; and &ldquo;battery passport&rdquo; as two names for one project. They are two separate information chains that happen to share a carrier. Article 13(6) requires the code; Article 77 decides where it points.
+      </p>
+
+      <div class="overflow-x-auto my-4">
+        <table class="w-full text-xs border-collapse">
+          <thead>
+            <tr class="bg-slate-100 text-left">
+              <th class="p-2.5 border border-slate-200 font-bold">Battery category</th>
+              <th class="p-2.5 border border-slate-200 font-bold">Where the Article 13(6) QR must resolve</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="p-2.5 border border-slate-200">LMT · industrial above 2 kWh · EV</td>
+              <td class="p-2.5 border border-slate-200">The battery passport (Article 77). Article 77(3) makes the Article 13(6) code the passport&rsquo;s access route.</td>
+            </tr>
+            <tr>
+              <td class="p-2.5 border border-slate-200">Portable</td>
+              <td class="p-2.5 border border-slate-200">The markings under Article 13, the declaration of conformity, the Article 52(3) report and the Article 74(1)(a)-(f) waste information.</td>
+            </tr>
+            <tr>
+              <td class="p-2.5 border border-slate-200">SLI</td>
+              <td class="p-2.5 border border-slate-200">The same set as portable, plus the recovered cobalt, lead, lithium or nickel content.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="text-xl font-bold text-slate-900 mt-8 mb-3">2. The test is category and capacity, not weight</h2>
+      <p>
+        A rule of thumb circulating in supplier audits says that batteries of 5 kg and above need a passport while lighter ones need a QR page. That is not the legal test. Article 13(6) and Article 77 turn on category — LMT, industrial, EV — and, for industrial batteries, on rated capacity above 2 kWh.
+      </p>
+      <p>
+        The shortcut is probably a distortion of the LMT definition, which carries a mass ceiling: an LMT battery is a sealed battery weighing 25 kg or less designed for traction in light means of transport. Because many LMT packs and industrial modules sit above 5 kg, the weight figure correlates with the answer often enough to be repeated — but it fails at both edges. A portable battery can be heavier than a light industrial unit, and an industrial battery above 2 kWh needs a passport whatever it weighs.
+      </p>
+      <p>
+        Applied literally, the shortcut produces a compliance gap in one direction and wasted cost in the other. The category is fixed by the battery&rsquo;s design purpose and, for industrial units, by rated capacity — not by what the pack happens to weigh.
+      </p>
+
+      <h2 class="text-xl font-bold text-slate-900 mt-8 mb-3">3. What the markings must contain</h2>
+      <div class="overflow-x-auto my-4">
+        <table class="w-full text-xs border-collapse">
+          <thead>
+            <tr class="bg-slate-100 text-left">
+              <th class="p-2.5 border border-slate-200 font-bold">Provision</th>
+              <th class="p-2.5 border border-slate-200 font-bold">What it requires</th>
+              <th class="p-2.5 border border-slate-200 font-bold">Applies from</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="p-2.5 border border-slate-200 font-mono">13(1)-(3)</td>
+              <td class="p-2.5 border border-slate-200">General battery information label (Annex VI Part A); capacity label for rechargeable portable, LMT and SLI batteries; minimum average duration and a &ldquo;non-rechargeable&rdquo; marking for non-rechargeable portable batteries.</td>
+              <td class="p-2.5 border border-slate-200">18 Aug 2026, or 18 months after the Article 13(10) implementing act — whichever is later</td>
+            </tr>
+            <tr>
+              <td class="p-2.5 border border-slate-200 font-mono">13(4)</td>
+              <td class="p-2.5 border border-slate-200">Separate collection symbol (Annex VI Part B): at least 3% of the largest side, capped at 5 &times; 5 cm; for cylindrical cells at least 1.5% of surface area; where the symbol would fall below 0.47 &times; 0.47 cm it moves to the packaging at 1 &times; 1 cm.</td>
+              <td class="p-2.5 border border-slate-200">18 Aug 2025</td>
+            </tr>
+            <tr>
+              <td class="p-2.5 border border-slate-200 font-mono">13(5)</td>
+              <td class="p-2.5 border border-slate-200">Cd or Pb chemical symbol where the battery contains more than 0.002% cadmium or more than 0.004% lead, printed beneath the collection symbol at no less than a quarter of its area.</td>
+              <td class="p-2.5 border border-slate-200">In force</td>
+            </tr>
+            <tr>
+              <td class="p-2.5 border border-slate-200 font-mono">13(6)</td>
+              <td class="p-2.5 border border-slate-200">QR code (Annex VI Part C), argued by destination in the table above.</td>
+              <td class="p-2.5 border border-slate-200">18 Feb 2027</td>
+            </tr>
+            <tr>
+              <td class="p-2.5 border border-slate-200 font-mono">13(7)</td>
+              <td class="p-2.5 border border-slate-200">Marks printed or engraved visibly, legibly and indelibly; on the packaging and accompanying documents only where the nature or size of the battery makes that impossible or unwarranted.</td>
+              <td class="p-2.5 border border-slate-200">In force</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="text-xl font-bold text-slate-900 mt-8 mb-3">4. A limit is not a marking threshold</h2>
+      <p>
+        Two numbers get conflated constantly, and the mistake travels in both directions. Annex I sets maximum concentrations, and for cadmium and lead those limits apply to portable batteries: cadmium 0.002% and lead 0.01% by weight. Article 13(5) is a different instrument — it is a marking trigger that applies to batteries of every category, at 0.002% for cadmium and 0.004% for lead.
+      </p>
+      <p>
+        Read together, the consequences are asymmetric and easy to get wrong. An industrial or EV battery above 0.002% cadmium is not in breach of the Annex I content limit, because that limit does not reach it, but it must carry the Cd symbol. A portable battery at 0.006% lead carries the Pb symbol and is also above the Annex I limit. Passing the symbol test tells you nothing about the content test, and passing the content test does not exempt a battery from the symbol.
+      </p>
+
+      <h2 class="text-xl font-bold text-slate-900 mt-8 mb-3">5. What a portable battery QR page carries in practice</h2>
+      <p>
+        Article 13(6) specifies the legal content set; it does not prescribe a page layout. Looking at a working portable battery compliance page — a public sample for a 14.4 V, 144 Wh lithium-ion pack — shows one practical way to organise that set into ten blocks:
+      </p>
+      <ol class="list-decimal pl-5 space-y-1.5 text-xs text-slate-600">
+        <li><strong>Basic information</strong> — name, category, chemistry, model, rated voltage, rated capacity, weight, date and place of manufacture, country of origin.</li>
+        <li><strong>Manufacturer</strong> — legal name, address, postal code, website, compliance contact.</li>
+        <li><strong>Characteristic data sheet</strong> — weight, rated capacity, rated energy and rated voltage in one table, which is the Annex VI Part A information plate in practice.</li>
+        <li><strong>Chemical composition</strong> — key raw materials above 0.1% mass fraction, listed by substance with their share.</li>
+        <li><strong>Available fire extinguishing agents</strong> — water, dry sand, CO<sub>2</sub>, ABC dry powder, with the caveat that a lithium-ion thermal event needs sustained cooling and that smothering alone is not a strategy.</li>
+        <li><strong>Declaration of hazardous substances</strong> — the mercury, cadmium and lead statements, plus the REACH Annex XVII and POPs position.</li>
+        <li><strong>Warnings and precautions</strong> — polarity, short circuit, forced discharge, mixing old and new cells, welding on the cell body, storage and transport, leakage response.</li>
+        <li><strong>Waste prevention and management</strong> — the Article 74(1)(a)-(f) information: the end user&rsquo;s role, separate collection, take-back and treatment routes, handling safety, the meaning of each symbol, and the environmental and health effects of the substances contained.</li>
+        <li><strong>Category-specific statements</strong> — removability and replaceability under Article 11, including what counts as a commercially available general-purpose tool.</li>
+        <li><strong>Declaration of conformity</strong> — the DoC number, issue date, signatory and the list of provisions the assessment covered.</li>
+      </ol>
+      <p>
+        The same sample also publishes its EU declaration of conformity alongside seven supporting files: a UL 2054 report, an IEC 62133 certificate, an MSDS, a REACH SVHC screening report, a UN 38.3 test report with its separate test summary, and a road transport report. That annex is voluntary. Article 13(6) requires the declaration of conformity; it does not require general safety or performance test reports to be published. Manufacturers publish them because customs, market surveillance and B2B buyers ask, and because a report behind a link is cheaper to produce than a dispute.
+      </p>
+
+      <h2 class="text-xl font-bold text-slate-900 mt-8 mb-3">6. What is still draft</h2>
+      <p>
+        One draft act currently governs the labelling detail. A draft Commission Implementing Regulation on the format and harmonised specifications for certain labelling requirements, covering the labelling requirements of Articles 7 and 13, was notified to the WTO as G/TBT/N/EU/1181. It arrived on 22 December 2025, the comment period closed on 20 February 2026, China and the United States filed comments, and the Commission has been publishing replies to those comments into late 2026.
+      </p>
+      <p>
+        The practical consequence is the &ldquo;later of&rdquo; rule in Article 13(1)-(3). The 18 August 2026 date has passed, but the implementing act has not been adopted, so the 18-month limb governs and the information plate duty has not yet been triggered. Suppliers who have already printed plates are early, not late; suppliers who have not are not yet in breach.
+      </p>
+      <p>
+        It is worth separating what the Regulation itself already fixes from what the draft adds. Annex VI Parts A, B and C, the Article 13(4) symbol geometry and the Article 13(5) thresholds are in the adopted text. Draft layout diagrams and specification tables are useful for design work but are not yet obligations, and promising a customer that a draft layout is the final one is the kind of statement that ages badly.
+      </p>
+
+      <h2 class="text-xl font-bold text-slate-900 mt-8 mb-3">7. A self-check before you print</h2>
+      <ul class="list-disc pl-5 space-y-2 text-xs text-slate-600">
+        <li><strong>Fixed the category first.</strong> Write down the category and, for industrial batteries, the rated capacity. Every later decision follows from those two facts.</li>
+        <li><strong>Matched the destination to the category.</strong> A passport link on a portable battery page and a compliance page on an EV battery are both wrong, in opposite directions.</li>
+        <li><strong>Separated the symbol from the code.</strong> A QR code does not satisfy Article 13(4). The collection symbol is a physical mark with its own minimum size.</li>
+        <li><strong>Checked the duration test, not just the durability claim.</strong> The Article 13(6) link has to stay reachable for the battery&rsquo;s service life; an expiring asset URL fails the requirement regardless of how well the code is printed.</li>
+        <li><strong>Kept the QR pointing at a stable resolver.</strong> Because the code carries the URL rather than the data, content can be corrected after printing. That only holds if the printed URL never changes — which is an infrastructure commitment, not a design choice.</li>
+      </ul>
+
+      <div class="neo-surface p-5 bg-amber-50/60 border-amber-200 rounded-2xl">
+        <p class="text-xs text-slate-700 leading-relaxed mb-0">
+          <strong>Scope note.</strong> This is our reading of Regulation (EU) 2023/1542 as published, together with the implementing-act status recorded in our regulatory corpus. It is technical analysis, not legal advice, and it does not describe any certification, approval or affiliation with the European Commission or any market surveillance authority.
+        </p>
+      </div>
+
+    </div>
+
+    <div class="mt-12 pt-6 border-t border-slate-200 flex flex-wrap items-center justify-between gap-4">
+      <a href="/insights/" class="font-bold text-cyan-800 text-xs flex items-center gap-1 hover:underline">
+        ← Back to All Insights
+      </a>
+      <div class="flex gap-3">
+        <a href="/compliance/data-requirements/" class="px-4 py-2 rounded-full bg-cyan-50 border border-cyan-300 text-cyan-800 text-xs font-bold hover:bg-cyan-100">
+          The 71 Annex XIII data points →
+        </a>
+      </div>
+    </div>
+
+  </article>
+
+  <FaqBlock items={faqs} heading="Marking and QR Code Essentials" />
+</Layout>
