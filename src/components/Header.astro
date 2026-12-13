@@ -14,7 +14,8 @@ const hasLocalizedVariants = !currentPath.startsWith('/01/') && !currentPath.inc
 // /de/, /fr/ or /nl/ for these paths would create a dead link.
 const EN_ZH_ONLY_PATHS = [
   '/insights/battery-passport-access-layer-design/',
-  '/insights/battery-qr-code-article-13-annex-vi/'
+  '/insights/battery-qr-code-article-13-annex-vi/',
+  '/demo/battery-passport-sample/'
 ];
 const pathKey = (currentPath.endsWith('/') ? currentPath : `${currentPath}/`)
   .replace(/^\/(zh|de|fr|nl)(\/|$)/, '/');

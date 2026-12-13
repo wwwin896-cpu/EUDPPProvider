@@ -1,0 +1,15 @@
+# Binary assets must never be line-ending normalised: core.autocrlf is on for
+# this checkout, and a PDF rewritten with CRLF is a corrupt PDF.
+*.pdf   binary
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.webp  binary
+*.gif   binary
+*.ico   binary
+*.xlsx  binary
+*.woff  binary
+*.woff2 binary
+*.ttf   binary
+
+*.svg   text eol=lf

@@ -1,0 +1,214 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+const blocks = [
+  {
+    no: '01',
+    title: 'Basic information',
+    rows: [
+      ['Battery name', 'Specimen portable rechargeable lithium-ion battery pack'],
+      ['Battery category', 'Portable battery (simulated)'],
+      ['Chemical system', 'Lithium-ion polymer, Li(Ni₀.₆Mn₀.₂Co₀.₂)O₂'],
+      ['Product model', 'DEMO-PBP-4S2P-144'],
+      ['Rated voltage / capacity', '14.4 V · 10.0 Ah · 144 Wh'],
+      ['Weight', '1.15 kg'],
+      ['Date and place of manufacture', '2026-11 · Berlin, Germany (fictional address)']
+    ]
+  },
+  {
+    no: '02',
+    title: 'Manufacturer (fictional)',
+    rows: [
+      ['Legal name', 'Specimen Battery Manufacturing Ltd — fictional entity'],
+      ['Address', '01 Demo Street, 10115 Berlin, Germany'],
+      ['Website', 'https://example.invalid'],
+      ['Compliance contact', 'compliance@example.invalid'],
+      ['Telephone', 'Not provided in this specimen']
+    ]
+  },
+  {
+    no: '03',
+    title: 'Characteristic data sheet',
+    rows: [
+      ['Weight / capacity', '1.15 kg · 10.0 Ah'],
+      ['Energy / voltage', '144 Wh · 14.4 V']
+    ]
+  },
+  {
+    no: '04',
+    title: 'Chemical composition above 0.1% (illustrative, not measured)',
+    rows: [
+      ['Nickel / Graphite / Cobalt', '21.4 % · 16.8 % · 12.9 %'],
+      ['Lithium / Electrolyte / Iron', '10.6 % · 9.9 % · 9.7 %'],
+      ['Copper / Aluminium / Manganese', '8.1 % · 7.4 % · 3.2 %']
+    ]
+  },
+  {
+    no: '05',
+    title: 'Available fire extinguishing agents',
+    rows: [
+      ['Suitable agents', 'Water, dry sand, CO₂, ABC dry powder'],
+      ['Method', 'Cool the cells continuously with a large volume of water and block propagation between cells. A small amount of water is ineffective; covering alone is not a strategy.']
+    ]
+  },
+  {
+    no: '06',
+    title: 'Declaration of hazardous substances',
+    rows: [
+      ['Hg / Cd / Pb declared', '≤ 0.0005 % · ≤ 0.002 % · ≤ 0.004 % (simulated)'],
+      ['Annex I vs Article 13(5)', 'The Cd 0.002 % and Pb 0.01 % limits apply to portable batteries. The Cd 0.002 % and Pb 0.004 % figures are marking thresholds for every category. They are different instruments and do not substitute for each other.']
+    ]
+  },
+  {
+    no: '07',
+    title: 'Warnings and precautions',
+    rows: [
+      ['Always', 'Confirm polarity before installation; remove the pack from equipment going unused; keep away from keys and coins.'],
+      ['Never', 'Short-circuit, incinerate, open the pack, weld on the cell body, mix old and new cells, or force discharge.']
+    ]
+  },
+  {
+    no: '08',
+    title: 'Waste prevention and management — Article 74(1)(a)–(f)',
+    rows: [
+      ['(a)–(b)', 'The end user keeps waste batteries out of unsorted municipal waste and hands them to a collection point.'],
+      ['(c)', 'Retail take-back points, municipal recycling centres and producer responsibility collection points. Collected packs are sorted, pre-treated and materially recycled.'],
+      ['(d)', 'Seal a leaking or deformed pack in a plastic bag, wear gloves, never incinerate, keep away from children.'],
+      ['(e) Symbols', 'Crossed-out bin = separate collection (Article 13(4), from 18 Aug 2025). Cd / Pb = cadmium above 0.002 % or lead above 0.004 %. QR = mandatory from 18 Feb 2027.'],
+      ['(f) Effects', 'Landfill or incineration can move electrolyte and heavy metals into soil and water; undischarged lithium-ion packs can ignite during waste compaction.']
+    ]
+  },
+  {
+    no: '09',
+    title: 'Removability and replaceability under Article 11',
+    rows: [
+      ['Requirement', 'Removable and replaceable by the end user at any time, by hand or with commercially available general-purpose tools. The duty covers the complete battery, not individual cells.'],
+      ['From 18 Feb 2027', 'The appliance manufacturer must ensure end users can remove and replace the complete battery themselves.']
+    ]
+  },
+  {
+    no: '10',
+    title: 'Declaration of conformity',
+    rows: [
+      ['Status in this specimen', 'None. This sample carries no DoC number, no issue date and no signatory, because issuing a declaration for a fictional product would be a false statement.'],
+      ['In a real record', 'This block holds the DoC reference, issue date, signatory and the list of provisions assessed.']
+    ]
+  }
+];
+---
+
+<Layout
+  title="Sample Battery Passport — Demonstration Record | EU DPP Provider"
+  description="A complete sample portable-battery information record: ten blocks, a scannable QR code and a downloadable PDF. Simulated data, fictional manufacturer, no legal effect."
+  noindex={true}
+>
+  <article class="py-16 sm:py-24 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <div class="mb-8">
+      <nav class="flex items-center gap-2 text-xs font-mono text-slate-400 mb-4">
+        <a href="/" class="hover:text-cyan-700">Home</a>
+        <span>/</span>
+        <a href="/downloads/" class="hover:text-cyan-700">Downloads</a>
+        <span>/</span>
+        <span class="text-slate-600">Sample record</span>
+      </nav>
+
+      <div class="rounded-2xl border border-amber-300 bg-amber-50 px-4 py-3 mb-6">
+        <p class="text-xs font-bold text-amber-900 uppercase tracking-wide">
+          Specimen · simulated data · fictional manufacturer · no legal effect
+        </p>
+        <p class="text-xs text-amber-800 mt-1 leading-relaxed">
+          This page demonstrates a record layout only. It is not a declaration of conformity, not a
+          certification, and not a customer case. The domain <code class="font-mono">example.invalid</code>
+          is reserved by RFC 2606 and cannot resolve.
+        </p>
+      </div>
+
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight mb-4">
+        Sample Battery Passport: A Complete Demonstration Record
+      </h1>
+
+      <div class="flex flex-wrap items-center gap-3 text-xs text-slate-500 pb-6 border-b border-slate-200">
+        <span class="font-bold text-slate-800">Portable battery · DEMO-PBP-4S2P-144</span>
+        <span>•</span>
+        <span>Structure per Article 13 and Annex VI</span>
+        <span>•</span>
+        <span>Updated 2026-12-13</span>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+      <div class="neo-surface p-6 text-center">
+        <img src="/demo/sample-battery-passport-qr.svg" alt="QR code resolving to this sample record" class="w-40 h-40 mx-auto" width="160" height="160" />
+        <p class="text-xs text-slate-500 mt-3">Scan to open this record</p>
+      </div>
+      <div class="neo-surface p-6 md:col-span-2 flex flex-col justify-between">
+        <div>
+          <h2 class="text-base font-bold text-slate-900 mb-2">Download the printable set</h2>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            The PDF carries the same ten blocks plus the QR code on the cover, with a SPECIMEN
+            watermark on every page. Print it, scan the code, and check that the resolver lands
+            where the record says it should.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-3 mt-4">
+          <a href="/downloads/sample-battery-passport-en.pdf" download="sample-battery-passport-en.pdf"
+             class="neo-btn-primary py-2.5 px-5 text-xs font-bold">
+            Download PDF (English) · 3 pages
+          </a>
+          <a href="/zh/demo/battery-passport-sample/" class="py-2.5 px-5 rounded-full bg-white border border-slate-300 hover:border-cyan-500 text-xs font-bold text-slate-800">
+            中文样本页 →
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="prose prose-slate max-w-none space-y-4 text-sm text-slate-700 leading-relaxed">
+
+      <p>
+        The point of a sample is to make the structure concrete. Every portable battery record asks
+        the same eleven questions of a manufacturer, and the answers map onto Article 13 and Annex VI
+        in a fixed order. This specimen answers all of them with invented values so the shape is
+        visible without exposing anyone's product data.
+      </p>
+
+      {blocks.map((b) => (
+        <section class="mt-8">
+          <h2 class="text-lg font-bold text-slate-900 mb-3">{b.no} · {b.title}</h2>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs border-collapse">
+              <tbody>
+                {b.rows.map(([k, v]) => (
+                  <tr>
+                    <td class="p-2.5 border border-slate-200 bg-slate-50 font-bold w-1/3 align-top">{k}</td>
+                    <td class="p-2.5 border border-slate-200 align-top">{v}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      ))}
+
+      <div class="neo-surface p-5 bg-amber-50/60 border-amber-200 rounded-2xl mt-10">
+        <p class="text-xs text-slate-700 leading-relaxed mb-0">
+          <strong>Scope note.</strong> This specimen is generated for demonstration. It contains
+          simulated data and a fictional manufacturer, issues no declaration of conformity, carries
+          no certification, and implies no affiliation with the European Commission or any market
+          surveillance authority. The field structure follows Regulation (EU) 2023/1542 as published;
+          it is technical illustration, not legal advice.
+        </p>
+      </div>
+    </div>
+
+    <div class="mt-12 pt-6 border-t border-slate-200 flex flex-wrap items-center justify-between gap-4">
+      <a href="/insights/battery-qr-code-article-13-annex-vi/" class="font-bold text-cyan-800 text-xs hover:underline">
+        ← What Article 13 actually requires
+      </a>
+      <a href="/downloads/" class="text-xs font-bold text-slate-700 hover:text-cyan-700">
+        All downloads →
+      </a>
+    </div>
+
+  </article>
+</Layout>

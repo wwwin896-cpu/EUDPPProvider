@@ -1,0 +1,208 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+
+const blocks = [
+  {
+    no: '01',
+    title: '基本信息',
+    rows: [
+      ['电池名称', '样本便携式可充电锂离子电池包'],
+      ['电池类别', '便携式电池（模拟）'],
+      ['化学体系', '锂离子聚合物，Li(Ni₀.₆Mn₀.₂Co₀.₂)O₂'],
+      ['产品型号', 'DEMO-PBP-4S2P-144'],
+      ['额定电压 / 容量', '14.4 V · 10.0 Ah · 144 Wh'],
+      ['重量', '1.15 kg'],
+      ['生产日期与地点', '2026-11 · 德国柏林（虚构地址）']
+    ]
+  },
+  {
+    no: '02',
+    title: '制造商（虚构）',
+    rows: [
+      ['法定名称', 'Specimen Battery Manufacturing Ltd（虚构主体）'],
+      ['地址', '德国柏林 10115，Demo 街 01 号'],
+      ['官网', 'https://example.invalid'],
+      ['合规联系人', 'compliance@example.invalid'],
+      ['电话', '本样本不提供']
+    ]
+  },
+  {
+    no: '03',
+    title: '特性数据表',
+    rows: [
+      ['重量 / 容量', '1.15 kg · 10.0 Ah'],
+      ['能量 / 电压', '144 Wh · 14.4 V']
+    ]
+  },
+  {
+    no: '04',
+    title: '质量分数超过 0.1% 的化学成分（示意值，非实测）',
+    rows: [
+      ['镍 / 石墨 / 钴', '21.4 % · 16.8 % · 12.9 %'],
+      ['锂 / 电解液 / 铁', '10.6 % · 9.9 % · 9.7 %'],
+      ['铜 / 铝 / 锰', '8.1 % · 7.4 % · 3.2 %']
+    ]
+  },
+  {
+    no: '05',
+    title: '可用灭火剂',
+    rows: [
+      ['适用灭火剂', '水、干沙、CO₂、ABC 干粉'],
+      ['处置方式', '锂离子热失控应优先用大量水持续冷却电芯并阻断热扩散。少量水无效，仅靠覆盖窒息不是处置策略。']
+    ]
+  },
+  {
+    no: '06',
+    title: '有害物质声明',
+    rows: [
+      ['申报 Hg / Cd / Pb', '≤ 0.0005% · ≤ 0.002% · ≤ 0.004%（模拟值）'],
+      ['附件 I 与第 13(5) 条的区别', '镉 0.002% 与铅 0.01% 是适用于便携式电池的含量限值；镉 0.002% 与铅 0.004% 是适用于全部类别的标注阈值。两者性质不同，不能互相替代。']
+    ]
+  },
+  {
+    no: '07',
+    title: '警告与注意事项',
+    rows: [
+      ['必须', '安装前确认极性；长期不用的设备取出电池包；避免与钥匙、硬币等金属物混放。'],
+      ['禁止', '短路、焚烧、拆解电池包、直接在电芯壳体上焊接、新旧电芯混用、强制放电。']
+    ]
+  },
+  {
+    no: '08',
+    title: '废弃物预防与管理信息 —— 第 74(1)(a)–(f) 条',
+    rows: [
+      ['(a)–(b)', '终端用户应将废电池与未分类生活垃圾分开，并交至收集点。'],
+      ['(c)', '零售回收点、市政回收中心与生产者责任组织收集点。收集后经分选、预处理与材料化回收。'],
+      ['(d)', '泄漏或变形的电池应戴手套单独封入塑料袋，禁止焚烧，远离儿童。'],
+      ['(e) 符号', '打叉垃圾桶 = 分类收集（第 13(4) 条，2025 年 8 月 18 日起）；Cd / Pb = 镉超 0.002% 或铅超 0.004%；二维码自 2027 年 2 月 18 日起强制。'],
+      ['(f) 影响', '填埋或焚烧可能使电解液与重金属进入土壤和水体；未放电的锂离子电池在垃圾压缩中可能起火。']
+    ]
+  },
+  {
+    no: '09',
+    title: '第 11 条：可拆卸性与可更换性',
+    rows: [
+      ['要求', '须能由终端用户随时拆卸与更换，徒手或使用市售通用工具即可。义务覆盖完整电池，不含内部单体电芯。'],
+      ['2027 年 2 月 18 日起', '整机厂商须确保终端用户可自行拆卸与更换完整电池。']
+    ]
+  },
+  {
+    no: '10',
+    title: '符合性声明',
+    rows: [
+      ['本样本状态', '无。本样本不载 DoC 编号、签发日期与签署人——为虚构产品出具符合性声明属于虚假陈述。'],
+      ['真实记录中', '此板块承载 DoC 编号、签发日期、签署人以及所评估条款的清单。']
+    ]
+  }
+];
+---
+
+<Layout
+  title="电池护照样本 —— 演示记录 | EU DPP Provider"
+  description="一份完整的便携式电池信息记录样本：十个板块、可扫描二维码与可下载 PDF。模拟数据、虚构制造商、无法律效力。"
+  noindex={true}
+>
+  <article class="py-16 sm:py-24 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <div class="mb-8">
+      <nav class="flex items-center gap-2 text-xs font-mono text-slate-400 mb-4">
+        <a href="/zh/" class="hover:text-cyan-700">首页</a>
+        <span>/</span>
+        <a href="/zh/downloads/" class="hover:text-cyan-700">资料下载</a>
+        <span>/</span>
+        <span class="text-slate-600">样本记录</span>
+      </nav>
+
+      <div class="rounded-2xl border border-amber-300 bg-amber-50 px-4 py-3 mb-6">
+        <p class="text-xs font-bold text-amber-900 tracking-wide">
+          样本 · 模拟数据 · 虚构制造商 · 无法律效力
+        </p>
+        <p class="text-xs text-amber-800 mt-1 leading-relaxed">
+          本页仅演示记录版式。它不是符合性声明，不是认证，也不是客户案例。域名
+          <code class="font-mono">example.invalid</code> 由 RFC 2606 保留，无法解析。
+        </p>
+      </div>
+
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight mb-4">
+        电池护照样本：一份完整的演示记录
+      </h1>
+
+      <div class="flex flex-wrap items-center gap-3 text-xs text-slate-500 pb-6 border-b border-slate-200">
+        <span class="font-bold text-slate-800">便携式电池 · DEMO-PBP-4S2P-144</span>
+        <span>•</span>
+        <span>版式依据第 13 条与附件 VI</span>
+        <span>•</span>
+        <span>更新于 2026-12-13</span>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+      <div class="neo-surface p-6 text-center">
+        <img src="/demo/sample-battery-passport-qr-zh.svg" alt="解析到本样本记录的二维码" class="w-40 h-40 mx-auto" width="160" height="160" />
+        <p class="text-xs text-slate-500 mt-3">扫码打开本记录</p>
+      </div>
+      <div class="neo-surface p-6 md:col-span-2 flex flex-col justify-between">
+        <div>
+          <h2 class="text-base font-bold text-slate-900 mb-2">下载可打印版本</h2>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            PDF 含同样的十个板块，封面带二维码，每页带「样本」水印。打印出来扫码，可验证解析落点
+            与记录声明是否一致。
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-3 mt-4">
+          <a href="/downloads/sample-battery-passport-zh.pdf" download="sample-battery-passport-zh.pdf"
+             class="neo-btn-primary py-2.5 px-5 text-xs font-bold">
+            下载 PDF（中文）· 3 页
+          </a>
+          <a href="/demo/battery-passport-sample/" class="py-2.5 px-5 rounded-full bg-white border border-slate-300 hover:border-cyan-500 text-xs font-bold text-slate-800">
+            English sample →
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="prose prose-slate max-w-none space-y-4 text-sm text-slate-700 leading-relaxed">
+
+      <p>
+        样本的意义是把结构变得具体：一块便携式电池的记录要回答同样十一个问题，答案按固定顺序
+        对应到第 13 条与附件 VI。本样本用虚构值把每个问题都填满，让版式可见，同时不暴露任何真实产品数据。
+      </p>
+
+      {blocks.map((b) => (
+        <section class="mt-8">
+          <h2 class="text-lg font-bold text-slate-900 mb-3">{b.no} · {b.title}</h2>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs border-collapse">
+              <tbody>
+                {b.rows.map(([k, v]) => (
+                  <tr>
+                    <td class="p-2.5 border border-slate-200 bg-slate-50 font-bold w-1/3 align-top">{k}</td>
+                    <td class="p-2.5 border border-slate-200 align-top">{v}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      ))}
+
+      <div class="neo-surface p-5 bg-amber-50/60 border-amber-200 rounded-2xl mt-10">
+        <p class="text-xs text-slate-700 leading-relaxed mb-0">
+          <strong>范围说明。</strong>本样本仅为演示生成，含模拟数据与虚构制造商，不出具符合性声明，
+          不含任何认证，与欧盟委员会或任何市场监管机构无隶属关系。字段结构依据已公布文本
+          Regulation (EU) 2023/1542，属技术示意而非法律意见。
+        </p>
+      </div>
+    </div>
+
+    <div class="mt-12 pt-6 border-t border-slate-200 flex flex-wrap items-center justify-between gap-4">
+      <a href="/zh/insights/battery-qr-code-article-13-annex-vi/" class="font-bold text-cyan-800 text-xs hover:underline">
+        ← 第 13 条究竟要求什么
+      </a>
+      <a href="/zh/downloads/" class="text-xs font-bold text-slate-700 hover:text-cyan-700">
+        全部下载 →
+      </a>
+    </div>
+
+  </article>
+</Layout>
