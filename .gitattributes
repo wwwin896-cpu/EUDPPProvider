@@ -13,3 +13,8 @@
 *.ttf   binary
 
 *.svg   text eol=lf
+
+# Download assets are byte-checked against the file we verified before release.
+# core.autocrlf rewrote the checklist CSV from 15,155 B to 15,083 B (72 CRLF to
+# 72 LF) in the deployed build, so stop treating csv as text.
+*.csv -text
