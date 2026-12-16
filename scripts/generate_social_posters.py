@@ -218,7 +218,7 @@ def get_poster1_html(width, height):
             <div style="width: 36px; height: 36px; border-radius: 10px; background: rgba(56,189,248,0.2); display: flex; align-items: center; justify-content: center; color: #38BDF8; font-size: 18px;">🏛️</div>
             <div style="font-weight: 700; font-size: 16px; color: #FFFFFF;">10-Year Sovereign Vault</div>
           </div>
-          <div style="font-size: 13px; color: #94A3B8; line-height: 1.4;">EU-hosted data custody in Frankfurt am Main & Munich with ZKP formulation shielding.</div>
+          <div style="font-size: 13px; color: #94A3B8; line-height: 1.4;">EU-sovereign data custody with ZKP formulation shielding & 10-year retention SLA.</div>
         </div>
 
       </div>
@@ -288,18 +288,18 @@ def get_poster2_html(width, height):
       <div>{LOGO_SVG}</div>
       <div class="badge badge-green">
         <span style="width: 8px; height: 8px; border-radius: 50%; background: #10B981; box-shadow: 0 0 8px #10B981;"></span>
-        ANNEX XIII STATUTORY CHECKLIST
+        ANNEX XIII · CATEGORY APPLICABILITY
       </div>
     </div>
 
     <!-- Main Content Body -->
     <div style="margin: {'16px 0' if is_square else '8px 0'};">
       <div style="font-size: {h1_size}; font-weight: 800; line-height: 1.15; letter-spacing: -1px; margin-bottom: 12px;">
-        <span class="highlight-cyan">71 Data Requirements.</span> 7 Compliance Domains.<br>
+        <span class="highlight-cyan">71 Data Points.</span> 7 Compliance Domains.<br>
         One Sovereign Architecture.
       </div>
       <p style="font-size: {'16px' if is_square else '14px'}; color: #94A3B8; max-width: 850px; line-height: 1.45; margin-bottom: 18px;">
-        Structure your battery passport pipeline across all statutory data dimensions defined by Regulation (EU) 2023/1542.
+        Structure your battery passport pipeline across statutory data dimensions (applicability differs by battery category under Regulation (EU) 2023/1542).
       </p>
 
       <!-- 7 Domains Matrix -->
@@ -450,7 +450,7 @@ def get_poster3_html(width, height):
         <div class="feature-box">
           <div style="color: #10B981; font-size: 24px; margin-bottom: 6px;">🏛️</div>
           <div style="color: #FFFFFF; font-weight: 700; font-size: 16px; margin-bottom: 4px;">10-Year Custody SLA</div>
-          <div style="font-size: 13px; color: #94A3B8; line-height: 1.4;">EU-hosted data centres in Frankfurt am Main & Munich with 99.9% platform availability SLA.</div>
+          <div style="font-size: 13px; color: #94A3B8; line-height: 1.4;">EU-sovereign data custody with 10-year retention and 99.9% platform availability SLA.</div>
         </div>
 
         <div class="feature-box">
