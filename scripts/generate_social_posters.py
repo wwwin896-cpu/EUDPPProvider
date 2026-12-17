@@ -218,7 +218,7 @@ def get_poster1_html(width, height):
             <div style="width: 36px; height: 36px; border-radius: 10px; background: rgba(56,189,248,0.2); display: flex; align-items: center; justify-content: center; color: #38BDF8; font-size: 18px;">🏛️</div>
             <div style="font-weight: 700; font-size: 16px; color: #FFFFFF;">10-Year Sovereign Vault</div>
           </div>
-          <div style="font-size: 13px; color: #94A3B8; line-height: 1.4;">EU-sovereign data custody with ZKP formulation shielding & 10-year retention SLA.</div>
+          <div style="font-size: 13px; color: #94A3B8; line-height: 1.4;">Sovereign data custody with ZKP formulation shielding & 10-year retention SLA.</div>
         </div>
 
       </div>
@@ -450,7 +450,7 @@ def get_poster3_html(width, height):
         <div class="feature-box">
           <div style="color: #10B981; font-size: 24px; margin-bottom: 6px;">🏛️</div>
           <div style="color: #FFFFFF; font-weight: 700; font-size: 16px; margin-bottom: 4px;">10-Year Custody SLA</div>
-          <div style="font-size: 13px; color: #94A3B8; line-height: 1.4;">EU-sovereign data custody with 10-year retention and 99.9% platform availability SLA.</div>
+          <div style="font-size: 13px; color: #94A3B8; line-height: 1.4;">Sovereign data custody with 10-year retention and 99.9% platform availability SLA.</div>
         </div>
 
         <div class="feature-box">
