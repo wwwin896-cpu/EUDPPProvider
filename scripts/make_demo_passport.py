@@ -122,10 +122,14 @@ DATA = {
                 ("Cadmium (Cd)", "Declared ≤ 0.002 % by weight (simulated value)"),
                 ("Lead (Pb)", "Declared ≤ 0.004 % by weight (simulated value)"),
                 ("Annex I limits", (
-                    "The cadmium 0.002 % and lead 0.01 % content limits apply to portable "
-                    "batteries. The cadmium 0.002 % and lead 0.004 % figures in Article 13(5) are "
-                    "chemical-symbol marking thresholds that apply to every battery category. "
-                    "The two are different instruments and do not substitute for each other."
+                    "Annex I sets content limits in three entries of unequal scope: mercury "
+                    "0.0005 % reaches batteries of every category (since 18 February 2024); "
+                    "cadmium 0.002 % and lead 0.01 % reach portable batteries only, the lead "
+                    "entry applying from 18 August 2024 and not to portable zinc-air button "
+                    "cells until 18 August 2028. The cadmium 0.002 % and lead 0.004 % figures "
+                    "in Article 13(5) are chemical-symbol marking thresholds that apply to "
+                    "every battery category. The two are different instruments and do not "
+                    "substitute for each other."
                 )),
                 ("Other regimes", (
                     "REACH (EC) 1907/2006 Annex XVII and the POPs Regulation (EU) 2019/1021 "
@@ -264,7 +268,7 @@ DATA = {
                 ("汞 (Hg)", "申报 ≤ 0.0005%（质量比，模拟值）"),
                 ("镉 (Cd)", "申报 ≤ 0.002%（质量比，模拟值）"),
                 ("铅 (Pb)", "申报 ≤ 0.004%（质量比，模拟值）"),
-                ("附件 I 限值", "镉 0.002% 与铅 0.01% 的含量限值适用于便携式电池；第 13(5) 条的镉 0.002% 与铅 0.004% 是适用于全部类别的化学符号标注阈值。两者性质不同，不能互相替代。"),
+                ("附件 I 限值", "附件 I 是三条适用范围不同的含量限值：汞 0.0005% 适用全部类别（2024 年 2 月 18 日起）；镉 0.002% 与铅 0.01% 仅适用便携式电池，其中铅自 2024 年 8 月 18 日起适用，且对便携式锌空纽扣电池至 2028 年 8 月 18 日前不适用。第 13(5) 条的镉 0.002% 与铅 0.004% 是适用于全部类别的化学符号标注阈值。两者性质不同，不能互相替代。"),
                 ("其他法规", "另适用 REACH (EC) 1907/2006 附件 XVII 与 POPs 法规 (EU) 2019/1021。本样本未申报任何超过 0.1%（质量比）的 SVHC。"),
             ]),
             ("07", "警告与注意事项", [
